@@ -6,10 +6,12 @@ import { babble, chime, fill, join, playTune, setSound, soundOn, volume, wake } 
 import { Art, HeroLive } from "./hero";
 import { useHero } from "./heroStore";
 import { AgainButton, ToolButton, startGame } from "./playStore";
+import { Bug } from "./BattleLane";
 import Talk from "./Talk";
 import { useEduText } from "./eduText";
 import "./game.css";
 
+const GOAL = 12; // đủ chừng này câu lệnh là thắng, sau đó muốn chơi tiếp tính kỷ lục cũng được
 const LANGS = [["py", "Python"], ["web", "Web"], ["sql", "SQL"]];
 const bestOf = (key) => { try { return Number(localStorage.getItem(`edu.best.${key}`)) || 0; } catch { return 0; } };
 export const keepBest = (key, n) => { const had = bestOf(key); if (n > had) try { localStorage.setItem(`edu.best.${key}`, String(n)); } catch { /* chỉ mất kỷ lục */ } return n > had; };
@@ -39,7 +41,7 @@ export default function CodeBlast({ onClose, onGems }) {
     <div className="blast is-menu" role="dialog" aria-label={t("play.game.blast")}>
       <button type="button" className="blast-x" onClick={onClose} aria-label={t("play.close")}><X aria-hidden="true" /></button>
       <h1 className="blast-logo" aria-hidden="true">{[...t("play.game.blast")].map((c, i) => <span key={i} style={{ "--i": i }}>{c === " " ? "\u00a0" : c}</span>)}</h1>
-      <Talk say={t("play.pickLang")} mate={hero.active}><p>{t("play.how.blast")}</p></Talk>
+      <Talk say={t("play.pickLang")} mate={hero.active}><p>{t("play.how.blast")} {t("play.rule.blast", { n: GOAL })}</p></Talk>
       <div className="blast-worlds">
         {LANGS.map(([id, name], i) => <button key={id} type="button" className={`is-${id}`} style={{ "--i": i }} onClick={() => go(id)}><Art name={`planet-${i + 1}`} /><b>{name}</b>{bestOf(`blast.${id}`) > 0 && <small>{t("play.best", { n: bestOf(`blast.${id}`) })}</small>}</button>)}
       </div>
@@ -98,9 +100,16 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
   function overflow() {
     const s = g.current;
     s.piece = null; s.energy -= 1; chime("thud"); babble(hero.active, 2); live.current?.knock(-6); live.current?.act({ gesture: "flail", mood: "wow" }, 1200); navigator.vibrate?.(120);
-    if (s.energy <= 0) { s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); later(() => { setOver({ fresh }); chime(fresh ? "right" : "warp"); }, 700); paint(); return; }
+    if (s.energy <= 0) { s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); later(() => { setOver({ fresh, win: s.won }); chime(s.won ? "right" : "warp"); }, 700); paint(); return; }
     setSay({ n: Date.now(), text: t("play.heart") });
     explode(Array.from({ length: 5 }, (_, r) => Array.from({ length: COLS }, (_, c) => [r, c])).flat(), resolve);
+  }
+
+  /** Đủ GOAL câu lệnh: thắng. Bấm chơi tiếp thì ván này chạy vô tận để lập kỷ lục. */
+  function win() {
+    const s = g.current;
+    s.won = true; s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); setOver({ fresh, win: true, more: true }); paint();
+    chime("right"); babble(hero.active, 2); live.current?.hop(0.9); live.current?.act({ gesture: "cheer", mood: "joy" }, 4000);
   }
 
   /** Pin dự phòng: ván vừa hết năng lượng bay tiếp với một vạch, năm hàng trên được dọn. */
@@ -125,7 +134,7 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
     chime("boom", s.chain * 2 + toks.length); chime("right"); navigator.vibrate?.(s.chain > 1 ? [30, 30, 60] : 35);
     if (!calm()) field.current?.animate([{ transform: "none" }, { transform: `translate(${4 + s.chain * 2}px,-3px)` }, { transform: `translate(-${4 + s.chain * 2}px,4px)` }, { transform: "none" }], { duration: 260, delay: 170 });
     live.current?.hop(0.4 + s.chain * 0.15); live.current?.act({ gesture: "cheer", mood: "joy" }, 1100); if (s.chain > 1 || s.lines % 3 === 1) babble(hero.active, 1);
-    explode(runs.flatMap((r) => Array.from({ length: r.to - r.from }, (_, i) => [r.row, r.from + i])), resolve);
+    explode(runs.flatMap((r) => Array.from({ length: r.to - r.from }, (_, i) => [r.row, r.from + i])), () => (s.lines >= GOAL && !s.won ? win() : resolve()));
   }
 
   const lock = () => {
@@ -194,12 +203,12 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
   const hide = s.level > 3 && !s.peek; // lên cấp 4 thì chỉ còn ý nghĩa, tự nhớ cú pháp; chạm để xem lại
   const ready = s.charge >= need;
   return (
-    <div className={`blast is-${lang}${performance.now() < s.slow ? " is-slow" : ""}`} role="dialog" aria-label={t("play.game.blast")}>
+    <div className={`blast is-${lang}${performance.now() < s.slow ? " is-slow" : ""}${s.phase !== "over" && s.grid.slice(0, 4).some((row) => row.some(Boolean)) ? " is-danger" : ""}`} role="dialog" aria-label={t("play.game.blast")}>
       <header className="blast-top">
         <button type="button" onClick={onExit} aria-label={t("play.exit")}><X aria-hidden="true" /></button>
         <span className="blast-hearts" role="img" aria-label={`${t("play.energy")} ${s.energy}/3`}>{[1, 2, 3].map((i) => <Zap key={i} className={i <= s.energy ? "is-on" : ""} aria-hidden="true" />)}</span>
         <b key={s.score} className="blast-score">{s.score}</b>
-        <span className="blast-level">{t("play.level", { n: s.level })}</span>
+        <span className="blast-level is-stars">{s.won ? t("play.level", { n: s.level }) : <><Art name="star" />{s.lines}/{GOAL}</>}</span>
         <button type="button" onClick={onMute} aria-label={t("play.sound")} aria-pressed={!muted}>{muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}</button>
       </header>
       <button type="button" className={`blast-goal${hide ? " is-hidden" : ""}`} onClick={() => { s.peek = !s.peek; paint(); }}>
@@ -212,7 +221,7 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
         <div className="blast-sky" ref={sky} aria-hidden="true" />
         {say && <div key={say.n} className={`blast-say${say.code ? "" : " is-note"}`} role="status">{say.chain > 1 && <em>{t("play.chain", { n: say.chain })}</em>}{say.code && <code>{say.code}</code>}<span>{say.text}</span>{say.gain && <i>+{say.gain}</i>}</div>}
         {over && (
-          <div className="blast-over"><b>{t(over.fresh ? "play.newBest" : "play.over")}</b><strong>{s.score}</strong><small>{t("play.best", { n: bestOf(`blast.${lang}`) })}</small><ToolButton tool="life" wide onUse={revive} onGems={onGems} /><AgainButton onAgain={onAgain} /><button type="button" className="talk-link" onClick={onExit}>{t("play.exit")}</button></div>
+          <div className="blast-over">{!over.win && <Bug boss />}<b>{t(over.win ? "play.won" : "play.lost")}</b>{!over.win && <span>{t("play.short", { n: GOAL - s.lines })}</span>}<strong>{s.score}</strong><small>{over.fresh ? t("play.newBest") : t("play.best", { n: bestOf(`blast.${lang}`) })}</small>{over.more ? <button type="button" className="edu-btn" onClick={() => { setOver(null); resolve(); }}>{t("play.goOn")}</button> : <ToolButton tool="life" wide onUse={revive} onGems={onGems} />}<AgainButton onAgain={onAgain} /><button type="button" className="talk-link" onClick={onExit}>{t("play.exit")}</button></div>
         )}
       </div>
       <footer className="blast-pad">

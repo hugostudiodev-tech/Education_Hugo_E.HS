@@ -34,7 +34,7 @@ function Pilot({ round, onAnswer, shown, hint, onBusy }) {
     }
     setEnd(how); onAnswer(prog);
   };
-  const busy = Boolean(end);
+  const busy = Boolean(end || shown);
   return (
     <div className="ar-pilot">
       <div className={`ar-grid is-${end || "plan"}`} style={{ "--n": SIZE }}>
@@ -71,11 +71,11 @@ function Tap({ round, onAnswer, shown, cut = [] }) {
   const [mine, setMine] = useState(null);
   const pick = (v) => { if (mine === null) { setMine(v); onAnswer(v); } };
   const look = (v) => (shown ? (v === shown.key ? " is-right" : v === mine ? " is-wrong" : "") : v === mine ? " is-mine" : cut.includes(v) ? " is-cut" : "");
-  if (round.game === "bug") return <ol className="lg-lines">{round.lines.map((l, i) => <li key={i}><button type="button" className={look(i)} disabled={mine !== null || cut.includes(i)} onClick={() => pick(i)}><b>{i + 1}</b><code>{l}</code>{shown?.key === i && <Bug n={i} className="ar-found" />}</button>{shown?.key === i && <p className="lg-fix"><Check aria-hidden="true" /><code>{shown.fix?.trim()}</code></p>}</li>)}</ol>;
+  if (round.game === "bug") return <ol className="lg-lines">{round.lines.map((l, i) => <li key={i}><button type="button" className={look(i)} disabled={mine !== null || Boolean(shown) || cut.includes(i)} onClick={() => pick(i)}><b>{i + 1}</b><code>{l}</code>{shown?.key === i && <Bug n={i} className="ar-found" />}</button>{shown?.key === i && <p className="lg-fix"><Check aria-hidden="true" /><code>{shown.fix?.trim()}</code></p>}</li>)}</ol>;
   return (
     <>
       <pre className="ar-code"><code>{round.game === "gap" ? <>{round.before}<mark>{shown ? shown.key : "?"}</mark>{round.after}</> : round.code}</code></pre>
-      <div className={round.game === "guess" ? "ar-rocks" : "lg-chips"}>{round.options.map((o, i) => <button key={o} type="button" style={{ "--i": i }} className={look(o)} disabled={mine !== null || cut.includes(o)} onClick={() => pick(o)}><code>{o}</code></button>)}</div>
+      <div className={round.game === "guess" ? "ar-rocks" : "lg-chips"}>{round.options.map((o, i) => <button key={o} type="button" style={{ "--i": i }} className={look(o)} disabled={mine !== null || Boolean(shown) || cut.includes(o)} onClick={() => pick(o)}><code>{o}</code></button>)}</div>
     </>
   );
 }
@@ -99,7 +99,7 @@ function Pairs({ round, onAnswer, shown }) {
 }
 
 /** Lật thẻ: tìm hai thẻ cùng nghĩa. Xong bàn là đúng; lật càng ít càng nhiều điểm. */
-function Twins({ round, onAnswer, hint }) {
+function Twins({ round, onAnswer, shown, hint }) {
   const cards = useMemo(() => [...round.names.map((text, i) => ({ text, pair: i, name: true })), ...round.means.map((text, k) => ({ text, pair: round.key.indexOf(k) }))].map((c, i) => ({ ...c, i, o: Math.sin(i * 99.7 + round.names.join("").length) })).sort((a, b) => a.o - b.o), [round]);
   const [open, setOpen] = useState([]);
   const [done, setDone] = useState([]);
@@ -107,12 +107,12 @@ function Twins({ round, onAnswer, hint }) {
   const [peek, setPeek] = useState(false);
   useEffect(() => { if (!hint) return undefined; setPeek(true); const timer = setTimeout(() => setPeek(false), 2200); return () => clearTimeout(timer); }, [hint]);
   const flip = (i) => {
-    if (open.length === 2 || open.includes(i) || done.includes(cards[i].pair)) return;
+    if (shown || open.length === 2 || open.includes(i) || done.includes(cards[i].pair)) return;
     playEduSound("tick"); const next = [...open, i]; setOpen(next); flips.current += 1; if (next.length < 2) return;
     const [a, b] = next.map((x) => cards[x]);
     if (a.pair === b.pair) { const all = [...done, a.pair]; setDone(all); setOpen([]); playEduSound("right"); if (all.length === round.names.length) setTimeout(() => onAnswer(round.key), 500); } else setTimeout(() => setOpen([]), 1100);
   };
-  return <div className="ar-cards">{cards.map((c, i) => { const up = peek || open.includes(i) || done.includes(c.pair); return <button key={c.i} type="button" className={`${up ? "is-up" : ""}${done.includes(c.pair) ? " is-done" : ""}`} aria-label={up ? c.text : "?"} onClick={() => flip(i)}><span><i><Art name="star" /></i><b className={c.name ? "is-name" : ""}>{c.text}</b></span></button>; })}</div>;
+  return <div className="ar-cards">{cards.map((c, i) => { const up = peek || Boolean(shown) || open.includes(i) || done.includes(c.pair); return <button key={c.i} type="button" className={`${up ? "is-up" : ""}${done.includes(c.pair) ? " is-done" : ""}`} aria-label={up ? c.text : "?"} onClick={() => flip(i)}><span><i><Art name="star" /></i><b className={c.name ? "is-name" : ""}>{c.text}</b></span></button>; })}</div>;
 }
 
 export function RoundView(props) {
@@ -129,56 +129,106 @@ export function RoundView(props) {
   );
 }
 
-/** Một lượt ở Góc trò chơi (đã trừ 1 tim trước khi vào): ba vạch năng lượng, chơi tới khi hết đề hoặc hết năng lượng. Lái tàu thì màn sinh ra vô tận, khó dần. */
-export default function ArcadeRun({ game, rounds: given, onClose, onAgain, onGems }) {
+/* Luật chung: đủ `goal` sao là thắng, hết 3 pin là thua. Mỗi câu có một con bọ bò tới; hết giờ hoặc sai là bị cắn mất 1 pin. */
+const RULES = { pilot: [6, 60], bug: [7, 32], flash: [6, 30], guess: [7, 32], gap: [8, 24], twins: [4, 70] }; // [sao cần, giây mỗi câu]
+/** Giây cho câu thứ `k`: code dài thì thêm giờ, càng về sau càng gấp (tối đa bớt 1/3). */
+export const secondsFor = (game, round, k) => Math.round((RULES[game][1] + String(round.code || round.lines?.join("") || "").length * 0.04) * Math.max(0.67, 1 - k * 0.04));
+
+/** Một lượt ở Góc trò chơi (đã trừ 1 tim trước khi vào). Lái tàu thì màn sinh ra vô tận, khó dần; trò khác hết đề thì quay vòng. */
+export default function ArcadeRun({ game, rounds, onClose, onAgain, onGems }) {
   const { t } = useEduText();
   const hero = useHero();
   const live = useRef(null);
-  const rounds = given || "endless";
+  const lane = useRef(null);
+  const goal = rounds ? Math.min(RULES[game][0], Math.max(3, rounds.length)) : RULES[game][0];
+  const [on, setOn] = useState(false); // đã bấm Bắt đầu
   const [hint, setHint] = useState(false);
   const [busy, setBusy] = useState(false); // tàu đang bay
   const [k, setK] = useState(0);
   const [shown, setShown] = useState(null);
-  const [score, setScore] = useState({ points: 0, energy: 3, streak: 0 });
+  const [score, setScore] = useState({ points: 0, energy: 3, streak: 0, stars: 0 });
   const [over, setOver] = useState(null);
   const seed = useRef(String(Math.random()));
-  const born = useRef(0);
-  const round = useMemo(() => (rounds === "endless" ? pilotLevel(`${seed.current}${k}`, Math.min(5, Math.floor(k / 2))) : rounds?.[k]), [rounds, k]);
+  const left = useRef(0);
+  const settled = useRef(-1); // câu đã chấm: hết giờ và bấm cùng lúc chỉ tính một
+  const round = useMemo(() => (rounds ? rounds[k % rounds.length] : pilotLevel(`${seed.current}${k}`, Math.min(5, Math.floor(k / 2)))), [rounds, k]);
+  const total = secondsFor(game, round, k);
   const view = useMemo(() => (game === "pilot" || game === "twins" ? round : publicRound(round)), [game, round]);
   const cut = useMemo(() => { if (!hint || !(round.options || round.lines)) return undefined; const wrong = (round.options || round.lines.map((_, i) => i)).filter((v) => v !== round.key).sort(() => Math.random() - 0.5); return wrong.slice(0, Math.ceil(wrong.length / 2)); }, [hint, round]);
-  useEffect(() => { born.current = performance.now(); }, [k]);
-  const more = rounds === "endless" || k + 1 < rounds.length;
   const onward = () => { setShown(null); setHint(false); setBusy(false); setK((n) => n + 1); };
   const revive = () => { setOver(null); setScore((s) => ({ ...s, energy: 1 })); onward(); };
-  const answer = (a) => {
-    const mark = markRound(round, a);
-    const ok = mark >= 0.99;
-    setShown({ mark, key: round.key, fix: round.fix });
-    playEduSound(ok ? "right" : "wrong");
-    const quick = Math.max(0, 10 - Math.floor((performance.now() - born.current) / 1500));
+  const answer = (a, late = false) => {
+    if (settled.current === k) return;
+    settled.current = k;
+    const mark = markRound(round, a), ok = mark >= 0.99;
+    setShown({ mark, late, key: round.key, fix: round.fix });
+    playEduSound(ok ? "right" : "wrong"); if (!ok) navigator.vibrate?.(120);
     const streak = ok ? score.streak + 1 : 0;
-    const next = { points: score.points + Math.round(mark * 10) + (ok ? quick + streak * 2 : 0), energy: score.energy - (ok ? 0 : 1), streak };
+    const next = { points: score.points + (ok ? 10 + Math.round((left.current / total) * 10) + streak * 2 : 0), energy: score.energy - (ok ? 0 : 1), streak, stars: score.stars + (ok ? 1 : 0) };
     setScore(next);
-    live.current?.act(ok ? { gesture: "cheer", mood: "joy" } : { gesture: "shrug", mood: "sad" }, 1500); if (ok) live.current?.hop(0.6);
+    if (ok) { live.current?.act({ gesture: "point", mood: "angry", turn: 0.7 }, 420); setTimeout(() => { live.current?.hop(0.6); live.current?.act({ gesture: "cheer", mood: "joy" }, 900); }, 420); } else { live.current?.knock(-6); live.current?.act({ gesture: "flail", mood: "wow" }, 1200); }
     setTimeout(() => {
-      if (next.energy <= 0 || !more) { setOver({ fresh: keepBest(game, next.points), empty: next.energy <= 0 }); playEduSound("win"); } else onward();
+      const win = next.stars >= goal;
+      if (!win && next.energy > 0) { onward(); return; }
+      setOver({ win, fresh: keepBest(game, next.points) }); playEduSound(win ? "win" : "lose");
     }, ok ? 1300 : 2600);
   };
+  const late = useRef(null);
+  late.current = () => answer(null, true);
+  const ticking = on && !over && !shown && !busy;
+  useEffect(() => { left.current = total; lane.current?.style.setProperty("--p", 0); lane.current?.classList.remove("is-hot"); }, [k, total, on]);
+  useEffect(() => {
+    if (!ticking) return undefined;
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      const was = left.current; left.current = Math.max(0, was - 0.25);
+      lane.current?.style.setProperty("--p", 1 - left.current / total);
+      if (left.current <= 6) { lane.current?.classList.add("is-hot"); if (Math.ceil(was) !== Math.ceil(left.current)) playEduSound("tick"); }
+      if (!left.current) late.current();
+    }, 250);
+    return () => clearInterval(timer);
+  }, [ticking, total]);
+  const last = score.stars === goal - 1;
+
+  if (!on) return (
+    <div className={`arcade is-page is-${game}`} role="dialog" aria-label={t(`play.game.${game}`)}>
+      <header className="blast-top"><button type="button" onClick={onClose} aria-label={t("play.close")}><X aria-hidden="true" /></button></header>
+      <div className="ar-card">
+        <h2>{t(`play.game.${game}`)}</h2><p>{t(`play.how.${game}`)}</p>
+        <ul>
+          <li><Bug n={1} /><span>{t("play.rule.bug")}</span></li>
+          <li><Art name="star" /><span>{t("play.rule.win", { n: goal })}</span></li>
+          <li><Zap className="is-on" aria-hidden="true" /><span>{t("play.rule.lose")}</span></li>
+        </ul>
+        <button type="button" className="edu-btn" onClick={() => { playEduSound("whoosh"); setOn(true); }}>{t("play.start")}</button>
+      </div>
+    </div>
+  );
   return (
-    <div className={`arcade is-${game}`} role="dialog" aria-label={t(`play.game.${game}`)}>
+    <div className={`arcade is-${game}${over ? " is-page" : ""}`} role="dialog" aria-label={t(`play.game.${game}`)}>
       <header className="blast-top">
         <button type="button" onClick={onClose} aria-label={t("play.close")}><X aria-hidden="true" /></button>
         <span className="blast-hearts" role="img" aria-label={`${t("play.energy")} ${score.energy}/3`}>{[1, 2, 3].map((i) => <Zap key={i} className={i <= score.energy ? "is-on" : ""} aria-hidden="true" />)}</span>
         <b key={score.points} className="blast-score">{score.points}</b>
-        <span className="blast-level">{score.streak > 1 ? `x${score.streak}` : k + 1}</span>
+        <span className="blast-level is-stars" aria-label={t("play.rule.win", { n: goal })}><Art name="star" />{score.stars}/{goal}</span>
       </header>
       {over ? (
-        <div className="blast-over is-page"><HeroLive id={hero.active} item={hero.wear[hero.active]} className="chest-hero" /><b>{t(over.fresh ? "play.newBest" : "play.over")}</b><strong>{score.points}</strong><small>{t("play.best", { n: bestOf(game) })}</small>{over.empty && more && <ToolButton tool="life" wide onUse={revive} onGems={onGems} />}<AgainButton onAgain={onAgain} /><button type="button" className="talk-link" onClick={onClose}>{t("play.close")}</button></div>
+        <div className={`ar-card is-end${over.win ? " is-win" : " is-lose"}`}>
+          {over.win ? <HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} className="chest-hero" /> : <Bug boss />}
+          <h2 role="status">{t(over.win ? "play.won" : "play.lost")}</h2>
+          {over.win ? <span className="ar-stars" aria-label={`${score.energy}/3`}>{[1, 2, 3].map((i) => <Art key={i} name="star" className={i <= score.energy ? "is-on" : ""} style={{ "--i": i }} />)}</span> : <p>{t("play.short", { n: goal - score.stars })}</p>}
+          <strong>{score.points}</strong><small>{over.fresh ? t("play.newBest") : t("play.best", { n: bestOf(game) })}</small>
+          {!over.win && <ToolButton tool="life" wide onUse={revive} onGems={onGems} />}<AgainButton onAgain={onAgain} /><button type="button" className="talk-link" onClick={onClose}>{t("play.close")}</button>
+        </div>
       ) : (
         <>
+          <div ref={lane} className={`hunt${shown ? (shown.mark >= 0.99 ? " is-hit" : " is-bite") : ""}`} aria-hidden="true">
+            <HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} turn={0.6} className="hunt-hero" />
+            <span key={k} className={`hunt-bug${last ? " is-boss" : ""}`}><Bug n={k} boss={last} /></span>
+            {shown?.mark >= 0.99 && <b>{["POW!", "BOOM!", "ZAP!"][k % 3]}</b>}{shown?.late && <b className="is-late">{t("play.late")}</b>}
+          </div>
           <main className="arcade-main"><RoundView key={k} as={game === "twins" ? "twins" : undefined} round={view} shown={shown} hint={hint} cut={cut} onBusy={() => setBusy(true)} onAnswer={answer} /></main>
-          <div className="tools"><ToolButton tool="hint" disabled={hint || busy || Boolean(shown)} onUse={() => setHint(true)} onGems={onGems} /><ToolButton tool="skip" disabled={!more || busy || Boolean(shown)} onUse={onward} onGems={onGems} /></div>
-          <HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} turn={0.2} className="arcade-hero" />
+          <div className="tools"><ToolButton tool="hint" disabled={hint || busy || Boolean(shown)} onUse={() => setHint(true)} onGems={onGems} /><ToolButton tool="skip" disabled={busy || Boolean(shown)} onUse={onward} onGems={onGems} /></div>
         </>
       )}
     </div>

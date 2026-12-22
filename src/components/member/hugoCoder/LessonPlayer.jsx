@@ -3,7 +3,7 @@ import { asset } from "../../../config/partner";
 import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCopy, GraduationCap, Image, Library, Lightbulb, Gamepad2, MessageSquareWarning, RotateCcw, Sparkles, Star, Target, Volume2, VolumeX, Wrench, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, GraduationCap, Image, Library, Lightbulb, Gamepad2, MessageSquareWarning, RotateCcw, Sparkles, Star, Target, Volume2, VolumeX, Wrench, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { notify } from "../../../lib/notify";
 import { useArcadeSound } from "../../../hooks/useArcadeSound";
@@ -153,29 +153,15 @@ function FeedbackSheet({ course, step, stepIndex, onClose }) {
  * Card mã mẫu kiểu cửa sổ soạn thảo.
  *
  * Học viên gõ code ở máy mình, nên chỗ này không phải nơi để sửa — nó là khung
- * để NHÌN và CHÉP. Thanh tiêu đề giả lập cửa sổ soạn thảo cho biết đây là mã
+ * để NHÌN rồi tự gõ lại (không có nút chép). Thanh tiêu đề giả lập cửa sổ soạn thảo cho biết đây là mã
  * nguồn chứ không phải một khối chữ; tên tệp lấy từ chính bài học.
  */
 function CodeCard({ code, file }) {
-  const { t } = useEduText();
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      notify.success(t("player.copied"));
-    } catch {
-      notify.error(t("player.copyFailed"));
-    }
-  };
-
   return (
     <div className="lesson-ide">
       <div className="lesson-ide-bar">
         <span className="lesson-ide-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="lesson-ide-file">{file || "starter.js"}</span>
-        <button type="button" onClick={copy} aria-label={t("player.copyAria")}>
-          <ClipboardCopy aria-hidden="true" />
-          <span>{t("player.copy")}</span>
-        </button>
       </div>
       <pre className="lesson-ide-code"><code>{code}</code></pre>
     </div>
