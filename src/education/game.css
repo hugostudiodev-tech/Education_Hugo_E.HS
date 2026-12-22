@@ -103,7 +103,7 @@ html:not(.dark) .world .orb > b { color: #26174f; text-shadow: 0 1px 6px rgb(255
 .edu .lesson-player:has(.lane) .lesson-player-track i::after { display: none; }
 
 /* Ống bay nối các bệ */
-.edu .cmap { position: relative; } .rail { position: absolute; z-index: 0; inset: 0 auto auto 0; pointer-events: none; } .rail path { fill: none; stroke-linecap: round; } .edu .cmap-zone, .edu .cmap-finish { z-index: 1; } .edu .cmap-zone:has(.is-pop) { z-index: 3; }
+.edu .cmap { position: relative; } .rail { position: absolute; z-index: 0; inset: 0 auto auto 0; pointer-events: none; } .rail path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .edu .cmap-zone, .edu .cmap-finish { z-index: 1; } .edu .cmap-zone:has(.is-pop) { z-index: 3; }
 .cmap-hex.is-hit { animation: hex-hit .55s cubic-bezier(.3, 1.8, .5, 1); } @keyframes hex-hit { 35% { transform: scale(1.35); filter: brightness(1.7); } }
 .edu .cmap-pop.is-jump button, .edu .cmap-pop.is-jump a { display: flex; align-items: center; justify-content: center; gap: 8px; } .edu .cmap-pop.is-jump svg { width: 20px; height: 20px; }
 /* Chúc mừng */
@@ -278,3 +278,23 @@ html:not(.dark) .world .orb > b { color: #26174f; text-shadow: 0 1px 6px rgb(255
 @media (prefers-reduced-motion: reduce) { .me-rays, .me-hero { animation: none; } }
 .me .pg-info-edit { width: 44px; justify-content: center; padding: 0; font-size: 0; } .me .pg-info-edit .material-symbols-outlined { font-size: 21px; }
 @media (max-height: 740px) { .lesson-done-hero p, .lesson-done-hero .runway { display: none; } .lesson-done-hero .grade .art { width: 58px; height: 58px; } .lesson-done-hero .grade .art:nth-child(2) { width: 74px; height: 74px; } }
+
+/* Mọi thứ đều nhúc nhích: chỉ dùng dời/xoay/mờ nên nhẹ máy; máy bật "giảm chuyển động" thì đứng yên. */
+.rail-bead { position: absolute; z-index: 0; left: 0; top: 0; width: 24px; height: 46px; border-radius: 50%; background: radial-gradient(closest-side, #fff 22%, rgb(214 246 255 / .85) 50%, transparent); offset-rotate: auto 90deg; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rail-bead { animation: bead 2.4s linear infinite; } @keyframes bead { 0% { offset-distance: 0%; opacity: 0; } 22%, 78% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  .edu .cmap-deco.is-planet { animation: drift 9s calc(var(--i) * -2.3s) ease-in-out infinite; } @keyframes drift { 0%, 100% { transform: translate(-5px, 6px) rotate(-7deg); } 50% { transform: translate(7px, -10px) rotate(8deg); } }
+  .cmap-node:is(.is-done, .is-locked) .cmap-pad { animation: pad-sway 4.2s ease-in-out infinite; } .cmap-node:nth-child(2n) .cmap-pad { animation-delay: -1.4s; } .cmap-node:nth-child(3n) .cmap-pad { animation-delay: -2.7s; } @keyframes pad-sway { 0%, 100% { transform: translateY(2px) rotate(-1.6deg); } 50% { transform: translateY(-4px) rotate(1.6deg); } }
+  .finish-island { animation: g-bob 5s ease-in-out infinite; }
+  .q-fab .art { animation: nudge 4.5s ease-in-out infinite; transform-origin: 50% 90%; } @keyframes nudge { 0%, 78%, 100% { transform: none; } 82% { transform: translateY(-9px) rotate(-7deg); } 87% { transform: translateY(0) rotate(6deg); } 91% { transform: translateY(-4px) rotate(-3deg); } 95% { transform: rotate(1deg); } }
+  .heart-chip .jar { animation: beat 2.6s ease-in-out infinite; } @keyframes beat { 0%, 40%, 100% { transform: none; } 10% { transform: scale(1.13); } 18% { transform: scale(.98); } 26% { transform: scale(1.09); } }
+  .edu-chip-course { animation: nudge 6s 1.5s ease-in-out infinite; transform-origin: 50% 90%; }
+  .q-stop .art, .me-nums :is(.art, .edu-gem), .me-medals .art, .q-dots .art { animation: g-bob 3.2s ease-in-out infinite; } :is(.q-stop, .me-nums > *, .me-medals li, .q-dots span):nth-child(2n) .art { animation-delay: -1.1s; } :is(.q-stop, .me-nums > *, .me-medals li, .q-dots span):nth-child(3n) .art { animation-delay: -2.1s; }
+  .q-stop.is-chest .art { animation: nudge 4s ease-in-out infinite; }
+  .rival-face { animation: g-bob 3.8s ease-in-out infinite; } .rivals > :nth-child(2n) .rival-face { animation-delay: -1.3s; } .rivals > :nth-child(3n) .rival-face { animation-delay: -2.6s; }
+  .me-crew .material-symbols-outlined { animation: swing 2.8s ease-in-out infinite; transform-origin: 50% 10%; } @keyframes swing { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(11deg); } }
+  .me-face .persona-avatar { animation: tilt 5s ease-in-out infinite; } @keyframes tilt { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(-3px); } }
+  .q-trail .q-pad { animation: pad-sway 4.2s calc(var(--i) * -.7s) ease-in-out infinite; } .q-trail li:not(.is-now) .q-thing { animation: g-bob 3.4s calc(var(--i) * -.6s) ease-in-out infinite; }
+  .jar-in .art:not(.is-next) { animation: jar-drop .7s calc(var(--i) * .11s) cubic-bezier(.3, 1.35, .5, 1) both, jar-float 3s calc(1.4s + var(--i) * .25s) ease-in-out infinite; } @keyframes jar-float { 50% { transform: translateY(-3px) rotate(5deg); } } .heart-chip .jar-in .art { animation: none !important; }
+  .ad-go .art:first-child { animation: nudge 3.4s ease-in-out infinite; } .next-main > .art { animation: g-bob 3s ease-in-out infinite; }
+}

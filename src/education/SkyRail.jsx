@@ -9,13 +9,38 @@ import { ChestArt, HeroLive } from "./hero";
 import { setHero, useHero } from "./heroStore";
 import "./game.css";
 
-const curve = ([ax, ay], [bx, by]) => `C${ax} ${(ay + by) / 2} ${bx} ${(ay + by) / 2} ${bx} ${by}`;
 const root = () => document.querySelector(".edu") || document.body;
 
 const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-/** Nhiều nét chồng nhau, mảnh dần và lệch về phía sáng: ra khối ống tròn mà vẫn chỉ là SVG. */
-const TUBE = [[42, "#170b45", 0], [38, "#3b2a86", 0], [32, "#4c39a3", -1], [25, "#5d49bb", -2.5], [17, "#7461d2", -4.5], [9, "#9483e8", -7], [3.5, "#d4caff", -9]];
-const LIT = [[38, "#0f56b8", 0], [32, "#1a78dd", -1], [25, "#2f9cf4", -2.5], [17, "#5cc0ff", -4.5], [9, "#9fe2ff", -7], [3.5, "#ffffff", -9]];
+/** Đường cong trơn qua mọi bệ (Catmull–Rom), chia nhỏ kèm pháp tuyến để dời vệt sáng đúng theo chỗ uốn. */
+const FINE = 14;
+function sample(pts) {
+  const at = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))], out = [];
+  for (let i = 0; i < pts.length - 1; i += 1) for (let k = i ? 1 : 0; k <= FINE; k += 1) {
+    const u = k / FINE, [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const f = (n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * u + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * u * u + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * u ** 3);
+    const g = (n) => c[n] - a[n] + 2 * (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * u + 3 * (3 * b[n] - a[n] - 3 * c[n] + d[n]) * u * u;
+    const x = g(0), y = g(1), l = Math.hypot(x, y) || 1;
+    out.push([f(0), f(1), y / l, -x / l]);
+  }
+  return out;
+}
+/** Ống tròn: 14 nét đồng tâm, mỗi nét hẹp hơn, sáng hơn và nhích về phía đèn (trên trái) — nhìn như chuyển màu liền. */
+const WIDE = 30, RINGS = 14;
+const mix = (stops, u) => { const x = u * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), k = x - i; return `rgb(${stops[i].map((v, n) => Math.round(v + (stops[i + 1][n] - v) * k))})`; };
+const TUBE = [[43, 28, 112], [78, 58, 168], [112, 92, 212], [150, 132, 240], [196, 184, 255]];
+const LIT = [[14, 74, 178], [24, 122, 226], [54, 168, 250], [124, 212, 255], [236, 252, 255]];
+function Tube({ line, colors, glow }) {
+  const path = (shift) => `M${line.map(([x, y, nx, ny]) => { const s = shift * (nx * -0.85 + ny * -0.5); return `${(x + nx * s).toFixed(1)} ${(y + ny * s).toFixed(1)}`; }).join("L")}`;
+  const mid = path(0);
+  return (
+    <>
+      {[30, 24, 18, 12, 6].map((w) => <path key={w} d={mid} stroke={glow} strokeOpacity=".06" strokeWidth={WIDE + w} />)}
+      <path d={mid} stroke="#170b45" strokeWidth={WIDE + 4} />
+      {Array.from({ length: RINGS }, (_, i) => { const u = i / (RINGS - 1); return <path key={i} d={path(u * WIDE * 0.24)} stroke={mix(colors, u ** 1.15)} strokeWidth={WIDE * (1 - u * 0.93)} />; })}
+    </>
+  );
+}
 
 /** Cảnh bay toàn màn: số step nhảy theo từng cổng lao qua; chạm để bỏ qua. */
 function WarpFlight({ from, to, onEnd }) {
@@ -88,15 +113,15 @@ export function SkyRail({ box, at, trip, onArrive }) {
   }, [trip, Boolean(road)]); // eslint-disable-line react-hooks/exhaustive-deps -- một chuyến chạy một lần
 
   if (!road) return null;
-  const d = road.pts.slice(1).reduce((s, p, i) => s + curve(road.pts[i], p), `M${road.pts[0]}`);
-  const lit = trip ? trip.to : at;
-  const done = road.pts.slice(1, lit + 1).reduce((s, p, i) => s + curve(road.pts[i], p), `M${road.pts[0]}`);
+  const line = sample(road.pts), lit = trip ? trip.to : at;
   return (
     <>
       <svg className="rail" width={road.w} height={road.h} viewBox={`0 0 ${road.w} ${road.h}`} aria-hidden="true">
-        {TUBE.map(([w, c, x], i) => <path key={i} d={d} stroke={c} strokeWidth={w} transform={`translate(${x})`} />)}
-        {lit > 0 && LIT.map(([w, c, x], i) => <path key={i} d={done} stroke={c} strokeWidth={w} transform={`translate(${x})`} />)}
+        <Tube line={line} colors={TUBE} glow="#8a6bff" />
+        {lit > 0 && <Tube line={line.slice(0, lit * FINE + 1)} colors={LIT} glow="#49b8ff" />}
       </svg>
+      {/* Đốm sáng chạy trong ống từ step đầu tới chỗ đang đứng: mỗi step một đốm, chạy nối đuôi nên chỗ nào cũng thấy. */}
+      {lit > 0 && Array.from({ length: lit }, (_, i) => <i key={i} className="rail-bead" style={{ offsetPath: `path("M${line.slice(i * FINE, (i + 1) * FINE + 1).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}")`, "--i": i }} aria-hidden="true" />)}
       {trip && !far && <span ref={flyer} className="flyer" style={{ transform: `translate(${road.pts[trip.from].join("px, ")}px)` }} aria-hidden="true"><i className="flyer-glow" /><HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} />{[0, 1, 2, 3, 4].map((k) => <i key={k} className="flyer-star" style={{ "--k": k }}>★</i>)}</span>}
       {trip && far && !calm() && <WarpFlight from={trip.from + 1} to={trip.to + 1} onEnd={() => arrive.current()} />}
     </>
