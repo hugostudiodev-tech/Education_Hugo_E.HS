@@ -25,7 +25,7 @@ const present = (step, lang) => {
 const langOf = (q) => (['en', 'zh'].includes(q) ? q : 'vi');
 const partnerOk = async (req) => Boolean(partnerKeyOf(req)) && Boolean(await verifyPartnerKey(partnerKeyOf(req), req.get('origin')));
 
-router.get('/', limit(90), handle((req, res) => {
+router.get('/', limit(1200), handle((req, res) => {
   const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
   const size = Math.min(50, Math.max(5, Number.parseInt(req.query.limit, 10) || 25));
   const { STAGES, WEB_COURSES, getStageBenefits } = Object.hasOwn(COURSES, req.query.course) ? COURSES[req.query.course] : COURSES.coding;
@@ -41,7 +41,7 @@ router.get('/', limit(90), handle((req, res) => {
   };
 }));
 
-router.get('/:id', limit(90), optionalUser, handle(async (req, res) => {
+router.get('/:id', optionalUser, limit(1200), handle(async (req, res) => {
   const found = findStep(req.params.id);
   if (!found) throw fail(404, 'NOT_FOUND', 'Không có step này.');
   const lang = langOf(req.query.lang);
@@ -65,7 +65,7 @@ router.get('/:id', limit(90), optionalUser, handle(async (req, res) => {
 }));
 
 // Khách học thử / đối tác chấm ở đây (không ghi tiến độ). Người học đăng nhập nộp qua /api/learn/quiz.
-router.post('/:id/grade', limit(20), handle(async (req) => {
+router.post('/:id/grade', limit(300), handle(async (req) => {
   const found = findStep(req.params.id);
   if (!found) throw fail(404, 'NOT_FOUND', 'Không có step này.');
   if (found.key === 'python-advanced') {
