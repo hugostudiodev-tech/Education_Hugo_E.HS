@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { buildMascot, jump, kick, perform } from "./mascots.js";
 import { dress } from "./clothes.js";
+import { isLite } from "../lib/device.js";
 
 function stage(canvas) {
   const gl = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" }), scene = new THREE.Scene(), eye = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
@@ -22,7 +23,11 @@ export function liveHero(host, { id, item, still = false, turn = 0, onReady }) {
   dress(m, item); host.append(canvas);
   const size = () => { const w = canvas.clientWidth || 120, h = canvas.clientHeight || 120; gl.setSize(w, h, false); eye.aspect = w / h; eye.updateProjectionMatrix(); };
   const draw = (at) => {
-    raf = 0; if (dead) return; const t = (at - started) / 1000, dt = Math.min(0.033, (at - last) / 1000 || 0.016); last = at; if (until && at > until) { now = rest; until = 0; }
+    raf = 0; if (dead) return;
+    // Máy yếu: 30 hình/giây và ít điểm ảnh hơn.
+    const lite = isLite(); if (lite && !still && !onReady && at - last < 30) { raf = requestAnimationFrame(draw); return; }
+    if (lite !== Boolean(set.lite)) { set.lite = lite; gl.setPixelRatio(lite ? 1.25 : Math.min(2, window.devicePixelRatio || 1)); size(); }
+    const t = (at - started) / 1000, dt = Math.min(0.033, (at - last) / 1000 || 0.016); last = at; if (until && at > until) { now = rest; until = 0; }
     const goal = now.turn ?? (now.walk ? 0.75 : turn); face += (goal - face) * (1 - Math.exp(-9 * dt)); m.rotation.y = face; perform(m, t, dt, now); gl.render(scene, eye); if (onReady) { onReady(); onReady = null; }
     if (still || !seen || document.hidden) return;
     // Bị màn khác che kín (đang chiếu phim): thôi vẽ, nửa giây ngó lại một lần.

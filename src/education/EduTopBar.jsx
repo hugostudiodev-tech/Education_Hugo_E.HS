@@ -71,7 +71,7 @@ function JoyPanel({ learner, onClose }) {
       <div className="edu-pop-joy"><GemIcon size={48} /><b>{gemText(learner?.gems || 0)}</b></div>
       <p>{t("topbar.joyBody")}</p>
       <GemAdButton onOpen={onClose} />
-      <Link className="edu-btn" to="/store">{t("topbar.toStore")}</Link>
+      <Link className="edu-btn is-ghost" to="/store">{t("topbar.toStore")}</Link>
     </div>
   );
 }

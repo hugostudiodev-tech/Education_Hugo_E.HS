@@ -65,7 +65,7 @@ export const EDU_COPY = {
     },
     topbar: {
       courses: "Chủ đề của bạn", course: { coding: "Lập trình Web", sql: "SQL & Cơ sở dữ liệu", python: "Python cơ bản", "python-advanced": "Python nâng cao", quan: "Quán — phần 2" }, courseProgress: "{done}/{total} step đã qua",
-      addCourse: "Thêm chủ đề (sắp ra mắt)", joyBody: "Ngọc có được khi qua bài lần đầu và làm nhiệm vụ. Dùng để đổi vật phẩm trong Cửa hàng.",
+      addCourse: "Thêm chủ đề (sắp ra mắt)", joyBody: "Qua bài mới, làm nhiệm vụ là có Ngọc. Đổi đồ trong Cửa hàng nhé.",
       toStore: "Mở Cửa hàng", notifications: "Thông báo", readAll: "Đánh dấu đã đọc", empty: "Chưa có thông báo nào. Hugo sẽ nhắc bạn khi có tin mới.",
     },
     community: { translating: "Đang dịch…", translatedFrom: "Đã dịch từ {lang} · Xem bản gốc", showTranslation: "Xem bản dịch {lang}", detected: "Ngôn ngữ bài viết (tự nhận diện)", like: "Thích", langs: { vi: "Tiếng Việt", en: "Tiếng Anh", zh: "Tiếng Trung", ja: "Tiếng Nhật", ko: "Tiếng Hàn", fr: "Tiếng Pháp", de: "Tiếng Đức", es: "Tiếng Tây Ban Nha", th: "Tiếng Thái" },
@@ -312,7 +312,7 @@ export const EDU_COPY = {
     },
     topbar: {
       courses: "Your topics", course: { coding: "Web Programming", sql: "SQL & Databases", python: "Python Basics", "python-advanced": "Advanced Python", quan: "Quán — topic 2" }, courseProgress: "{done}/{total} steps passed",
-      addCourse: "Add a topic (coming soon)", joyBody: "Earn gems from first-time lessons and quests. Spend them in the Store.",
+      addCourse: "Add a topic (coming soon)", joyBody: "New lessons and quests give gems. Spend them in the Store.",
       toStore: "Open the Shop", notifications: "Notifications", readAll: "Mark all read", empty: "No notifications yet. Hugo will let you know when something new arrives.",
     },
     community: { translating: "Translating…", translatedFrom: "Translated from {lang} · See original", showTranslation: "See {lang} translation", detected: "Post language (auto-detected)", like: "Like", langs: { vi: "Vietnamese", en: "English", zh: "Chinese", ja: "Japanese", ko: "Korean", fr: "French", de: "German", es: "Spanish", th: "Thai" },

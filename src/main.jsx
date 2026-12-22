@@ -9,6 +9,7 @@ import "./index.css";
 import "./i18n/config.js";
 import { installApiAuthInterceptor } from "./services/api/core/authInterceptor";
 import { liquidPress } from "./lib/liquidGlass/LiquidPressEngine";
+import { watchDevice } from "./lib/device";
 import { queryClient } from "./lib/queryClient";
 import { isStandalone, subscribeDisplayMode } from "./config/platform";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -36,6 +37,7 @@ window.addEventListener("load", () => document.fonts?.load('24px "Material Symbo
 
 installApiAuthInterceptor();
 liquidPress.start();
+watchDevice();
 
 // Sáng/Tối: useEduPrefs đặt data-theme; "system" thì theo máy; chưa chọn gì là bầu trời đêm.
 const root = document.documentElement;

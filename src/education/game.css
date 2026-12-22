@@ -302,6 +302,10 @@ html:not(.dark) .world .orb > b { color: #26174f; text-shadow: 0 1px 6px rgb(255
   .jar-in .art:not(.is-next) { animation: jar-drop .7s calc(var(--i) * .11s) cubic-bezier(.3, 1.35, .5, 1) both, jar-float 3s calc(1.4s + var(--i) * .25s) ease-in-out infinite; } @keyframes jar-float { 50% { transform: translateY(-3px) rotate(5deg); } } .heart-chip .jar-in .art { animation: none !important; }
   .next-main > .art { animation: g-bob 3s ease-in-out infinite; }
 }
+/* Máy yếu (lib/device.js): đồ trang trí đứng yên; nhân vật, tim đập, rương và mọi phản hồi khi chạm vẫn chuyển động. */
+.lite .rail-bead { display: none; }
+.lite :is(.cmap-deco, .cmap-pad, .finish-island, .edu-chip-course, .rival-face, .me-nums *, .me-medals .art, .me-crew .material-symbols-outlined, .persona-avatar, .q-dots .art, .q-trail .q-pad, .q-trail .q-thing, .me-rays) { animation: none !important; }
+.lite .jar-in .art:not(.is-next) { animation: jar-drop .7s calc(var(--i) * .11s) cubic-bezier(.3, 1.35, .5, 1) both; }
 /* Bảng thông tin chặng */
 .stage-sheet { gap: 12px; text-align: center; } .stage-sheet ul { display: grid; gap: 8px; width: 100%; margin: 4px 0; padding: 0; list-style: none; text-align: left; } .stage-sheet li { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; padding: 9px 14px 9px 10px; border-radius: 18px; background: rgb(255 255 255 / .1); font-size: 16px; font-weight: 700; line-height: 1.35; animation: g-in .35s calc(.06s * var(--i)) both; } .stage-sheet li .art { width: 34px; }
 .stage-sheet .stage-note { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 12px; width: 100%; max-width: none; padding: 10px 16px 10px 10px; border-radius: 22px; background: rgb(12 4 50 / .45); color: #f3ecff; text-align: left; } .stage-note .art { width: 58px; } .stage-note b { display: block; color: #ffd84d; } .stage-sheet .stage-note.is-gold { background: linear-gradient(#fff6cf, #ffd97a); color: #2a1452; font-weight: 700; }
