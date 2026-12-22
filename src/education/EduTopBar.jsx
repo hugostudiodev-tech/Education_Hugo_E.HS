@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
 import { GemIcon, gemText } from "./gems";
 import { EDU_CAST, eduPush } from "../../packages/shared/eduNotes";
-import { HeartChip, Jar } from "./playStore";
+import { GemAdButton, HeartChip, Jar } from "./playStore";
 import { useEduText } from "./eduText";
 import AnimIcon from "../components/icons/animated/AnimIcon";
 import { playEduSound } from "./eduSound";
@@ -64,12 +64,13 @@ function CoursePanel({ learner, onPick }) {
   );
 }
 
-function JoyPanel({ learner }) {
+function JoyPanel({ learner, onClose }) {
   const { t } = useEduText();
   return (
     <div className="edu-pop" role="dialog" aria-label={gemText(0).replace(/^0 /, "")}>
       <div className="edu-pop-joy"><GemIcon size={48} /><b>{gemText(learner?.gems || 0)}</b></div>
       <p>{t("topbar.joyBody")}</p>
+      <GemAdButton onOpen={onClose} />
       <Link className="edu-btn" to="/store">{t("topbar.toStore")}</Link>
     </div>
   );
@@ -195,7 +196,7 @@ export default function EduTopBar({ learner, signedIn, inbox }) {
         {unread > 0 && <span className="edu-bell-count" aria-hidden="true">{unread > 99 ? "99+" : unread}</span>}
       </button>
       {pop.open === "course" && <CoursePanel learner={learner} onPick={(id) => { pop.setOpen(null); playEduSound("whoosh"); setEduCourse(id); navigate("/learn"); }} />}
-      {pop.open === "joy" && <JoyPanel learner={learner} />}
+      {pop.open === "joy" && <JoyPanel learner={learner} onClose={() => pop.setOpen(null)} />}
       {pop.open === "bell" && <BellPanel items={items} onOpenItem={openItem} onReadAll={readAll} />}
     </div>
   );

@@ -2,12 +2,14 @@
 import { Learner, Product } from '../models.js';
 import { fail } from '../lib/limits.js';
 import { vnClock } from '../../packages/shared/eduPrefs.js';
-import { AD_DAILY, AD_SECONDS, MAX_HEARTS, TOOLS, heartsNow } from '../../packages/shared/gamePlay.js';
+import { addGems } from './gems.js';
+import { AD_DAILY, AD_GEMS, AD_SECONDS, MAX_HEARTS, TOOLS, heartsNow } from '../../packages/shared/gamePlay.js';
 
 const toolsOf = (raw) => Object.fromEntries(TOOLS.map((k) => [k, raw?.tools?.[k] || 0]));
 const view = (raw, now = Date.now()) => ({ ...heartsNow(raw, now), max: MAX_HEARTS, tools: toolsOf(raw), ad: raw?.ad });
 const adsSeen = (ad) => (ad?.day === vnClock().day ? ad.n : 0);
-const shown = ({ hearts, wait, max, tools, ad }) => ({ hearts, wait, max, tools, ads: AD_DAILY - adsSeen(ad) });
+const gemSeen = (ad) => ad?.day === vnClock().day && Boolean(ad.gem);
+const shown = ({ hearts, wait, max, tools, ad }) => ({ hearts, wait, max, tools, ads: AD_DAILY - adsSeen(ad), gemAd: !gemSeen(ad) });
 
 export async function playState(email) {
   return shown(view((await Learner.findOne({ email }).select('play').lean())?.play));
@@ -42,19 +44,31 @@ export const useTool = (email, tool) => change(email, (p) => {
   return p;
 });
 
-/** Bắt đầu xem quảng cáo: ghi giờ máy chủ, chưa cộng gì. */
-export const startAd = (email) => change(email, (p) => {
-  if (p.hearts >= MAX_HEARTS) throw fail(409, 'FULL', 'Lọ tim đang đầy rồi!');
-  if (adsSeen(p.ad) >= AD_DAILY) throw fail(409, 'NO_ADS', 'Hôm nay bạn xem đủ rồi, mai mình gặp lại nhé!');
-  return { ...p, ad: { day: vnClock().day, n: adsSeen(p.ad), at: Date.now() } };
+/** Lượt xem hôm nay: n = số lần nhận tim, gem = đã nhận Ngọc. */
+const adToday = (ad) => ({ day: vnClock().day, n: adsSeen(ad), gem: gemSeen(ad), at: 0 });
+/** Bắt đầu xem quảng cáo để nhận tim hoặc Ngọc (`gem`): ghi giờ máy chủ, chưa cộng gì. */
+export const startAd = (email, gem = false) => change(email, (p) => {
+  if (!gem && p.hearts >= MAX_HEARTS) throw fail(409, 'FULL', 'Lọ tim đang đầy rồi!');
+  if (gem ? gemSeen(p.ad) : adsSeen(p.ad) >= AD_DAILY) throw fail(409, 'NO_ADS', 'Hôm nay bạn xem đủ rồi, mai mình gặp lại nhé!');
+  return { ...p, ad: { ...adToday(p.ad), at: Date.now(), forGem: gem } };
 });
-/** Xem hết thì đầy lọ. Thời gian do máy chủ đo; mỗi lần bắt đầu chỉ nhận được một lần. */
-export const finishAd = (email) => change(email, (p) => {
-  const past = Date.now() - (p.ad?.at || 0);
-  if (!p.ad?.at || past > 10 * 60_000 || adsSeen(p.ad) >= AD_DAILY) throw fail(409, 'NO_AD', 'Lượt xem này đã hết hạn, bạn xem lại giúp mình nhé.');
-  if (past < (AD_SECONDS - 1) * 1000) throw fail(409, 'TOO_SOON', 'Bạn xem hết rồi mới nhận tim được nha.');
-  return { ...p, hearts: MAX_HEARTS, ad: { day: vnClock().day, n: adsSeen(p.ad) + 1, at: 0 } };
-});
+/** Thoát giữa chừng: huỷ lượt đang xem (không tính vào số lượt trong ngày), không nhận được nữa. */
+export const stopAd = (email) => change(email, (p) => ({ ...p, ad: adToday(p.ad) }));
+/** Xem hết thì được 1 tim hoặc AD_GEMS Ngọc, đúng loại đã chọn lúc bắt đầu. Thời gian do máy chủ đo; mỗi lần bắt đầu chỉ nhận được một lần. */
+export async function finishAd(email) {
+  let gem = false;
+  const play = await change(email, (p) => {
+    const past = Date.now() - (p.ad?.at || 0);
+    gem = Boolean(p.ad?.forGem);
+    if (!p.ad?.at || past > 5 * 60_000 || (gem ? gemSeen(p.ad) : adsSeen(p.ad) >= AD_DAILY)) throw fail(409, 'NO_AD', 'Lượt xem này đã hết hạn, bạn xem lại giúp mình nhé.');
+    if (past < (AD_SECONDS - 1) * 1000) throw fail(409, 'TOO_SOON', 'Bạn xem hết rồi mới nhận quà được nha.');
+    const ad = adToday(p.ad);
+    return gem ? { ...p, ad: { ...ad, gem: true } } : { ...p, hearts: Math.min(MAX_HEARTS, p.hearts + 1), ad: { ...ad, n: ad.n + 1 } };
+  });
+  if (!gem) return play;
+  const { balance } = await addGems(email, AD_GEMS, 'ad', { note: 'Xem quảng cáo', refId: `ad-${vnClock().day}` });
+  return { ...play, balance };
+}
 
 /** Cửa hàng giao đồ. Trả false khi tim đang đầy để hoàn Ngọc. */
 export async function giveItem(email, kind, value) {

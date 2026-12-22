@@ -24,7 +24,9 @@ export function liveHero(host, { id, item, still = false, turn = 0, onReady }) {
   const draw = (at) => {
     raf = 0; if (dead) return; const t = (at - started) / 1000, dt = Math.min(0.033, (at - last) / 1000 || 0.016); last = at; if (until && at > until) { now = rest; until = 0; }
     const goal = now.turn ?? (now.walk ? 0.75 : turn); face += (goal - face) * (1 - Math.exp(-9 * dt)); m.rotation.y = face; perform(m, t, dt, now); gl.render(scene, eye); if (onReady) { onReady(); onReady = null; }
-    if (!still && seen && !document.hidden) raf = requestAnimationFrame(draw);
+    if (still || !seen || document.hidden) return;
+    // Bị màn khác che kín (đang chiếu phim): thôi vẽ, nửa giây ngó lại một lần.
+    if (canvas.checkVisibility?.({ visibilityProperty: true }) === false) setTimeout(go, 500); else raf = requestAnimationFrame(draw);
   };
   const go = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(draw); } };
   const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }), fit = new ResizeObserver(() => { size(); go(); }), wakeUp = () => !document.hidden && go();

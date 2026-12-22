@@ -2,7 +2,7 @@
 export const GAME_COPY = {
   vi: {
     energy: "Năng lượng", hearts: { title: "Lọ tim", full: "Lọ đầy tim rồi!", have: "{n}/{max} tim", out: "Hết tim rồi!", rule: "Mỗi lượt chơi tốn 1 tim, cứ 10 phút hồi 1 tim. Bài trên bản đồ không tốn tim.", map: "Ghé bản đồ kiếm Ngọc" },
-    ad: { label: "Quảng cáo · Hugo Studio", watch: "Xem để đầy lọ", left: "Hôm nay còn {n} lượt", none: "Mai lại có lượt mới nhé", wait: "Còn {n} giây", take: "Nhận tim", spot: ["Một mái nhà cho mọi góc nhỏ", "Hugo Lab: gõ mã, chơi mà vui", "Kairo: việc của bạn, gọn một chỗ", "Tất cả từ Hugo Studio"] },
+    ad: { label: "Quảng cáo · Hugo Studio", watch: "Xem để nhận 1 tim", got: "+1 tim", watchGem: "Xem để nhận {n} Ngọc", gotGem: "+{n} Ngọc", takeGem: "Nhận Ngọc", none: "Mai lại có lượt mới nhé", wait: "Còn {n} giây", take: "Nhận tim", kairo: "Trải nghiệm Kairo", web: "Ghé Hugo Studio", broken: "Phim chưa tải được, bạn thử lại sau nhé." },
     quest: { title: "Nhiệm vụ", today: "Hôm nay", trail: "Thử thách", chapter: "Chương {n}/{total}", waiting: "{n} phần quà đang chờ", left: "Còn {n} chặng tới rương quà", claim: "Nhận quà", go: "Đi nào", above: "Mở rương ngày ở trên", tomorrow: "Xong hết rồi! Mai có đường mới nhé.", all: "Bạn đã đi hết mọi thử thách!", day: { lessons: "Xem {n} bài nhỏ", games: "Chơi {n} ván", pick: "Chơi một ván {game}", stars: "Đạt 3 sao một bài", chest: "Mở rương hôm nay" }, life: { lessons: "Xong {n} bài nhỏ", games: "Chơi {n} ván", chests: "Mở {n} rương ngày", steps: "Qua {n} step", sharp: "{n} step đạt từ 90%" } },
     tool: { hint: "Kính soi", skip: "Vé đổi đề", bomb: "Bom sao", life: "Bay tiếp bằng pin" },
     grade: { stars: "{n}/3 sao", say: ["Xong rồi, hay lắm!", "Rất tốt!", "Xuất sắc!"], had: "Bài này bạn đã nhận Ngọc rồi", guest: "Đăng nhập để nhận Ngọc ở bài sau nhé" },
@@ -24,7 +24,7 @@ export const GAME_COPY = {
   },
   en: {
     energy: "Energy", hearts: { title: "Heart jar", full: "Your jar is full!", have: "{n}/{max} hearts", out: "Out of hearts!", rule: "Each game costs 1 heart, and one heart returns every 10 minutes. Map lessons never cost hearts.", map: "Earn gems on the map" },
-    ad: { label: "Ad · Hugo Studio", watch: "Watch to fill the jar", left: "{n} left today", none: "More tomorrow", wait: "{n}s left", take: "Take the hearts", spot: ["One home for every little corner", "Hugo Lab: type code, have fun", "Kairo: your work, all in one place", "All from Hugo Studio"] },
+    ad: { label: "Ad · Hugo Studio", watch: "Watch for 1 heart", got: "+1 heart", watchGem: "Watch for {n} gems", gotGem: "+{n} gems", takeGem: "Take the gems", none: "More tomorrow", wait: "{n}s left", take: "Take the heart", kairo: "Try Kairo", web: "Visit Hugo Studio", broken: "The video didn't load. Please try again later." },
     quest: { title: "Quests", today: "Today", trail: "Challenges", chapter: "Chapter {n}/{total}", waiting: "Gifts waiting: {n}", left: "{n} stops to the chest", claim: "Collect", go: "Let's go", above: "Open the daily chest above", tomorrow: "All done! A new trail opens tomorrow.", all: "You finished every challenge!", day: { lessons: "Small lessons: {n}", games: "Games to play: {n}", pick: "Play {game} once", stars: "Get 3 stars in a lesson", chest: "Open today's chest" }, life: { lessons: "Lessons finished: {n}", games: "Games played: {n}", chests: "Daily chests opened: {n}", steps: "Steps passed: {n}", sharp: "Steps at 90% or more: {n}" } },
     tool: { hint: "Magnifier", skip: "Swap ticket", bomb: "Star bomb", life: "Keep flying" },
     grade: { stars: "{n}/3 stars", say: ["You did it!", "Great job!", "Excellent!"], had: "You already got the gems for this one", guest: "Sign in to collect gems next time" },
@@ -46,7 +46,7 @@ export const GAME_COPY = {
   },
   zh: {
     energy: "能量", hearts: { title: "爱心罐", full: "爱心罐满啦！", have: "{n}/{max} 颗心", out: "心用完了！", rule: "每局消耗 1 颗心，每 10 分钟恢复 1 颗。地图上的内容不消耗心。", map: "去地图赚宝石" },
-    ad: { label: "广告 · Hugo Studio", watch: "观看即可装满", left: "今天还剩 {n} 次", none: "明天再来吧", wait: "还有 {n} 秒", take: "领取爱心", spot: ["每个小角落，同一个家", "Hugo Lab：写代码，玩得开心", "Kairo：把事情收在一处", "都来自 Hugo Studio"] },
+    ad: { label: "广告 · Hugo Studio", watch: "观看领取 1 颗心", got: "+1 颗心", watchGem: "观看领取 {n} 宝石", gotGem: "+{n} 宝石", takeGem: "领取宝石", none: "明天再来吧", wait: "还有 {n} 秒", take: "领取爱心", kairo: "体验 Kairo", web: "访问 Hugo Studio", broken: "视频没有加载成功，请稍后再试。" },
     quest: { title: "任务", today: "今天", trail: "挑战", chapter: "第 {n}/{total} 章", waiting: "{n} 份礼物在等你", left: "离宝箱还有 {n} 站", claim: "领取", go: "出发", above: "打开上面的每日宝箱", tomorrow: "全部完成！明天有新路线。", all: "你完成了所有挑战！", day: { lessons: "看 {n} 节小课", games: "玩 {n} 局", pick: "玩一局{game}", stars: "一节课拿到 3 颗星", chest: "打开今天的宝箱" }, life: { lessons: "完成 {n} 节小课", games: "玩 {n} 局", chests: "打开 {n} 个每日宝箱", steps: "通过 {n} 个 step", sharp: "{n} 个 step 达到 90%" } },
     tool: { hint: "放大镜", skip: "换题券", bomb: "星星炸弹", life: "用电池继续飞" },
     grade: { stars: "{n}/3 颗星", say: ["完成啦，真棒！", "非常好！", "太出色了！"], had: "这一课的宝石你已经领过了", guest: "登录后下次就能领宝石" },
