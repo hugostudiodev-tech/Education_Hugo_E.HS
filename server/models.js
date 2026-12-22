@@ -6,7 +6,7 @@ const { Schema, model } = mongoose;
 const Mixed = Schema.Types.Mixed;
 
 /**
- * Người học: tiến độ, điểm, chuỗi lửa, cài đặt, persona, bạn bè — gộp hết vào
+ * Người học: tiến độ, điểm, nhiệm vụ, cài đặt, persona, bạn bè — gộp hết vào
  * một tài liệu theo email (trước đây rải ở Bio + EduLearner + Persona của Hugo Studio).
  */
 const learnerSchema = new Schema({
@@ -21,7 +21,11 @@ const learnerSchema = new Schema({
   lastStep: String, // step xem bài nhỏ gần nhất (admin xem "đang xem")
   jump: { type: Mixed, default: undefined }, // lượt bay vượt đang mở: { to, picks: [[stepId, chỉ số câu]] }
   mistakes: { type: Mixed, default: undefined }, // sổ câu sai: { stepId: [chỉ số câu sai ở lần làm gần nhất] }
-  questDay: String, // ngày đã nhận thưởng nhiệm vụ (chặn nhận đôi)
+  // Chuỗi nhiệm vụ ngày { day, got: [chặng đã nhận] } và chuỗi thử thách (packages/shared/quests.js) — chỉ đổi qua services/quests.js.
+  quests: { type: Mixed, default: undefined },
+  trail: Number,
+  gamesPlayed: Number,
+  dayChests: Number,
   // Ngọc — điểm tiêu được của Edu (thay JOY). Chỉ đổi qua services/gems.js.
   gems: { type: Number, default: 0, min: 0 },
   // Cài đặt + mục tiêu ngày
@@ -31,16 +35,10 @@ const learnerSchema = new Schema({
   dayDone: { type: Number, default: 0 },
   remindedDay: { type: String, default: '' },
   welcomedAt: Date,
-  // Chuỗi lửa (packages/shared/eduStreak.js); streakRev chặn hai máy ghi đè nhau.
-  streak: { type: Mixed, default: () => ({}) },
-  streakRev: { type: Number, default: 0 },
-  lastCallDay: { type: String, default: '' },
-  frozenNoticeDay: { type: String, default: '' },
   // Cửa hàng
-  shields: { type: Number, default: 0, min: 0 },
   xpBoostUntil: Date,
   badge: String,
-  play: { type: Mixed, default: undefined }, // tim + đồ nghề chơi game: { hearts, at, tools, rev } — chỉ đổi qua services/play.js
+  play: { type: Mixed, default: undefined }, // tim + đồ nghề chơi game + lượt xem quảng cáo: { hearts, at, tools, ad, rev } — chỉ đổi qua services/play.js
   hero: { type: Mixed, default: undefined }, // phi hành đoàn: { active, level, items, wear, opened } — packages/shared/heroes.js
   // Persona công khai (không tên thật)
   nickname: { type: String, default: '' },
@@ -85,7 +83,7 @@ export const GemTxn = model('GemTxn', new Schema({
 
 export const Product = model('Product', new Schema({
   slug: { type: String, required: true, unique: true },
-  kind: { type: String, enum: ['badge', 'xp_boost', 'streak_shield', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'], default: 'badge' },
+  kind: { type: String, enum: ['badge', 'xp_boost', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'], default: 'badge' },
   value: { type: Number, default: 1 },
   name: { vi: String, en: String, zh: String },
   description: { vi: String, en: String, zh: String },
@@ -208,7 +206,7 @@ export const AdminLog = model('AdminLog', new Schema({
 // kind: lesson | quiz | admin_done | admin_undo
 export const Activity = model('Activity', new Schema({
   email: { type: String, required: true, index: true },
-  kind: String, stepId: String, lesson: Number, score: Number, passed: Boolean, by: String,
+  kind: String, stepId: String, game: String, lesson: Number, score: Number, passed: Boolean, by: String,
   createdAt: { type: Date, default: Date.now, expires: 30 * 86_400 },
 }));
 

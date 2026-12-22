@@ -2,7 +2,7 @@
 // Bộ câu giữ ở máy chủ và chỉ chấm một lần: muốn thử lại phải lấy bộ mới, và lời giải không được gửi về.
 import { Activity, Learner } from '../models.js';
 import { fail } from '../lib/limits.js';
-import { noteStepDone, noteStudy } from './learning.js';
+import { noteStepDone } from './learning.js';
 import { PASS_PERCENT } from './grading.js';
 import { heroes } from './heroes.js';
 import { addXp, XP_REVIEW } from './social.js';
@@ -62,7 +62,6 @@ export async function finishJump(email, answers) {
   await Learner.updateOne({ email }, { ...(Object.keys(set).length ? { $set: set } : {}), $addToSet: { completed: { $each: ids }, ...wrong } });
   noteStepDone(email).catch(() => {});
   addXp(email, right * XP_REVIEW).catch(() => {});
-  const eduStreak = await noteStudy(email).catch(() => null);
   const fresh = await Learner.findOne({ email }).select('completed scores').lean();
-  return { passed, score, steps: ids.length, completed: fresh.completed, scores: fresh.scores, eduStreak, hero: await heroes(email) };
+  return { passed, score, steps: ids.length, completed: fresh.completed, scores: fresh.scores, hero: await heroes(email) };
 }

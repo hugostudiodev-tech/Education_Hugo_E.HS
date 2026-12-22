@@ -7,7 +7,7 @@ const clients = new Set();
 let streams = [];
 let decorate = (a) => a;
 // Trường ghi nền, không đổi gì admin cần xem.
-const NOISE = new Set(['remindedDay', 'lastCallDay', 'frozenNoticeDay', 'streakRev']);
+const NOISE = new Set(['remindedDay']);
 
 function send(event, data) {
   const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;

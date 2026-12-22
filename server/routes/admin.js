@@ -11,7 +11,6 @@ import { subscribe } from '../services/live.js';
 import { COURSES, findStep } from '../../packages/courses/index.js';
 import { CATALOG } from '../../packages/courses/catalog.js';
 import { stepLessons } from '../../packages/courses/coding/lessons.js';
-import { streakView } from '../../packages/shared/eduStreak.js';
 import { checkNickname } from '../../packages/persona/nickname.js';
 import { issuePartnerKey, listPartnerKeys, revokePartnerKey, updatePartnerKey } from '../services/partner.js';
 import { vnClock } from '../../packages/shared/eduPrefs.js';
@@ -83,10 +82,9 @@ router.get('/learners', handle(async (req) => {
   const q = String(req.query.q || '').trim().slice(0, 80);
   const filter = q ? { $or: [{ email: { $regex: esc(q), $options: 'i' } }, { nickname: { $regex: esc(q), $options: 'i' } }, { friendCode: q.toUpperCase() }] } : {};
   if (req.query.online === '1') filter.lastActiveAt = { $gte: new Date(Date.now() - 10 * 60_000) };
-  const { day } = vnClock();
-  const items = await Learner.find(filter).select('email name nickname gems completed lessonsDone lastStep streak lastActiveAt createdAt bannedAt friendCode').sort({ lastActiveAt: -1 }).limit(200).lean();
-  return { items: items.map(({ completed, lessonsDone, lastStep, streak, ...d }) => ({
-    ...d, steps: completed?.length || 0, streak: streakView(streak, day).count, learning: nowLearning({ completed, lessonsDone, lastStep }),
+  const items = await Learner.find(filter).select('email name nickname gems completed lessonsDone lastStep trail lastActiveAt createdAt bannedAt friendCode').sort({ lastActiveAt: -1 }).limit(200).lean();
+  return { items: items.map(({ completed, lessonsDone, lastStep, ...d }) => ({
+    ...d, steps: completed?.length || 0, learning: nowLearning({ completed, lessonsDone, lastStep }),
   })) };
 }));
 router.post('/learners', handle(async (req) => {
@@ -108,7 +106,6 @@ router.patch('/learners/:email', handle(async (req) => {
     else { const n = checkNickname(b.nickname); if (!n.ok) throw fail(400, n.code, 'Biệt danh 2–20 ký tự, chỉ chữ và emoji.'); set.nickname = n.value; }
   }
   if (b.intro !== undefined) set.intro = String(b.intro).trim().slice(0, 300);
-  if (b.shields !== undefined) set.shields = Math.max(0, Math.min(99, Math.trunc(Number(b.shields)) || 0));
   if (!Object.keys(set).length) throw fail(400, 'EMPTY', 'Không có gì để sửa.');
   const r = await Learner.updateOne({ email }, { $set: set });
   if (!r.matchedCount) throw fail(404, 'NOT_FOUND');
@@ -181,14 +178,13 @@ router.get('/learners/:email', handle(async (req) => {
   const email = emailOf(req);
   const learner = await Learner.findOne({ email }).lean();
   if (!learner) throw fail(404, 'NOT_FOUND', 'Không có người dùng này.');
-  const { day } = vnClock();
   const [gems, receipts, reports, activity] = await Promise.all([
     GemTxn.find({ email }).sort({ createdAt: -1 }).limit(50).lean(),
     Receipt.find({ email }).sort({ createdAt: -1 }).limit(50).lean(),
     Report.find({ targetEmail: email }).sort({ createdAt: -1 }).limit(50).lean(),
     Activity.find({ email }).sort({ createdAt: -1 }).limit(50).lean(),
   ]);
-  const rest = { ...learner, streak: streakView(learner.streak, day), profile: { ...learner.profile }, consent: { ...learner.consent } };
+  const rest = { ...learner, profile: { ...learner.profile }, consent: { ...learner.consent } };
   for (const k of ['completed', 'lessonsDone', 'lastStep', 'scores', 'reviewedOn']) delete rest[k];
   rest.hasPrivate = PRIVATE.some(([a, b]) => rest[a]?.[b]);
   for (const [a, b] of PRIVATE) delete rest[a][b];
@@ -254,7 +250,7 @@ router.post('/learners/:email/links', handle(async (req) => {
 }));
 
 // ── Cửa hàng ──────────────────────────────────────────────────────────────────
-const KINDS = ['badge', 'xp_boost', 'streak_shield', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'];
+const KINDS = ['badge', 'xp_boost', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'];
 function productBody(b = {}) {
   const set = {};
   const text = (v) => ({ vi: String(v?.vi || '').slice(0, 300), en: String(v?.en || '').slice(0, 300), zh: String(v?.zh || '').slice(0, 300) });

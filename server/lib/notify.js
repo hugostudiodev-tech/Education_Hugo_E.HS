@@ -1,19 +1,19 @@
 // Một cửa cho mọi thông báo Hugo Lab: hộp thông báo (lưu khoá + tham số để dựng
 // đúng ngôn ngữ người đọc), web push theo ngôn ngữ từng máy, và thư cho tin đáng giữ.
-// Chữ nằm ở packages/shared/eduStreak.js (STREAK_PUSH) — viết một lần cho cả ba kênh.
+// Chữ nằm ở packages/shared/eduNotes.js (EDU_PUSH) — viết một lần cho cả ba kênh.
 import webpush from 'web-push';
 import { Learner, Notification, PushSub } from '../models.js';
 import { cleanEduPrefs } from '../../packages/shared/eduPrefs.js';
-import { EDU_CAST, streakPush } from '../../packages/shared/eduStreak.js';
+import { EDU_CAST, eduPush } from '../../packages/shared/eduNotes.js';
 import { EDU_ORIGIN } from './config.js';
 
 const VAPID = { publicKey: process.env.VAPID_PUBLIC_KEY || '', privateKey: process.env.VAPID_PRIVATE_KEY || '' };
 if (VAPID.publicKey && VAPID.privateKey) webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:contact@hugowishpax.studio', VAPID.publicKey, VAPID.privateKey);
 export const vapidPublicKey = () => VAPID.publicKey;
 
-const CATEGORY = { security: 'security', milestone: 'gems', purchase: 'gems' };
+const CATEGORY = { security: 'security', purchase: 'gems' };
 const ESSENTIAL = new Set(['security']);
-const MAIL_KEYS = new Set(['welcome', 'security', 'frozen', 'milestone', 'friendRequest']);
+const MAIL_KEYS = new Set(['welcome', 'security', 'friendRequest']);
 const DEAD = new Set([403, 404, 410]);
 const e = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const langOf = (locale) => { const c = String(locale || '').toLowerCase().slice(0, 2); return c === 'en' || c === 'zh' ? c : 'vi'; };
@@ -21,21 +21,21 @@ const langOf = (locale) => { const c = String(locale || '').toLowerCase().slice(
 const COPY = {
   vi: {
     open: 'MỞ APP',
-    cta: { welcome: 'XEM NGAY', security: 'KIỂM TRA TÀI KHOẢN', frozen: 'SƯỞI ẤM LỬA NHỎ', milestone: 'XEM LỊCH LỬA', friendRequest: 'XEM LỜI MỜI' },
+    cta: { welcome: 'XEM NGAY', security: 'KIỂM TRA TÀI KHOẢN', friendRequest: 'XEM LỜI MỜI' },
     tagline: 'Góc chia sẻ miễn phí cho học sinh – sinh viên · nhận ủng hộ tự nguyện để duy trì dự án',
     reason: 'Bạn nhận thư này vì có tài khoản Hugo Lab. Tắt thư email trong Hồ sơ > Thông báo.',
     terms: 'Điều khoản', privacy: 'Quyền riêng tư', profile: 'Hồ sơ',
   },
   en: {
     open: 'OPEN APP',
-    cta: { welcome: 'LEARN NOW', security: 'REVIEW MY ACCOUNT', frozen: 'WARM UP LITTLE FLAME', milestone: 'SEE MY STREAK', friendRequest: 'SEE THE REQUEST' },
+    cta: { welcome: 'LEARN NOW', security: 'REVIEW MY ACCOUNT', friendRequest: 'SEE THE REQUEST' },
     tagline: 'Free courses for students · supported by voluntary donations',
     reason: 'You are receiving this because you have a Hugo Lab account. Turn emails off in Profile > Notifications.',
     terms: 'Terms', privacy: 'Privacy', profile: 'Profile',
   },
   zh: {
     open: '打开应用',
-    cta: { welcome: '立即学习', security: '检查账户', frozen: '温暖小火苗', milestone: '查看火苗日历', friendRequest: '查看邀请' },
+    cta: { welcome: '立即学习', security: '检查账户', friendRequest: '查看邀请' },
     tagline: '面向学生的免费课程 · 由自愿捐助支持',
     reason: '你收到此邮件是因为你拥有 Hugo Lab 账户。可在 个人资料 > 通知 中关闭邮件。',
     terms: '条款', privacy: '隐私', profile: '个人资料',
@@ -116,19 +116,19 @@ export async function announceTo(emails, { title, body, url }) {
   for (const email of emails) await pushAll(email, () => ({ title, body }), url, 'edu-announce').catch(() => {});
 }
 
-/** Gửi một thông báo theo khoá STREAK_PUSH tới người học. Không bao giờ ném lỗi ra ngoài. */
+/** Gửi một thông báo theo khoá EDU_PUSH tới người học. Không bao giờ ném lỗi ra ngoài. */
 export async function notify(email, { key, vars = {}, url = '/learn', tag } = {}) {
   try {
-    const vi = streakPush('vi', key, vars);
+    const vi = eduPush('vi', key, vars);
     if (!vi) return;
     await Notification.create({ email, key, params: vars, category: CATEGORY[key] || 'general', title: vi.title, message: vi.body, actionUrl: url });
-    await pushAll(email, (lang) => streakPush(lang, key, vars), url, tag, key);
+    await pushAll(email, (lang) => eduPush(lang, key, vars), url, tag, key);
     if (!MAIL_KEYS.has(key)) return;
     const doc = await Learner.findOne({ email }).select('prefs').lean();
     if (doc && !cleanEduPrefs(doc.prefs).notifyEmail && !ESSENTIAL.has(key)) return;
     const sub = await PushSub.findOne({ email }).sort({ _id: -1 }).select('device').lean();
     const lang = langOf(sub?.device?.locale);
-    const text = streakPush(lang, key, vars);
+    const text = eduPush(lang, key, vars);
     await sendMail(email, text.title, eduEmail({ lang, cast: EDU_CAST[key], title: text.title, body: text.body, cta: { href: `${EDU_ORIGIN}${url}`, label: COPY[lang].cta[key] } }));
   } catch (error) {
     console.error('[notify]', key, error.message);

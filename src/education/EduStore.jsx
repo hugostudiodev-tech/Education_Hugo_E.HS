@@ -43,7 +43,7 @@ export function EduStore({ learner, onLearnerUpdate }) {
   const each = wide ? 8 : 4, pages = Array.from({ length: Math.ceil(goods.length / each) }, (_, i) => goods.slice(i * each, (i + 1) * each));
   const turn = (to) => shelf.current?.scrollTo({ left: to * shelf.current.clientWidth, behavior: "smooth" });
   const hours = perks?.xpBoostUntil ? Math.max(1, Math.ceil((new Date(perks.xpBoostUntil) - Date.now()) / 3600_000)) : 0;
-  const have = ({ kind }) => (kind === "streak_shield" ? perks?.shields : kind === "xp_boost" ? hours && `${hours}h` : kind === "hearts" ? hearts : tools[kind.slice(5)]) || 0;
+  const have = ({ kind }) => (kind === "xp_boost" ? hours && `${hours}h` : kind === "hearts" ? hearts : tools[kind.slice(5)]) || 0;
   const name = (x) => t(`shop.short.${x.kind}${x.kind === "hearts" && x.value > 1 ? "_full" : ""}`);
   const pack = (x) => (x.kind === "xp_boost" ? `${x.value}h` : `×${x.value}`);
   const show = (group) => { setGot(null); setOpen(group[0].image); };

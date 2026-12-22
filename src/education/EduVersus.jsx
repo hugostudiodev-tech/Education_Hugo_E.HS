@@ -3,6 +3,7 @@ import { quizKind } from "../../packages/shared/quizKinds";
 import QuizQuestion from "../components/member/hugoCoder/QuizQuestion";
 import { PersonaAvatar } from "./EduPersona";
 import { playEduSound, startEduBeat } from "./eduSound";
+import { volume } from "../galaxy/voices.js";
 import { RoundView } from "./CodeArena";
 import { notify } from "../lib/notify";
 import { useEduText } from "./eduText";
@@ -54,7 +55,8 @@ export default function EduVersus({ me, opponent, title, questions, rounds, mark
   useEffect(() => {
     if (phase !== "quiz") return undefined;
     beat.current = startEduBeat();
-    return () => beat.current?.stop();
+    volume(0.08); // nhường chỗ cho nhịp trống trận đấu
+    return () => { beat.current?.stop(); volume(0.32); };
   }, [phase]);
   useEffect(() => () => clearTimeout(auto.current), []);
 

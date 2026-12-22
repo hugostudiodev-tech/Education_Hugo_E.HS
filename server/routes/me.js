@@ -2,7 +2,7 @@
 import express from 'express';
 import { requireUser } from '../lib/auth.js';
 import { fail, handle, limit } from '../lib/limits.js';
-import { finishLesson, savePrefs, snapshot, submitQuiz, thaw } from '../services/learning.js';
+import { finishLesson, savePrefs, snapshot, submitQuiz } from '../services/learning.js';
 import { DevSignup, Feedback, Promo, GemTxn, Learner, LessonFeedback, Receipt, Report } from '../models.js';
 import { checkNickname } from '../../packages/persona/nickname.js';
 import { checkAvatar } from '../../packages/persona/avatar.js';
@@ -33,11 +33,6 @@ router.post('/developer/signup', limit(5), handle(async (req) => {
 
 router.get('/me', handle((req, res) => { res.set('Cache-Control', 'private, no-store'); return snapshot(req.email, req.user); }));
 router.put('/me/settings', limit(30), handle(async (req) => ({ success: true, prefs: await savePrefs(req.email, req.body?.prefs) })));
-router.post('/me/streak/thaw', limit(10), handle(async (req) => {
-  const day = String(req.body?.day || '');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw fail(400, 'BAD_DAY', 'Ngày không hợp lệ.');
-  return { success: true, ...(await thaw(req.email, day)) };
-}));
 // Bằng chứng đồng ý (NĐ 13/2023): phiên bản điều khoản + thời điểm, ghi một lần cho mỗi phiên bản.
 router.post('/me/consent', limit(10), handle(async (req) => {
   const v = Number.parseInt(req.body?.v, 10);

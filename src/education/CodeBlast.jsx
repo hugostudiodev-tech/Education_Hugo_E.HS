@@ -2,7 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, RotateCw, Volume2, VolumeX, X, Zap } from "lucide-react";
 import { COLS, DECKS, JOKER, ROWS, cellsOf, dealGoal, emptyGrid, findRuns, fits, settle } from "../../packages/shared/codeBlast.js";
 import { powerOf } from "../../packages/shared/heroes.js";
-import { babble, chime, closeSound, fill, join, playTune, setSound, soundOn, wake } from "../galaxy/voices.js";
+import { babble, chime, fill, join, playTune, setSound, soundOn, volume, wake } from "../galaxy/voices.js";
 import { Art, HeroLive } from "./hero";
 import { useHero } from "./heroStore";
 import { AgainButton, ToolButton, startGame } from "./playStore";
@@ -25,7 +25,7 @@ export default function CodeBlast({ onClose, onGems }) {
   const [lang, setLang] = useState(null);
   const [run, setRun] = useState(0);
   const [muted, setMuted] = useState(!soundOn());
-  useEffect(() => { document.documentElement.classList.add("is-gaming"); return () => { document.documentElement.classList.remove("is-gaming"); fill(1); closeSound(); }; }, []);
+  useEffect(() => { document.documentElement.classList.add("is-gaming"); volume(0.9); return () => { document.documentElement.classList.remove("is-gaming"); fill(1); volume(0.32); }; }, []);
   const mute = () => { setSound(muted); setMuted(!muted); };
   const starting = useRef(false);
   const go = async (id) => {

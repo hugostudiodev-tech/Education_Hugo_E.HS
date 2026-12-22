@@ -19,7 +19,7 @@ import admin from './routes/admin.js';
 import practice from './routes/practice.js';
 import { inbox, push } from './routes/inbox.js';
 import { runReminders } from './services/learning.js';
-import { seedProducts } from './services/store.js';
+import { refundShields, seedProducts } from './services/store.js';
 import { seedOfficial, tellUpdate } from './services/social.js';
 
 for (const name of ['MONGODB_URI', 'BETTER_AUTH_SECRET']) {
@@ -67,6 +67,7 @@ app.use('/api', (_req, res) => res.status(404).json({ code: 'NOT_FOUND', error: 
 
 // Nhắc học theo giờ Việt Nam, phút 0 mỗi giờ.
 cron.schedule('0 * * * *', () => runReminders().catch((error) => console.error('[cron nhắc ghé]', error.message)), { timezone: 'Asia/Ho_Chi_Minh' });
+refundShields().catch((error) => console.error('[hoàn khiên]', error.message));
 seedProducts().catch((error) => console.error('[seed cửa hàng]', error.message));
 seedOfficial().catch((error) => console.error('[seed tài khoản chính thức]', error.message));
 

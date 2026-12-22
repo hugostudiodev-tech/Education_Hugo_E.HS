@@ -1,11 +1,13 @@
 // Tim và đồ nghề chơi game (packages/shared/gamePlay.js). Máy chủ giữ số, trình duyệt chỉ hiện.
 import { Learner, Product } from '../models.js';
 import { fail } from '../lib/limits.js';
-import { MAX_HEARTS, TOOLS, heartsNow } from '../../packages/shared/gamePlay.js';
+import { vnClock } from '../../packages/shared/eduPrefs.js';
+import { AD_DAILY, AD_SECONDS, MAX_HEARTS, TOOLS, heartsNow } from '../../packages/shared/gamePlay.js';
 
 const toolsOf = (raw) => Object.fromEntries(TOOLS.map((k) => [k, raw?.tools?.[k] || 0]));
-const view = (raw, now = Date.now()) => ({ ...heartsNow(raw, now), max: MAX_HEARTS, tools: toolsOf(raw) });
-const shown = ({ hearts, wait, max, tools }) => ({ hearts, wait, max, tools });
+const view = (raw, now = Date.now()) => ({ ...heartsNow(raw, now), max: MAX_HEARTS, tools: toolsOf(raw), ad: raw?.ad });
+const adsSeen = (ad) => (ad?.day === vnClock().day ? ad.n : 0);
+const shown = ({ hearts, wait, max, tools, ad }) => ({ hearts, wait, max, tools, ads: AD_DAILY - adsSeen(ad) });
 
 export async function playState(email) {
   return shown(view((await Learner.findOne({ email }).select('play').lean())?.play));
@@ -19,7 +21,7 @@ async function change(email, edit) {
     const now = view(doc.play);
     const next = edit({ ...now, tools: { ...now.tools } });
     const rev = doc.play?.rev || 0;
-    const saved = await Learner.updateOne({ email, 'play.rev': rev || null }, { $set: { play: { hearts: next.hearts, at: next.at, tools: next.tools, rev: rev + 1 } } });
+    const saved = await Learner.updateOne({ email, 'play.rev': rev || null }, { $set: { play: { hearts: next.hearts, at: next.at, tools: next.tools, ...(next.ad ? { ad: next.ad } : {}), rev: rev + 1 } } });
     if (saved.modifiedCount) return shown(view(next));
   }
   throw fail(409, 'BUSY', 'Bạn thao tác nhanh quá, thử lại nhé.');
@@ -38,6 +40,20 @@ export const useTool = (email, tool) => change(email, (p) => {
   if (p.tools[tool] < 1) throw fail(409, 'NO_TOOL', 'Bạn hết món này rồi.');
   p.tools[tool] -= 1;
   return p;
+});
+
+/** Bắt đầu xem quảng cáo: ghi giờ máy chủ, chưa cộng gì. */
+export const startAd = (email) => change(email, (p) => {
+  if (p.hearts >= MAX_HEARTS) throw fail(409, 'FULL', 'Lọ tim đang đầy rồi!');
+  if (adsSeen(p.ad) >= AD_DAILY) throw fail(409, 'NO_ADS', 'Hôm nay bạn xem đủ rồi, mai mình gặp lại nhé!');
+  return { ...p, ad: { day: vnClock().day, n: adsSeen(p.ad), at: Date.now() } };
+});
+/** Xem hết thì đầy lọ. Thời gian do máy chủ đo; mỗi lần bắt đầu chỉ nhận được một lần. */
+export const finishAd = (email) => change(email, (p) => {
+  const past = Date.now() - (p.ad?.at || 0);
+  if (!p.ad?.at || past > 10 * 60_000 || adsSeen(p.ad) >= AD_DAILY) throw fail(409, 'NO_AD', 'Lượt xem này đã hết hạn, bạn xem lại giúp mình nhé.');
+  if (past < (AD_SECONDS - 1) * 1000) throw fail(409, 'TOO_SOON', 'Bạn xem hết rồi mới nhận tim được nha.');
+  return { ...p, hearts: MAX_HEARTS, ad: { day: vnClock().day, n: adsSeen(p.ad) + 1, at: 0 } };
 });
 
 /** Cửa hàng giao đồ. Trả false khi tim đang đầy để hoàn Ngọc. */

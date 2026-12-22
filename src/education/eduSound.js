@@ -103,14 +103,16 @@ const TAP = [
   [".edu-bell", "ding"],
   [".edu-joy", "coin"],
   [".edu-topbar .edu-chip, .edu-pop button, .comm-post footer > *, .comm-back, .comm-media, .cmap-pop button, .edu-switch, .edu-set .edu-btn", "pop"],
+  [".q-stop.is-ready, .q-next, .ad-go, .me-hero, .rivals > *", "pop"],
   [".edu-btn, .cmap-info, .quiz-option, .edu-quiz-options button, .lesson-player-foot button, .edu-welcome-lang", "pop"],
+  ["button, a, summary, [role=switch], [role=tab], input[type=checkbox], select", "tick"], // còn lại: chạm vào đâu cũng có tiếng
 ];
 
 /** Gắn một lần cho cả site Edu; trả hàm gỡ. */
 export function installEduTapSounds() {
   const onDown = (event) => {
     const hit = TAP.find(([selector]) => event.target.closest?.(selector));
-    if (hit && !event.target.closest("[disabled]")) playEduSound(hit[1], { unlock: true });
+    if (hit && !event.target.closest("[disabled]") && !document.documentElement.classList.contains("is-gaming")) playEduSound(hit[1], { unlock: true });
   };
   document.addEventListener("pointerdown", onDown, { passive: true });
   return () => document.removeEventListener("pointerdown", onDown);

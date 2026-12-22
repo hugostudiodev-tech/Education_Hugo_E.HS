@@ -72,8 +72,8 @@ function NicknameStep({ initial, onSave, busy }) {
   const checked = checkNickname(value);
   return (
     <form className="persona-nick" onSubmit={(e) => { e.preventDefault(); if (checked.ok) onSave(checked.value); }}>
-      <input className="nick-font" value={value} onChange={(e) => setValue(e.target.value)} maxLength={NICKNAME_MAX * 4} placeholder={t("streak.social.nickPlaceholder")} aria-label={t("streak.social.nickLabel")} autoComplete="off" autoFocus />
-      <small className={value && !checked.ok ? "is-error" : ""}>{value && !checked.ok ? t(`streak.social.${checked.code}`) : t("streak.social.nickHint")}</small>
+      <input className="nick-font" value={value} onChange={(e) => setValue(e.target.value)} maxLength={NICKNAME_MAX * 4} placeholder={t("nick.nickPlaceholder")} aria-label={t("nick.nickLabel")} autoComplete="off" autoFocus />
+      <small className={value && !checked.ok ? "is-error" : ""}>{value && !checked.ok ? t(`nick.${checked.code}`) : t("nick.nickHint")}</small>
       <button type="submit" className="edu-btn" disabled={busy || !checked.ok}>{t("persona.next")}</button>
     </form>
   );
@@ -97,7 +97,7 @@ export function PersonaGate({ current, onDone, editOnly = false }) {
       if (next) setStage(next);
       else { notify.success(t("persona.saved")); playEduSound("success"); onDone(saved); }
     } catch (error) {
-      const key = `streak.social.${error.code}`;
+      const key = `nick.${error.code}`;
       notify.error(t(key) === key ? t("persona.failed") : t(key));
     } finally { setBusy(false); }
   };
@@ -149,16 +149,16 @@ export function PersonaInfoForm({ current, onSaved }) {
       notify.success(t("persona.saved"));
       onSaved(saved);
     } catch (error) {
-      const key = `streak.social.${error.code}`;
+      const key = `nick.${error.code}`;
       notify.error(t(key) === key ? t("persona.failed") : t(key));
     } finally { setBusy(false); }
   };
   return (
     <form className="persona-info" onSubmit={save}>
       <label>
-        <span>{t("streak.social.nickLabel")}</span>
+        <span>{t("nick.nickLabel")}</span>
         <input className="nick-font" value={nickname} onChange={(e) => setNickname(e.target.value)} maxLength={NICKNAME_MAX * 4} autoComplete="off" />
-        <small className={nickname && !nick.ok ? "is-error" : ""}>{nickname && !nick.ok ? t(`streak.social.${nick.code}`) : t("streak.social.nickHint")}</small>
+        <small className={nickname && !nick.ok ? "is-error" : ""}>{nickname && !nick.ok ? t(`nick.${nick.code}`) : t("nick.nickHint")}</small>
       </label>
       <label>
         <span>{t("persona.intro")}</span>

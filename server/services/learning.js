@@ -1,19 +1,18 @@
-// Học tập: ảnh chụp người học khi mở app, bài nhỏ, trắc nghiệm cuối step, chuỗi lửa,
-// mục tiêu ngày, nhắc học theo giờ. Logic chuỗi thuần nằm ở packages/shared/eduStreak.js.
+// Học tập: ảnh chụp người học khi mở app, bài nhỏ, trắc nghiệm cuối step, mục tiêu ngày, nhắc theo giờ.
 import { Activity, GemTxn, Learner } from '../models.js';
 import { addGems, GEMS_PER_CORRECT } from './gems.js';
 import { addXp, XP_PER_CORRECT, XP_PER_LESSON, XP_REVIEW } from './social.js';
 import { notify } from '../lib/notify.js';
 import { fail } from '../lib/limits.js';
-import { cleanEduPrefs, clockIn } from '../../packages/shared/eduPrefs.js';
+import { cleanEduPrefs, clockIn, dayStartIn } from '../../packages/shared/eduPrefs.js';
 
-// Ngày của người học theo múi giờ thiết bị (prefs.timeZone): chuỗi lửa, mục tiêu ngày, nhắc học.
+// Ngày của người học theo múi giờ thiết bị (prefs.timeZone): mục tiêu ngày, nhắc học.
 const zoneOf = (doc) => cleanEduPrefs(doc?.prefs).timeZone;
 async function todayOf(email) {
   const doc = await Learner.findOne({ email }).select('prefs').lean();
   return clockIn(new Date(), zoneOf(doc)).day;
 }
-import { THAW_PRICE, addDays, nextMilestone, streakView, studyToday, thawDay } from '../../packages/shared/eduStreak.js';
+import { addDays } from '../../packages/shared/eduNotes.js';
 import { heroView } from '../../packages/shared/heroes.js';
 import { findStep } from '../../packages/courses/index.js';
 import { stepLessons } from '../../packages/courses/coding/lessons.js';
@@ -43,7 +42,6 @@ export async function snapshot(email, user) {
     edu: {
       prefs: cleanEduPrefs(doc.prefs),
       today: { done: doc.day === day ? doc.dayDone : 0, goal: cleanEduPrefs(doc.prefs).dailyGoal },
-      streak: streakView(doc.streak, day),
       lessons: doc.lessonsDone || {},
     },
     learner: {
@@ -60,70 +58,14 @@ export async function snapshot(email, user) {
   };
 }
 
-/** Ghi chuỗi có điều kiện theo streakRev: hai máy nộp cùng lúc không cộng đôi ngày hay thưởng đôi mốc. */
-async function writeStreak(email, change) {
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const doc = await learnerOf(email);
-    const result = change(doc.streak);
-    const rev = doc.streakRev || 0;
-    const saved = await Learner.updateOne({ email, streakRev: rev }, { $set: { streak: result.state, streakRev: rev + 1, lastActiveAt: new Date() } });
-    if (saved.modifiedCount === 1) return result;
-  }
-  throw new Error('STREAK_BUSY');
-}
-
-async function payMilestone(email, milestone) {
-  if (!milestone) return null;
-  const { balance } = await addGems(email, milestone.gems, 'streak_milestone', { note: `Chuỗi lửa: mốc ${milestone.day} ngày`, refId: `streak-${milestone.day}` });
-  notify(email, { key: 'milestone', vars: { n: milestone.day, gems: milestone.gems }, url: '/streak', tag: 'edu-streak' });
-  return { ...milestone, balance };
-}
-
-/** Học đạt: giữ lửa hôm nay. Ôn lại một step/bài chỉ giữ lửa 1 lần mỗi 7 ngày (chống nộp script). */
-export async function noteStudy(email, { reviewOf } = {}) {
-  const day = await todayOf(email);
-  if (reviewOf) {
-    const key = `reviewedOn.${reviewOf}`;
-    const claimed = await Learner.updateOne(
-      { email, $or: [{ [key]: { $exists: false } }, { [key]: { $lte: addDays(day, -REVIEW_COOLDOWN_DAYS) } }] },
-      { $set: { [key]: day } },
-    );
-    if (claimed.modifiedCount !== 1) return null;
-  }
-  const { state, milestone } = await writeStreak(email, (raw) => studyToday(raw, day));
-  const paid = await payMilestone(email, milestone).catch((error) => { console.error('[streak milestone]', error.message); return null; });
-  return { streak: streakView(state, day), milestone: paid };
-}
-
-/** Phá băng một ngày bằng Ngọc: trừ trước, ghi chuỗi hỏng thì hoàn lại. */
-export async function thaw(email, frozenDay) {
-  const doc = await learnerOf(email);
-  const { day } = clockIn(new Date(), zoneOf(doc));
-  try { thawDay(doc.streak, frozenDay, day); } catch (error) { throw fail(400, error.code || 'BAD_DAY', error.message); }
-  const { balance } = await addGems(email, -THAW_PRICE, 'streak_thaw', { note: `Phá băng ngày ${frozenDay}` });
-  let result;
-  try {
-    result = await writeStreak(email, (raw) => thawDay(raw, frozenDay, day));
-  } catch (error) {
-    await addGems(email, THAW_PRICE, 'refund', { note: `Hoàn: chưa phá băng được ${frozenDay}` });
-    throw error;
-  }
-  const paid = await payMilestone(email, result.milestone).catch(() => null);
-  return { streak: streakView(result.state, day), milestone: paid, balance: paid?.balance ?? balance };
-}
-
-/** Khiên lửa: giữ một khiên có điều kiện rồi phá băng miễn phí; hỏng thì trả khiên. */
-export async function spendShield(email, frozenDay, today) {
-  const day = today || await todayOf(email);
-  const held = await Learner.updateOne({ email, shields: { $gt: 0 } }, { $inc: { shields: -1 } });
-  if (!held.modifiedCount) return null;
-  try {
-    const { state } = await writeStreak(email, (raw) => thawDay(raw, frozenDay, day));
-    return streakView(state, day);
-  } catch {
-    await Learner.updateOne({ email }, { $inc: { shields: 1 } });
-    return null;
-  }
+/** Ôn lại một step/bài: tính một lần mỗi 7 ngày (chống nộp script để cày XP). */
+async function freshReview(email, id) {
+  const day = await todayOf(email), key = `reviewedOn.${id}`;
+  const claimed = await Learner.updateOne(
+    { email, $or: [{ [key]: { $exists: false } }, { [key]: { $lte: addDays(day, -REVIEW_COOLDOWN_DAYS) } }] },
+    { $set: { [key]: day } },
+  );
+  return claimed.modifiedCount === 1;
 }
 
 export async function savePrefs(email, input) {
@@ -152,14 +94,15 @@ export async function finishLesson(email, lessonId, lesson, stars) {
   if (!stepDone && lesson > 0 && !have.includes(lesson - 1)) throw fail(409, 'LESSON_ORDER', 'Xem bài trước trước đã.');
   const added = await Learner.updateOne({ email }, { $addToSet: { [`lessonsDone.${lessonId}`]: lesson } });
   const fresh = added.modifiedCount === 1 && !stepDone;
-  Activity.create({ email, kind: 'lesson', stepId: lessonId, lesson }).catch(() => {});
+  const grade = Math.min(3, Math.max(1, Math.trunc(Number(stars)) || 1));
+  await Activity.create({ email, kind: 'lesson', stepId: lessonId, lesson, score: grade }).catch(() => {}); // chờ ghi xong: màn cuối bài đọc nhiệm vụ ngay sau đó
   Learner.updateOne({ email }, { $set: { lastStep: lessonId } }).catch(() => {}); // riêng: giữ modifiedCount ở trên chỉ đo bài mới
-  const eduStreak = await noteStudy(email, fresh ? {} : { reviewOf: `${lessonId}_l${lesson}` }).catch(() => null);
+  if (!fresh) freshReview(email, `${lessonId}_l${lesson}`).catch(() => {});
   if (fresh) addXp(email, XP_PER_LESSON).catch(() => {});
   // Mỗi bài nhỏ thưởng một lần: 3 Ngọc, thêm 1–2 theo số sao. Sao do trình duyệt đếm nên phần chênh giữ nhỏ.
-  const gems = fresh ? 2 + Math.min(3, Math.max(1, Math.trunc(Number(stars)) || 1)) : 0;
+  const gems = fresh ? 2 + grade : 0;
   const paid = gems ? await addGems(email, gems, 'lesson', { note: `Xong bài ${lesson + 1} · ${lessonId}`, refId: `lesson-${lessonId}-${lesson}` }) : null;
-  return { success: true, gems, lessons: [...new Set([...have, lesson])].sort((a, b) => a - b), eduStreak, balance: paid?.balance ?? eduStreak?.milestone?.balance };
+  return { success: true, gems, lessons: [...new Set([...have, lesson])].sort((a, b) => a - b), balance: paid?.balance };
 }
 
 /** Sổ câu sai: giữ các câu sai ở lần làm gần nhất (chỉ số câu trong đề; xáo chỉ đổi thứ tự phương án). */
@@ -181,9 +124,8 @@ export async function submitQuiz(email, lessonId, answers) {
       noteMistakes(email, lessonId, review.review);
       Activity.create({ email, kind: 'review', stepId: lessonId, score: review.score, passed: review.passed }).catch(() => {});
     }
-    const eduStreak = review?.passed ? await noteStudy(email, { reviewOf: lessonId }).catch(() => null) : null;
-    if (eduStreak) addXp(email, XP_REVIEW).catch(() => {});
-    return { success: true, alreadyCompleted: true, eduStreak, balance: eduStreak?.milestone?.balance ?? doc.gems, ...review, passPercent: PASS_PERCENT };
+    if (review?.passed && await freshReview(email, lessonId).catch(() => false)) addXp(email, XP_REVIEW).catch(() => {});
+    return { success: true, alreadyCompleted: true, balance: doc.gems, ...review, passPercent: PASS_PERCENT };
   }
   const gate = getCoderLessonGate(completed, lessonId);
   if (!gate.unlocked) throw fail(409, gate.code, `Hoàn thành các step trước theo thứ tự. Step đầu tiên còn thiếu: ${gate.missingLessons[0]}.`);
@@ -202,7 +144,6 @@ export async function submitQuiz(email, lessonId, answers) {
   if (!graded.passed) {
     return { code: 'QUIZ_BELOW_PASS', ...graded, passPercent: PASS_PERCENT, error: `Đạt ${graded.score}%, cần từ ${PASS_PERCENT}%. Ôn lại phần chưa vững rồi làm lại.` };
   }
-  const eduStreak = await noteStudy(email).catch(() => null);
   // $addToSet chỉ thêm một lần: hai máy nộp cùng lúc không nhận thưởng đôi.
   const added = await Learner.updateOne({ email }, { $addToSet: { completed: lessonId } });
   let balance = doc.gems || 0;
@@ -225,56 +166,25 @@ export async function submitQuiz(email, lessonId, answers) {
       stageReward = { stage: stage.id, gems: STAGE_REWARDS[stage.id] };
     }
   }
-  if (eduStreak?.milestone?.balance) balance = Math.max(balance, eduStreak.milestone.balance);
-  return { success: true, balance, gemsEarned, stageReward, ...graded, passPercent: PASS_PERCENT, eduStreak };
+  return { success: true, balance, gemsEarned, stageReward, ...graded, passPercent: PASS_PERCENT };
 }
 
 /**
- * Chạy mỗi giờ. Mọi mốc theo GIỜ ĐỊA PHƯƠNG của từng người học (prefs.timeZone, lấy từ thiết bị):
- * nhắc đúng giờ người học chọn; 21h gọi lần cuối; 8h dùng Khiên lửa rồi báo lửa vừa đóng băng.
+ * Chạy mỗi giờ: nhắc đúng giờ ĐỊA PHƯƠNG người học chọn (prefs.timeZone), mỗi ngày một lần, bỏ qua người hôm nay đã ghé làm bài.
  * ponytail: lọc giờ địa phương trong JS, quét tối đa 5000 người hoạt động mỗi giờ — đủ cho quy mô hiện tại;
  * đông hơn thì lưu sẵn thời điểm UTC của lượt nhắc kế tiếp để lọc bằng index.
  */
 export async function runReminders(now = new Date()) {
-  const active = { $gte: new Date(now - 30 * DAY_MS) };
-  const people = await Learner.find({ lastActiveAt: active })
-    .select('email streak prefs shields remindedDay lastCallDay frozenNoticeDay').limit(5000).lean();
+  const people = await Learner.find({ lastActiveAt: { $gte: new Date(now - 30 * DAY_MS) } }).select('email prefs completed remindedDay').limit(5000).lean();
   let sent = 0;
   for (const doc of people) {
     const prefs = cleanEduPrefs(doc.prefs);
     const { day, hour } = clockIn(now, prefs.timeZone);
-    const v = Number(day.replaceAll('-', ''));
-    let streak = streakView(doc.streak, day);
-    const yesterday = addDays(day, -1);
-    if (prefs.reminder && hour === prefs.reminderHour && doc.remindedDay !== day && !streak.studiedToday) {
-      const next = nextMilestone(streak.count);
-      const key = !streak.count ? 'remindNew' : next.day === streak.count + 1 ? 'nearMilestone' : 'remind';
-      await notify(doc.email, { key, vars: { n: streak.count, m: next.day, gems: next.gems, v }, url: '/learn', tag: 'edu-reminder' });
-      await Learner.updateOne({ _id: doc._id }, { $set: { remindedDay: day } });
-      sent += 1;
-    }
-    let noticed = doc.frozenNoticeDay === day;
-    if (hour === 8 && !noticed && doc.shields > 0 && streak.count >= 1 && streak.frozen.includes(yesterday)) {
-      const saved = await spendShield(doc.email, yesterday, day);
-      if (saved) {
-        streak = saved;
-        noticed = true;
-        await Learner.updateOne({ _id: doc._id }, { $set: { frozenNoticeDay: day } });
-        if (prefs.reminder) await notify(doc.email, { key: 'shield', vars: { n: saved.count, s: doc.shields - 1 }, url: '/streak', tag: 'edu-streak' });
-        sent += 1;
-      }
-    }
-    if (!prefs.reminder) continue;
-    if (hour === 21 && doc.lastCallDay !== day && streak.count >= 3 && !streak.studiedToday) {
-      await notify(doc.email, { key: 'lastCall', vars: { n: streak.count, f: streak.freezesThisMonth, v }, url: '/streak', tag: 'edu-streak' });
-      await Learner.updateOne({ _id: doc._id }, { $set: { lastCallDay: day } });
-      sent += 1;
-    }
-    if (hour === 8 && !noticed && streak.count > 0 && streak.frozen.includes(yesterday)) {
-      await notify(doc.email, { key: 'frozen', vars: { n: streak.count, f: streak.freezesThisMonth, v }, url: '/streak', tag: 'edu-streak' });
-      await Learner.updateOne({ _id: doc._id }, { $set: { frozenNoticeDay: day } });
-      sent += 1;
-    }
+    if (!prefs.reminder || hour !== prefs.reminderHour || doc.remindedDay === day) continue;
+    if (await Activity.exists({ email: doc.email, kind: { $in: ['lesson', 'quiz', 'review', 'game', 'challenge'] }, createdAt: { $gte: dayStartIn(day, prefs.timeZone) } })) continue;
+    await notify(doc.email, { key: doc.completed?.length ? 'remind' : 'remindNew', vars: { v: Number(day.replaceAll('-', '')) }, url: '/learn', tag: 'edu-reminder' });
+    await Learner.updateOne({ _id: doc._id }, { $set: { remindedDay: day } });
+    sent += 1;
   }
   return { sent };
 }

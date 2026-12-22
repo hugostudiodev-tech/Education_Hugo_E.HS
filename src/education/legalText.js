@@ -2,7 +2,7 @@
 // Ba bản phải cùng nội dung; bản tiếng Anh là bản gốc. Mọi khẳng định ở đây phải khớp với hệ thống thật:
 // sửa luồng dữ liệu (thêm nhà cung cấp, đổi thời hạn lưu, thêm loại dữ liệu) thì sửa văn bản này.
 // Đổi nội dung đáng kể → cập nhật UPDATED và báo người học (push/hộp thông báo).
-export const UPDATED = { en: "7 November 2026", vi: "07/11/2026", zh: "2026年11月7日" };
+export const UPDATED = { en: "22 December 2026", vi: "22/12/2026", zh: "2026年12月22日" };
 export const UPDATED_LABEL = { en: "Last updated", vi: "Cập nhật lần cuối", zh: "最后更新" };
 export const CONTACT = "contact@hugowishpax.studio";
 
@@ -34,16 +34,16 @@ const EN = {
         ],
       },
       {
-        h: "4. Gems, XP and streaks",
+        h: "4. Gems, XP and quests",
         p: [
-          "Gems, XP, streaks, milestones and league positions are in-service motivational features. They carry no monetary value, cannot be redeemed for cash and confer no proprietary right. Their rules are computed exclusively by our servers, and we may recalibrate them to preserve fairness.",
+          "Gems, XP, daily quests, challenges and league positions are in-service motivational features. They carry no monetary value, cannot be redeemed for cash and confer no proprietary right. Their rules are computed exclusively by our servers, and we may recalibrate them to preserve fairness.",
           "Any attempt to obtain gems, XP or progress by automation, scripted submissions, exploitation of defects or collusion is prohibited. We may reverse illegitimately obtained balances and suspend the accounts concerned.",
         ],
       },
       {
         h: "5. The item shop",
         p: [
-          "You may exchange gems for items in the Store. Each item takes effect as soon as the purchase succeeds: a badge is worn on your member card and public profile; Double XP doubles league XP for the stated number of hours, and further purchases add to the remaining time; a Streak Shield automatically thaws a day you missed at 8 a.m. the following morning, up to five shields at a time; hearts are added to your heart bar; game tools (magnifier, swap ticket, star bomb, battery) are kept until you use them in the game corner and cannot be used in friend challenges. Each game costs one heart, one heart returns free of charge every ten minutes up to five, and lessons never cost hearts. Prices, stock and descriptions are shown before you confirm.",
+          "You may exchange gems for items in the Store. Each item takes effect as soon as the purchase succeeds: a badge is worn on your member card and public profile; Double XP doubles league XP for the stated number of hours, and further purchases add to the remaining time; hearts are added to your heart jar; game tools (magnifier, swap ticket, star bomb, battery) are kept until you use them in the game corner and cannot be used in friend challenges. Each game costs one heart, one heart returns free of charge every ten minutes up to five, and lessons never cost hearts. If you choose to, you may also watch a short advertisement for Hugo Studio’s own services to fill the jar, up to twice a day; it is labelled as an advertisement, never plays by itself and can be closed at any moment, in which case no hearts are added. Prices, stock and descriptions are shown before you confirm.",
           "Items are personal and cannot be transferred, resold or exchanged for money. A completed purchase is final; if an item cannot be applied for a technical reason, the purchase is cancelled and the gems are returned automatically. We may adjust prices, withdraw items or change stock at any time without affecting items you already hold.",
         ],
       },
@@ -51,7 +51,7 @@ const EN = {
         h: "6. Course content and intellectual property",
         p: [
           "Lessons, quizzes, illustrations, mascots, source code samples and the curriculum itself are the work of Hugo Studio and are protected by copyright. Real photographs used in lessons are reproduced under the Creative Commons licence credited beneath each one, and the SQLite engine that runs the SQL exercises is in the public domain. You may use them for your personal learning. You may not scrape, republish, sell or systematically reproduce them without written permission.",
-          "Code you write while following a lesson belongs to you. Third-party assets are used under their own licences, which are credited where they appear (for example the pixel-art character style by DiceBear under CC0, and the “Spiro Streak” flame animation under CC BY 4.0).",
+          "Code you write while following a lesson belongs to you. Third-party assets are used under their own licences, which are credited where they appear (for example the pixel-art character style by DiceBear under CC0).",
         ],
       },
       {
@@ -108,9 +108,9 @@ const EN = {
           "Social links — optional links to your Facebook, Instagram, TikTok, GitHub or YouTube profile that you choose to add; they are shown publicly on your Hugo Lab profile and you can remove them at any time.",
           "Private profile — your date of birth and province/city (required), and your interests and gender (optional, you may skip). We use them to verify your age and protect learners under 16, to suggest friends of a similar age, nearby or with shared interests (gender is never used for friend suggestions). If you choose Lesbian, Gay, Bisexual or Transgender, this is sensitive personal data: we record it only with your separate explicit consent, never use it for suggestions or statistics shown to anyone, and you can change or delete it anytime, to suggest suitable projects and events, and for aggregate statistics. They stay private by default; in Settings you can switch each item to public so it appears on your profile (a public date of birth shows only the day and month). We never ask for your street address.",
           "Profile identity (Persona) — nickname, pixel-art character and short introduction. These are used within your own account; your real name, email and photograph are not displayed on the Ads page.",
-          "Learning data — completed steps and lessons, quiz answers, scores and number of attempts, a learning activity log (each lesson finished and quiz attempt, with its time), your mistake book (which quiz questions you last answered wrong), daily quest progress, last active time, streak calendar, XP, daily goals and personal settings. SQL exercises run entirely inside your browser; what you type there is kept only on your device as a draft and is never sent to us.",
+          "Learning data — completed steps and lessons, quiz answers, scores and number of attempts, a learning activity log (each lesson finished, quiz attempt and game played, with its time), your mistake book (which quiz questions you last answered wrong), daily quest and challenge progress, last active time, XP, daily goals and personal settings. SQL exercises run entirely inside your browser; what you type there is kept only on your device as a draft and is never sent to us.",
           "Friend challenges — who challenged whom, the step the games are built from, and each side's score per round and playing time. Your crew — the character you travel with, its level, clothes and opened chests — and your fly-ahead results are stored with your progress. Only the two friends in a challenge see it: your opponent sees your nickname, character and score, and sees your score only after finishing their own attempt.",
-          "Store data — items you have bought, the badge you wear, remaining Streak Shields, Double XP time, hearts and game tools, together with the gem transactions that paid for them.",
+          "Store data — items you have bought, the badge you wear, Double XP time, hearts, game tools and how many Hugo Studio advertisements you chose to watch today, together with the gem transactions that paid for them.",
           "Feedback — your ratings and comments in the Hugo Lab survey, and the reports and support requests you send; you can review all of them under Profile › Feedback history.",
           "Interaction data — likes you add to administrator notices. For learners aged 14–15, we also store the parent or guardian phone number and the learner's confirmation of permission.",
           "Device and notification data — push subscriptions with the device language, notifications delivered to your inbox, and technical security records such as IP address and user agent, used to detect abuse.",
@@ -120,13 +120,13 @@ const EN = {
       {
         h: "3. Why we process it",
         list: [
-          "To provide the service you requested: authentication, lessons, progress, streaks, the item shop and Ads likes (performance of our agreement with you).",
+          "To provide the service you requested: authentication, lessons, progress, quests, the item shop and Ads likes (performance of our agreement with you).",
           "To keep the service safe: rate limiting, abuse detection, moderation and the handling of reports (legitimate interest and legal obligation).",
           "To support learners: administrators review progress and activity to help when you are stuck, correct progress errors and improve course content (performance of our agreement and legitimate interest).",
-          "To send study reminders, streak alerts and account notices — only where you have enabled notifications, and always adjustable in Profile (consent).",
-          "To send a limited number of emails: a welcome message, account and security notices, streak milestones and, once a month between the 1st and the 7th, a trilingual letter inviting voluntary feedback and support for Hugo Lab. Every non-essential email can be switched off with the email setting in Profile; security and account notices remain (consent and legitimate interest).",
+          "To send reminders and account notices — only where you have enabled notifications, and always adjustable in Profile (consent).",
+          "To send a limited number of emails: a welcome message, account and security notices and, once a month between the 1st and the 7th, a trilingual letter inviting voluntary feedback and support for Hugo Lab. Every non-essential email can be switched off with the email setting in Profile; security and account notices remain (consent and legitimate interest).",
         ],
-        p: ["We do not use your data for advertising, we do not build marketing profiles, and we do not make decisions producing legal effects about you by automated means alone."],
+        p: ["Advertisements for Hugo Studio’s own services are the same for everyone and are not chosen using your data. We do not build marketing profiles, and we do not make decisions producing legal effects about you by automated means alone."],
       },
       {
         h: "4. Service providers",
@@ -208,7 +208,7 @@ const EN = {
       {
         h: "Be honest",
         list: [
-          "Do not cheat on quizzes, automate submissions or exploit defects to inflate gems, XP or streaks, and do not trade store items for money.",
+          "Do not cheat on quizzes, automate submissions or exploit defects to inflate gems, XP or quests, and do not trade store items for money.",
           "Do not include pirated material or links to malware or phishing in anything you submit.",
           "No spam, advertising, referral schemes or repeated identical submissions.",
         ],
@@ -242,17 +242,17 @@ const VI = {
         "Bạn đăng nhập bằng Google, Discord hoặc bằng khoá truy cập (Face ID, vân tay hoặc mã PIN của thiết bị). Bạn có trách nhiệm giữ an toàn thiết bị và thông tin đăng nhập, và chịu trách nhiệm cho mọi hoạt động dưới tài khoản của mình. Hãy báo ngay cho chúng tôi nếu nghi ngờ có truy cập trái phép.",
         "Hành trình và tài khoản đều miễn phí, tài khoản không hết hạn. Chúng tôi có thể đóng tài khoản vi phạm Điều khoản này.",
       ] },
-      { h: "4. Ngọc, XP và chuỗi lửa", p: [
-        "Ngọc, XP, chuỗi lửa, mốc thưởng và thứ hạng thi đua là tính năng tạo động lực trong dịch vụ. Chúng không có giá trị tiền tệ, không quy đổi được thành tiền mặt và không tạo ra quyền sở hữu nào. Quy tắc của chúng do máy chủ của chúng tôi tính toán, và có thể được điều chỉnh để giữ công bằng.",
+      { h: "4. Ngọc, XP và nhiệm vụ", p: [
+        "Ngọc, XP, nhiệm vụ ngày, thử thách và thứ hạng thi đua là tính năng tạo động lực trong dịch vụ. Chúng không có giá trị tiền tệ, không quy đổi được thành tiền mặt và không tạo ra quyền sở hữu nào. Quy tắc của chúng do máy chủ của chúng tôi tính toán, và có thể được điều chỉnh để giữ công bằng.",
         "Mọi hành vi kiếm Ngọc, XP hoặc tiến độ bằng tự động hoá, nộp bài bằng script, khai thác lỗi hay thông đồng đều bị cấm. Chúng tôi có thể thu hồi số dư có được trái phép và tạm khoá các tài khoản liên quan.",
       ] },
       { h: "5. Cửa hàng vật phẩm", p: [
-        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; Khiên lửa tự phá băng ngày bạn lỡ hẹn vào 8 giờ sáng hôm sau, giữ tối đa năm khiên; tim được cộng vào thanh tim; đồ nghề chơi game (kính soi, vé đổi đề, bom sao, pin) được giữ tới khi bạn dùng trong Góc trò chơi và không dùng được khi thách đấu bạn bè. Mỗi lượt chơi tốn một tim, cứ mười phút tự hồi một tim miễn phí, tối đa năm tim; xem bài không tốn tim. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
+        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; tim được cộng vào lọ tim; đồ nghề chơi game (kính soi, vé đổi đề, bom sao, pin) được giữ tới khi bạn dùng trong Góc trò chơi và không dùng được khi thách đấu bạn bè. Mỗi lượt chơi tốn một tim, cứ mười phút tự hồi một tim miễn phí, tối đa năm tim; xem bài không tốn tim. Nếu muốn, bạn có thể tự bấm xem một quảng cáo ngắn về dịch vụ của chính Hugo Studio để đầy lọ tim, tối đa hai lần mỗi ngày; quảng cáo luôn ghi rõ là quảng cáo, không tự phát và đóng được bất cứ lúc nào, đóng sớm thì không nhận tim. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
         "Vật phẩm thuộc về cá nhân bạn, không chuyển nhượng, bán lại hay đổi thành tiền. Giao dịch đã hoàn tất là cuối cùng; nếu vì lý do kỹ thuật mà vật phẩm không áp dụng được, giao dịch bị huỷ và Ngọc được hoàn tự động. Chúng tôi có thể đổi giá, ngừng bán hoặc thay đổi số lượng bất cứ lúc nào mà không ảnh hưởng tới vật phẩm bạn đang có.",
       ] },
       { h: "6. Nội dung hành trình và sở hữu trí tuệ", p: [
         "Bài chia sẻ, trắc nghiệm, hình minh hoạ, nhân vật, mã nguồn mẫu và bộ bài là tác phẩm của Hugo Studio và được bảo hộ quyền tác giả. Ảnh thực tế trong bài được dùng theo giấy phép Creative Commons ghi công ngay dưới mỗi ảnh, và công cụ SQLite chạy bài tập SQL thuộc phạm vi công cộng. Bạn được dùng nội dung để tự tìm hiểu; không được cào, đăng lại, bán hoặc sao chép có hệ thống khi chưa có văn bản cho phép.",
-        "Mã bạn viết khi làm theo bài chia sẻ thuộc về bạn. Tài nguyên của bên thứ ba được dùng theo giấy phép riêng và được ghi công tại nơi xuất hiện (ví dụ phong cách nhân vật pixel của DiceBear theo CC0, hoạt cảnh lửa “Spiro Streak” theo CC BY 4.0).",
+        "Mã bạn viết khi làm theo bài chia sẻ thuộc về bạn. Tài nguyên của bên thứ ba được dùng theo giấy phép riêng và được ghi công tại nơi xuất hiện (ví dụ phong cách nhân vật pixel của DiceBear theo CC0).",
       ] },
       { h: "7. Ads và dữ liệu người dùng nhập", p: [
         "Trang Ads chỉ hiển thị chương trình, sự kiện và thông báo do quản trị viên Hugo Lab đăng. Người dùng không thể đăng bài, bình luận hay kết bạn; chỉ có thể xem và thêm hoặc bỏ lượt thích.",
@@ -287,21 +287,21 @@ const VI = {
         "Liên kết mạng xã hội — link tới trang Facebook, Instagram, TikTok, GitHub hoặc YouTube mà bạn tự chọn thêm (không bắt buộc); hiển thị công khai trên hồ sơ Hugo Lab và bạn xoá được bất cứ lúc nào.",
         "Hồ sơ riêng tư — ngày sinh và tỉnh/thành phố (bắt buộc), sở thích và giới tính (không bắt buộc, có thể bỏ qua). Dùng để xác minh tuổi và bảo vệ người dùng dưới 16 tuổi, gợi ý bạn bè cùng độ tuổi, cùng khu vực hoặc cùng sở thích (giới tính không dùng để gợi ý bạn bè). Nếu bạn chọn Lesbian, Gay, Bisexual hoặc Transgender, đây là dữ liệu cá nhân nhạy cảm: chỉ được ghi khi bạn đồng ý riêng và rõ ràng, không dùng để gợi ý hay thống kê hiển thị cho bất kỳ ai, và bạn sửa hoặc xoá được bất cứ lúc nào, gợi ý dự án và sự kiện phù hợp, và thống kê tổng hợp. Mặc định riêng tư; trong Cài đặt bạn có thể bật công khai từng mục để hiện trên hồ sơ (ngày sinh công khai chỉ hiện ngày và tháng). Chúng tôi không hỏi số nhà hay địa chỉ đường.",
         "Danh tính hồ sơ (Persona) — biệt danh, nhân vật pixel và lời giới thiệu ngắn. Các thông tin này được dùng trong tài khoản của bạn; tên thật, email và ảnh của bạn không hiển thị trên trang Ads.",
-        "Dữ liệu tiến độ — step và bài đã xem, câu trả lời, điểm và số lần làm trắc nghiệm, nhật ký hoạt động (mỗi bài chia sẻ xong và mỗi lần làm trắc nghiệm, kèm thời điểm), sổ câu sai (các câu trắc nghiệm bạn làm sai ở lần gần nhất), tiến độ nhiệm vụ ngày, thời điểm hoạt động gần nhất, lịch chuỗi lửa, XP, mục tiêu ngày và cài đặt cá nhân. Bài tập SQL chạy hoàn toàn trong trình duyệt; những gì bạn gõ ở đó chỉ lưu nháp trên thiết bị của bạn và không bao giờ gửi về chúng tôi.",
+        "Dữ liệu tiến độ — step và bài đã xem, câu trả lời, điểm và số lần làm trắc nghiệm, nhật ký hoạt động (mỗi bài chia sẻ xong, mỗi lần làm trắc nghiệm và mỗi ván chơi, kèm thời điểm), sổ câu sai (các câu trắc nghiệm bạn làm sai ở lần gần nhất), tiến độ nhiệm vụ ngày và thử thách, thời điểm hoạt động gần nhất, XP, mục tiêu ngày và cài đặt cá nhân. Bài tập SQL chạy hoàn toàn trong trình duyệt; những gì bạn gõ ở đó chỉ lưu nháp trên thiết bị của bạn và không bao giờ gửi về chúng tôi.",
         "Thách đấu bạn bè — ai thách ai, step được chọn để dựng trò chơi, điểm từng ván và thời gian chơi của mỗi bên. Phi hành đoàn của bạn (nhân vật đi cùng, cấp, quần áo, số rương đã mở) và kết quả bay vượt được lưu cùng tiến độ. Chỉ hai người trong thách đấu thấy: đối thủ thấy biệt danh, nhân vật và điểm của bạn, và chỉ thấy điểm sau khi tự làm xong bài.",
-        "Dữ liệu Cửa hàng — vật phẩm đã mua, huy hiệu đang đeo, số Khiên lửa, thời gian Nhân đôi XP, số tim và đồ nghề chơi game còn lại, cùng các giao dịch Ngọc đã thanh toán.",
+        "Dữ liệu Cửa hàng — vật phẩm đã mua, huy hiệu đang đeo, thời gian Nhân đôi XP, số tim, đồ nghề chơi game còn lại và số lần bạn tự chọn xem quảng cáo Hugo Studio trong ngày, cùng các giao dịch Ngọc đã thanh toán.",
         "Phản hồi — điểm và góp ý của bạn trong khảo sát Hugo Lab, các báo cáo và yêu cầu hỗ trợ bạn gửi; bạn xem lại được tất cả ở Hồ sơ › Lịch sử phản hồi.",
         "Dữ liệu tương tác — lượt thích bạn đặt trên thông báo của Admin. Với người dùng 14–15 tuổi, chúng tôi còn lưu số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép.",
         "Dữ liệu thiết bị và thông báo — đăng ký nhận thông báo đẩy kèm ngôn ngữ thiết bị, thông báo trong hộp thư, và bản ghi bảo mật kỹ thuật như địa chỉ IP và user agent dùng để phát hiện lạm dụng.",
         "Số đo hiệu năng — số đo tốc độ trang và lỗi ẩn danh, không chứa định danh nào của bạn.",
       ] },
       { h: "3. Vì sao chúng tôi xử lý", list: [
-        "Để cung cấp dịch vụ bạn yêu cầu: đăng nhập, bài chia sẻ, tiến độ, chuỗi lửa, Cửa hàng và lượt thích Ads (thực hiện thoả thuận với bạn).",
+        "Để cung cấp dịch vụ bạn yêu cầu: đăng nhập, bài chia sẻ, tiến độ, nhiệm vụ, Cửa hàng và lượt thích Ads (thực hiện thoả thuận với bạn).",
         "Để giữ an toàn cho dịch vụ: giới hạn tần suất, phát hiện lạm dụng, kiểm duyệt và xử lý báo cáo (lợi ích chính đáng và nghĩa vụ pháp lý).",
         "Để hỗ trợ người dùng: quản trị viên xem tiến độ và hoạt động để giúp khi bạn gặp khó, sửa lỗi tiến độ và cải thiện nội dung hành trình (thực hiện thoả thuận với bạn và lợi ích chính đáng).",
-        "Để gửi nhắc ghé, cảnh báo chuỗi lửa và thông báo tài khoản — chỉ khi bạn bật thông báo, và luôn chỉnh được trong Hồ sơ (sự đồng ý).",
-        "Để gửi một số ít email: thư chào mừng, thông báo tài khoản và bảo mật, mốc chuỗi lửa, và mỗi tháng một lần trong khoảng ngày 01–07, một lá thư ba ngôn ngữ mời bạn tự nguyện góp ý và ủng hộ Hugo Lab. Mọi email không thiết yếu đều tắt được bằng công tắc email trong Hồ sơ; thông báo bảo mật và tài khoản vẫn được gửi (sự đồng ý và lợi ích chính đáng).",
-      ], p: ["Chúng tôi không dùng dữ liệu của bạn cho quảng cáo, không lập hồ sơ tiếp thị và không đưa ra quyết định có hệ quả pháp lý đối với bạn chỉ bằng phương tiện tự động."] },
+        "Để gửi nhắc ghé và thông báo tài khoản — chỉ khi bạn bật thông báo, và luôn chỉnh được trong Hồ sơ (sự đồng ý).",
+        "Để gửi một số ít email: thư chào mừng, thông báo tài khoản và bảo mật, và mỗi tháng một lần trong khoảng ngày 01–07, một lá thư ba ngôn ngữ mời bạn tự nguyện góp ý và ủng hộ Hugo Lab. Mọi email không thiết yếu đều tắt được bằng công tắc email trong Hồ sơ; thông báo bảo mật và tài khoản vẫn được gửi (sự đồng ý và lợi ích chính đáng).",
+      ], p: ["Quảng cáo về dịch vụ của chính Hugo Studio giống nhau với mọi người, không chọn theo dữ liệu của bạn. Chúng tôi không lập hồ sơ tiếp thị và không đưa ra quyết định có hệ quả pháp lý đối với bạn chỉ bằng phương tiện tự động."] },
       { h: "4. Nhà cung cấp dịch vụ", p: ["Chúng tôi dùng một số ít bên xử lý, mỗi bên chỉ được xử lý dữ liệu theo chỉ dẫn của chúng tôi:"], list: [
         "MongoDB Atlas (cơ sở dữ liệu), Render (máy chủ ứng dụng), Vercel (lưu trữ web) và Cloudflare (phân phối và bảo vệ mạng).",
         "Google và Discord, chỉ cho việc đăng nhập khi bạn chọn.",
@@ -348,7 +348,7 @@ const VI = {
         "Biệt danh, nhân vật và lời giới thiệu không được xúc phạm, gây hiểu lầm hay mạo danh người hoặc tổ chức khác.",
       ] },
       { h: "Trung thực", list: [
-        "Không gian lận trắc nghiệm, tự động nộp bài hay khai thác lỗi để thổi phồng Ngọc, XP hoặc chuỗi lửa, và không mua bán vật phẩm Cửa hàng bằng tiền.",
+        "Không gian lận trắc nghiệm, tự động nộp bài hay khai thác lỗi để thổi phồng Ngọc, XP hoặc nhiệm vụ, và không mua bán vật phẩm Cửa hàng bằng tiền.",
         "Không gửi nội dung vi phạm bản quyền hay liên kết tới mã độc, lừa đảo.",
         "Không spam, quảng cáo, chương trình giới thiệu hay gửi lặp lại cùng một nội dung.",
       ] },
@@ -378,17 +378,17 @@ const ZH = {
         "你可以使用 Google、Discord 或通行密钥（Face ID、指纹或设备 PIN）登录。你有责任保护能访问账户的设备和凭据，并对账户下的所有活动负责。如怀疑有未经授权的访问，请立即通知我们。",
         "课程和账户均免费，账户不会过期。对于违反本条款的账户，我们可以将其关闭。",
       ] },
-      { h: "4. 宝石、XP 与连胜", p: [
-        "宝石、XP、连胜、里程碑和排行名次是服务内的激励功能，不具有货币价值，不能兑换现金，也不产生任何所有权。其规则仅由我们的服务器计算，我们可为维护公平而调整。",
+      { h: "4. 宝石、XP 与任务", p: [
+        "宝石、XP、每日任务、挑战和排行名次是服务内的激励功能，不具有货币价值，不能兑换现金，也不产生任何所有权。其规则仅由我们的服务器计算，我们可为维护公平而调整。",
         "禁止通过自动化、脚本提交、利用漏洞或串通等方式获取 宝石、XP 或进度。我们可收回不正当获得的余额并暂停相关账户。",
       ] },
       { h: "5. 道具商店", p: [
-        "你可以在商店用 宝石 兑换道具。道具在购买成功后立即生效：徽章会佩戴在会员卡和公开主页上；双倍 XP 在标明的小时数内使排行 XP 翻倍，再次购买会累加剩余时间；火焰护盾会在你漏学后的次日早上 8 点自动为那一天破冰，最多同时持有五个；爱心会加入你的爱心栏；游戏道具（放大镜、换题券、星星炸弹、电池）会保留到你在游戏角使用为止，不能用于好友挑战。每局游戏消耗一颗心，每十分钟免费恢复一颗，最多五颗；浏览课程不消耗爱心。确认前会显示价格、库存和说明。",
+        "你可以在商店用 宝石 兑换道具。道具在购买成功后立即生效：徽章会佩戴在会员卡和公开主页上；双倍 XP 在标明的小时数内使排行 XP 翻倍，再次购买会累加剩余时间；爱心会加入你的爱心罐；游戏道具（放大镜、换题券、星星炸弹、电池）会保留到你在游戏角使用为止，不能用于好友挑战。每局游戏消耗一颗心，每十分钟免费恢复一颗，最多五颗；浏览课程不消耗爱心。你也可以自愿观看一段介绍 Hugo Studio 自有服务的短广告来装满爱心罐，每天最多两次；广告会明确标注，不会自动播放，随时可以关闭，提前关闭则不会获得爱心。确认前会显示价格、库存和说明。",
         "道具归你个人所有，不得转让、转售或兑换成金钱。已完成的购买为最终交易；若因技术原因道具无法生效，购买将被取消并自动退还 宝石。我们可随时调整价格、下架道具或更改库存，但不影响你已拥有的道具。",
       ] },
       { h: "6. 课程内容与知识产权", p: [
         "课程、测验、插图、角色、示例源代码及课程体系本身均为 Hugo Studio 的作品，受著作权保护。课程中的实景照片依据每张照片下方注明的知识共享许可使用，运行 SQL 练习的 SQLite 引擎属于公有领域。你可将内容用于个人学习；未经书面许可，不得抓取、转载、出售或系统性复制。",
-        "你在跟随课程时编写的代码归你所有。第三方素材按其各自许可使用，并在出现处注明（例如 DiceBear 的像素角色风格采用 CC0，“Spiro Streak”火焰动画采用 CC BY 4.0）。",
+        "你在跟随课程时编写的代码归你所有。第三方素材按其各自许可使用，并在出现处注明（例如 DiceBear 的像素角色风格采用 CC0）。",
       ] },
       { h: "7. Ads 与用户输入", p: [
         "Ads 页面仅包含由 Hugo Lab 管理员发布的项目、活动与通知。学员不能发布帖子、评论或好友请求，只能查看通知并点赞或取消点赞。",
@@ -421,9 +421,9 @@ const ZH = {
       { h: "2. 我们处理的数据", list: [
         "账户数据——来自 Google 或 Discord 登录的电子邮箱、显示名称和头像；使用通行密钥时，为公钥和设备名称（生物特征本身从不离开你的设备）。",
         "个人资料身份（Persona）——昵称、像素角色和简短介绍。这些信息用于你自己的账户；真实姓名、邮箱和照片不会显示在 Ads 页面。",
-        "学习数据——已完成的 step 和课程、测验答案、分数与作答次数、学习活动日志（每节完成的课程和每次测验及其时间）、错题本（你最近一次答错的测验题）、每日任务进度、最近活跃时间、连胜日历、XP、每日目标和个人设置。SQL 练习完全在你的浏览器中运行；你在其中输入的内容仅作为草稿保存在你的设备上，绝不会发送给我们。",
+        "学习数据——已完成的 step 和课程、测验答案、分数与作答次数、学习活动日志（每节完成的课程、每次测验和每局游戏及其时间）、错题本（你最近一次答错的测验题）、每日任务与挑战进度、最近活跃时间、XP、每日目标和个人设置。SQL 练习完全在你的浏览器中运行；你在其中输入的内容仅作为草稿保存在你的设备上，绝不会发送给我们。",
         "好友挑战——谁向谁发起挑战、用来生成小游戏的 step、双方每局的得分和用时。你的飞船小队（同行角色、等级、衣服和已打开的宝箱数）以及跳级飞行结果与学习进度一起保存。只有挑战中的两位好友可以看到：对手能看到你的昵称、角色和分数，且只有在自己完成答题后才能看到你的分数。",
-        "商店数据——你购买的道具、佩戴的徽章、剩余的火焰护盾、双倍 XP 时间、爱心和游戏道具，以及相应的 宝石 交易记录。",
+        "商店数据——你购买的道具、佩戴的徽章、双倍 XP 时间、爱心、游戏道具，以及你当天自愿观看 Hugo Studio 广告的次数，以及相应的 宝石 交易记录。",
         "反馈——你在 Hugo Lab 问卷中的评分和意见，以及你提交的举报和支持请求；你可在“个人资料 › 反馈记录”中查看全部内容。",
         "互动数据——你对管理员通知添加的点赞。对于 14–15 岁学员，我们还保存父母或监护人电话号码及学员已获许可的确认。",
         "私密资料——出生日期和省/市（必填），兴趣和性别（选填，可跳过）。用于核实年龄并保护 16 岁以下的学习者、推荐年龄相近、同地区或兴趣相同的好友（性别不用于推荐好友）。如你选择女同性恋、男同性恋、双性恋或跨性别，这属于敏感个人数据：仅在你单独明确同意后记录，不用于推荐或向任何人展示的统计，你可以随时修改或删除、推荐合适的项目和活动，以及汇总统计。默认私密；你可以在设置中逐项开启公开，使其显示在个人资料上（公开的出生日期只显示月和日）。我们不询问门牌或街道地址。",
@@ -431,12 +431,12 @@ const ZH = {
         "性能指标——不含任何个人标识的匿名页面速度和错误数据。",
       ] },
       { h: "3. 处理目的", list: [
-        "提供你所请求的服务：登录、课程、进度、连胜、商店和 Ads 点赞（履行与你的约定）。",
+        "提供你所请求的服务：登录、课程、进度、任务、商店和 Ads 点赞（履行与你的约定）。",
         "保障服务安全：频率限制、滥用检测、内容审核和举报处理（正当利益和法定义务）。",
         "支持学员：管理员查看学习进度和活动，以便在你遇到困难时提供帮助、更正进度错误并改进课程内容（履行与你的约定和正当利益）。",
-        "发送学习提醒、连胜提醒和账户通知——仅在你开启通知时发送，并可随时在个人资料中调整（同意）。",
-        "发送少量电子邮件：欢迎信、账户与安全通知、连胜里程碑，以及每月 1 日至 7 日之间一封三语信件，邀请你自愿提供反馈并支持 Hugo Lab。所有非必要邮件都可通过个人资料中的邮件开关关闭；安全和账户通知仍会发送（同意和正当利益）。",
-      ], p: ["我们不将你的数据用于广告，不建立营销画像，也不会仅凭自动化手段作出对你产生法律效果的决定。"] },
+        "发送提醒和账户通知——仅在你开启通知时发送，并可随时在个人资料中调整（同意）。",
+        "发送少量电子邮件：欢迎信、账户与安全通知，以及每月 1 日至 7 日之间一封三语信件，邀请你自愿提供反馈并支持 Hugo Lab。所有非必要邮件都可通过个人资料中的邮件开关关闭；安全和账户通知仍会发送（同意和正当利益）。",
+      ], p: ["Hugo Studio 自有服务的广告对所有人都相同，不会根据你的数据选择。我们不建立营销画像，也不会仅凭自动化手段作出对你产生法律效果的决定。"] },
       { h: "4. 服务提供方", p: ["我们依赖少数处理方，每一方都只能按照我们的指示处理数据："], list: [
         "MongoDB Atlas（数据库）、Render（应用服务器）、Vercel（网页托管）和 Cloudflare（网络分发与防护）。",
         "Google 和 Discord，仅在你选择时用于登录。",
@@ -483,7 +483,7 @@ const ZH = {
         "昵称、角色和简介不得具有冒犯性、误导性，或冒充其他个人或组织。",
       ] },
       { h: "诚实守信", list: [
-        "不得在测验中作弊、自动提交或利用漏洞刷 宝石、XP 或连胜，也不得用金钱交易商店道具。",
+        "不得在测验中作弊、自动提交或利用漏洞刷 宝石、XP 或任务，也不得用金钱交易商店道具。",
         "提交的任何内容中不得包含盗版内容或指向恶意软件、钓鱼网站的链接。",
         "禁止垃圾信息、广告、推荐计划或重复提交相同内容。",
       ] },

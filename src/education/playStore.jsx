@@ -2,22 +2,24 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
-import { HEART_MS, MAX_HEARTS, heartsNow } from "../../packages/shared/gamePlay.js";
+import { AD_SECONDS, HEART_MS, MAX_HEARTS, heartsNow } from "../../packages/shared/gamePlay.js";
 import { notify } from "../lib/notify";
 import { playEduSound } from "./eduSound";
 import { GemIcon } from "./gems";
 import { Art } from "./hero";
+import HugoDrop from "../components/system/HugoDrop";
 import { useEduText } from "./eduText";
 import "./game.css";
 
-/* Tim + đồ nghề chơi game. Máy chủ giữ số; ở đây chỉ hiện và đếm ngược. `empty` = đang mở bảng "hết tim". */
-let state = { hearts: MAX_HEARTS, at: 0, tools: {}, shop: [], ready: false, empty: false };
+/* Tim + đồ nghề chơi game. Máy chủ giữ số; ở đây chỉ hiện và đếm ngược. `jar` = lọ tim đang mở: "open" (tự bấm xem) hoặc "empty" (vừa hết tim giữa chừng). */
+let state = { hearts: MAX_HEARTS, at: 0, tools: {}, shop: [], ads: 0, ready: false, jar: null };
 const listeners = new Set();
 const set = (next) => { state = { ...state, ...next }; listeners.forEach((fn) => fn()); };
 const subscribe = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
-export const setPlay = (p) => p && set({ hearts: p.hearts, at: Date.now() - (p.wait ? HEART_MS - p.wait : 0), tools: p.tools || state.tools, shop: p.shop || state.shop, ready: true });
+export const setPlay = (p) => p && set({ hearts: p.hearts, at: Date.now() - (p.wait ? HEART_MS - p.wait : 0), tools: p.tools || state.tools, shop: p.shop || state.shop, ads: p.ads ?? state.ads, ready: true });
 export const usePlay = () => useSyncExternalStore(subscribe, () => state, () => state);
-export const noHearts = () => set({ empty: true });
+export const noHearts = () => set({ jar: "empty" });
+export const openJar = () => { set({ jar: "open" }); loadPlay(); };
 
 async function call(path, body) {
   const res = await fetch(`${API_BASE}${path}`, { method: body ? "POST" : "GET", credentials: "include", headers: body ? { "Content-Type": "application/json" } : undefined, body: body && JSON.stringify(body) });
@@ -58,27 +60,83 @@ export function HeartBar() {
   );
 }
 
-/** Hết tim: chờ, đổi Ngọc lấy tim, hoặc ghé bản đồ (bài không tốn tim). */
-export function NoHearts({ onGems }) {
+const SLOTS = [[8, 62], [50, 62], [7, 34], [51, 34], [29, 8]]; // % trong lòng lọ
+/** Lọ thuỷ tinh: tim rơi vào từng trái; trái đang hồi dâng đầy dần. */
+export function Jar({ hearts, wait = 0 }) {
+  return (
+    <span className="jar" aria-hidden="true">
+      <span className="jar-in">{SLOTS.map(([x, y], i) => i <= hearts && i < MAX_HEARTS && <Art key={i} name="heart" className={i === hearts ? "is-next" : ""} style={{ left: `${x}%`, top: `${y}%`, "--i": i, "--r": `${[14, -16, 24, -20, 4][i]}deg`, ...(i === hearts ? { clipPath: `inset(${(wait / HEART_MS) * 100}% 0 0)` } : {}) }} />)}</span>
+      <Art name="jar" />
+    </span>
+  );
+}
+
+/** Ô trên thanh đầu app: lọ tim nhỏ và số tim đang có. */
+export function HeartChip() {
+  const { t } = useEduText();
+  const raw = usePlay();
+  const [, tick] = useState(0);
+  const { hearts, wait } = heartsNow(raw, Date.now());
+  useEffect(() => { if (!raw.ready) loadPlay(); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- tải một lần khi vào app
+  useEffect(() => { if (!wait) return undefined; const timer = setTimeout(() => tick((n) => n + 1), wait + 50); return () => clearTimeout(timer); }, [wait, hearts]);
+  return <button type="button" className="edu-chip heart-chip" onClick={openJar} aria-label={t("play.hearts.have", { n: hearts, max: MAX_HEARTS })}><Jar hearts={hearts} /><b>{raw.ready ? hearts : ""}</b></button>;
+}
+
+/** Lọ tim mở to: chờ hồi, xem quảng cáo của Hugo Studio, đổi Ngọc, hoặc ghé bản đồ (bài không tốn tim). */
+export function HeartJar({ onGems }) {
   const { t } = useEduText();
   const navigate = useNavigate();
-  const { empty, shop } = usePlay();
+  const raw = usePlay();
+  const { jar, shop, ads } = raw;
+  const { hearts, wait } = heartsNow(raw, Date.now());
   const [busy, setBusy] = useState(false);
-  if (!empty) return null;
-  const close = () => set({ empty: false });
-  const buy = async (id) => { setBusy(true); try { await buyItem(id, onGems); close(); } catch (error) { notify.error(error.message); } finally { setBusy(false); } };
-  return createPortal(
-    <div className="sheet" role="dialog" aria-modal="true" aria-label={t("play.hearts.out")} onClick={close}>
-      <div className="sheet-in" onClick={(e) => e.stopPropagation()}>
-        <Art name="heart-off" className="sheet-art" />
-        <h2>{t("play.hearts.out")}</h2>
-        <HeartBar />
+  const [ad, setAd] = useState(false);
+  if (!jar) return null;
+  const close = () => set({ jar: null });
+  const run = async (fn) => { setBusy(true); try { await fn(); } catch (error) { notify.error(error.message); loadPlay(); } finally { setBusy(false); } };
+  const full = hearts >= MAX_HEARTS, packs = shop.filter((p) => p.kind === "hearts");
+  return createPortal(ad ? <AdSpot onClose={() => setAd(false)} /> : (
+    <div className="sheet" role="dialog" aria-modal="true" aria-label={t("play.hearts.title")} onClick={close}>
+      <div className="sheet-in jar-sheet" onClick={(e) => e.stopPropagation()}>
+        <h2>{t(full ? "play.hearts.full" : hearts ? "play.hearts.title" : "play.hearts.out")}</h2>
+        <Jar hearts={hearts} wait={wait} />
         <p>{t("play.hearts.rule")}</p>
-        <div className="sheet-packs">{shop.filter((p) => p.kind === "hearts").map((p) => <button key={p.id} type="button" disabled={busy} onClick={() => buy(p.id)}><span><Art name="heart" />×{p.value}</span><b><GemIcon size={24} />{p.price}</b></button>)}</div>
-        <button type="button" className="edu-btn" onClick={() => { close(); navigate("/learn"); }}>{t("play.hearts.map")}</button>
+        {!full && <>
+          <button type="button" className="ad-go" disabled={busy || !ads} onClick={() => run(async () => { setPlay(await call("/practice/ad", {})); playEduSound("pop"); setAd(true); })}>
+            <Art name="tv" /><span><b>{t("play.ad.watch")}</b><small>{ads ? t("play.ad.left", { n: ads }) : t("play.ad.none")}</small></span><Art name="hearts" />
+          </button>
+          <div className="sheet-packs">{packs.map((p) => <button key={p.id} type="button" disabled={busy} onClick={() => run(async () => { await buyItem(p.id, onGems); if (jar === "empty") close(); })}><span><Art name="heart" />×{p.value}</span><b><GemIcon size={24} />{p.price}</b></button>)}</div>
+        </>}
+        {jar === "empty" && !full && <button type="button" className="edu-btn" onClick={() => { close(); navigate("/learn"); }}>{t("play.hearts.map")}</button>}
         <button type="button" className="talk-link" onClick={close}>{t("play.close")}</button>
       </div>
-    </div>, document.querySelector(".edu") || document.body);
+    </div>), document.querySelector(".edu") || document.body);
+}
+
+/**
+ * Quảng cáo của chính Hugo Studio, chỉ mở khi người dùng tự bấm. Luôn ghi rõ "Quảng cáo" và luôn đóng được ngay; đóng sớm thì không nhận tim.
+ * ponytail: đoạn chữ này là bản tạm, có phim thật thì thay phần .ad-stage.
+ */
+function AdSpot({ onClose }) {
+  const { t } = useEduText();
+  const [left, setLeft] = useState(AD_SECONDS);
+  const [state, setState] = useState("play");
+  useEffect(() => { const timer = setInterval(() => { if (!document.hidden) setLeft((n) => Math.max(0, n - 1)); }, 1000); return () => clearInterval(timer); }, []);
+  const take = async () => {
+    setState("busy");
+    try { setPlay(await call("/practice/ad", { done: true })); playEduSound("success"); setState("got"); setTimeout(onClose, 2200); } catch (error) { notify.error(error.message); onClose(); }
+  };
+  const lines = t("play.ad.spot"), at = Math.min(lines.length - 1, Math.floor(((AD_SECONDS - left) / AD_SECONDS) * lines.length));
+  return (
+    <div className="ad" role="dialog" aria-modal="true" aria-label={t("play.ad.label")}>
+      <header><b>{t("play.ad.label")}</b><button type="button" onClick={onClose} aria-label={t("play.close")}>×</button></header>
+      {state === "got" ? <div className="ad-stage"><Jar hearts={MAX_HEARTS} /><h2>{t("play.hearts.full")}</h2></div> : <div className="ad-stage"><HugoDrop mode="fill" className="ad-drop" label="" /><h2 key={at}>{lines[at]}</h2></div>}
+      <footer>
+        <i style={{ "--p": 1 - left / AD_SECONDS }} />
+        {state !== "got" && <button type="button" className="edu-btn" disabled={left > 0 || state === "busy"} onClick={take}>{left > 0 ? t("play.ad.wait", { n: left }) : t("play.ad.take")}</button>}
+      </footer>
+    </div>
+  );
 }
 
 /** Chơi lại: ghi rõ tốn 1 tim. */

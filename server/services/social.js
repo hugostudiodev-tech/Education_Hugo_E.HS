@@ -2,14 +2,14 @@
 //  - Mỗi người học có MÃ BẠN 6 ký tự (hiện kèm QR). Kết bạn HAI CHIỀU, phải được chấp thuận:
 //    gửi lời mời (bằng mã, QR, hoặc tìm theo biệt danh / đúng email) → người kia đồng ý mới thành bạn.
 //  - XP tuần chỉ cộng ở máy chủ sau khi chấm bài đạt (award-learning) — client không gửi điểm.
-//  - Bảng xếp hạng chỉ lộ PERSONA (biệt danh + nhân vật pixel, modules/persona) + chuỗi + XP:
+//  - Bảng xếp hạng chỉ lộ PERSONA (biệt danh + nhân vật pixel, modules/persona) + XP:
 //    không tên thật, không ảnh thật, không email. Chưa có biệt danh thì hiện "Hugo learner".
 import { randomInt } from 'node:crypto';
 import { Learner as EduLearner, Notification, Report } from '../models.js';
 import { announceTo, notify } from '../lib/notify.js';
 import { STAGES } from '../../packages/courses/coding/index.js';
 import { vnClock } from '../../packages/shared/eduPrefs.js';
-import { streakView } from '../../packages/shared/eduStreak.js';
+import { heroView } from '../../packages/shared/heroes.js';
 import { publicProfile } from '../../packages/persona/profile.js';
 
 // Persona (biệt danh + nhân vật + giới thiệu) nằm ngay trong Learner.
@@ -67,16 +67,15 @@ async function ensureCode(doc) {
 
 const fail = (code, message) => Object.assign(new Error(message || code), { code, status: code === 'NOT_FOUND' ? 404 : 400 });
 const cleanCode = (raw) => String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const FIELDS = 'email official links profile friendCode streak xpWeek xpWeekly friends requestsIn requestsOut createdAt badge nickname avatar intro completed';
+const FIELDS = 'email official links profile friendCode trail xpWeek xpWeekly friends requestsIn requestsOut createdAt badge nickname avatar intro completed hero';
 
-/** Một hàng người học gửi xuống client: persona + chuỗi + XP tuần + mã (để mở hồ sơ). Không có email. */
-function row(doc, week, day, personas, myEmail) {
+/** Một hàng người học gửi xuống client: persona + XP tuần + mã (để mở hồ sơ). Không có email. */
+function row(doc, week, personas, myEmail) {
   const persona = personas.get(doc.email);
   return {
     code: doc.friendCode || '',
     name: persona?.nickname || 'Hugo learner',
     avatar: persona?.avatar || null,
-    streak: streakView(doc.streak, day).count,
     xp: doc.xpWeek === week ? doc.xpWeekly || 0 : 0,
     me: doc.email === myEmail,
     badge: doc.badge || null,
@@ -104,16 +103,16 @@ export async function socialView(email) {
   ]);
   const personas = await PersonaService.forEmails([...new Set([email, ...people, ...topDocs, ...idleDocs].map((d) => d.email || d))]);
   const byCode = new Map(people.map((d) => [d.friendCode, d]));
-  const list = (arr) => (arr || []).map((c) => byCode.get(c)).filter(Boolean).map((d) => row(d, week, day, personas, email));
-  const mine = row(me, week, day, personas, email);
+  const list = (arr) => (arr || []).map((c) => byCode.get(c)).filter(Boolean).map((d) => row(d, week, personas, email));
+  const mine = row(me, week, personas, email);
   // Học là lên bảng ngay: có XP tuần này là được xếp hạng, không cần đặt biệt danh trước.
-  const league = topDocs.map((d) => row(d, week, day, personas, email));
+  const league = topDocs.map((d) => row(d, week, personas, email));
   if (mine.xp > 0 && !league.some((r) => r.me)) league.push(mine);
-  league.sort((a, b) => b.xp - a.xp || b.streak - a.streak);
-  const classmates = idleDocs.map((d) => row(d, week, day, personas, email));
-  const friends = [mine, ...list(me.friends)].sort((a, b) => b.xp - a.xp || b.streak - a.streak);
+  league.sort((a, b) => b.xp - a.xp);
+  const classmates = idleDocs.map((d) => row(d, week, personas, email));
+  const friends = [mine, ...list(me.friends)].sort((a, b) => b.xp - a.xp);
   const officialDoc = (me.friends || []).includes(OFFICIAL.code) ? null : await EduLearner.findOne({ friendCode: OFFICIAL.code }).select(FIELDS).lean();
-  const official = officialDoc ? row(officialDoc, week, day, new Map([[officialDoc.email, { nickname: officialDoc.nickname, avatar: officialDoc.avatar }]]), email) : null;
+  const official = officialDoc ? row(officialDoc, week, new Map([[officialDoc.email, { nickname: officialDoc.nickname, avatar: officialDoc.avatar }]]), email) : null;
   return { code: me.friendCode, week, me: mine, official, league, classmates, friends, requestsIn: list(me.requestsIn), requestsOut: list(me.requestsOut) };
 }
 
@@ -144,10 +143,10 @@ export async function searchLearners(email, rawQuery) {
     EduLearner.find({ email: { $in: emails }, friendCode: { $type: 'string' } }).select(FIELDS).limit(20).lean(),
     PersonaService.forEmails(emails),
   ]);
-  return docs.filter((d) => personas.get(d.email)?.nickname).slice(0, 10).map((d) => row(d, week, day, personas, email));
+  return docs.filter((d) => personas.get(d.email)?.nickname).slice(0, 10).map((d) => row(d, week, personas, email));
 }
 
-/** Hồ sơ công khai theo mã bạn: persona, lời giới thiệu, chuỗi, XP, tiến độ từng chặng, quan hệ với mình. */
+/** Hồ sơ công khai theo mã bạn: persona, lời giới thiệu, thử thách, XP, tiến độ từng chặng, quan hệ với mình. */
 export async function learnerProfile(email, rawCode) {
   const code = cleanCode(rawCode);
   const target = await EduLearner.findOne({ friendCode: code }).select(FIELDS).lean();
@@ -156,6 +155,7 @@ export async function learnerProfile(email, rawCode) {
   if (!persona.nickname) throw fail('NOT_FOUND');
   const me = email ? await meDoc(email) : null;
   const done = new Set(target.completed || []);
+  const companion = heroView(target.hero, done.size);
   const { day } = vnClock();
   const relation = !me ? 'guest' : target.email === email ? 'self'
     : (me.friends || []).includes(code) ? 'friend'
@@ -168,7 +168,8 @@ export async function learnerProfile(email, rawCode) {
     intro: persona.intro || '',
     badge: target.badge || null,
     joined: persona.createdAt || target.createdAt || null,
-    streak: streakView(target.streak, day).count,
+    trail: target.trail || 0,
+    hero: { id: companion.active, item: companion.wear[companion.active] || '' },
     xp: target.xpWeek === weekOf(day) ? target.xpWeekly || 0 : 0,
     friends: (target.friends || []).length,
     steps: STAGES.reduce((sum, s) => sum + Array.from({ length: s.to - s.from }, (_, i) => `step${s.from + i + 1}`).filter((id) => done.has(id)).length, 0),

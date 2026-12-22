@@ -1,3 +1,4 @@
+import { setSound, soundOn } from "../galaxy/voices.js";
 import { useEffect, useState } from "react";
 import { notify } from "../lib/notify";
 import { API_BASE } from "../config/apiBase";
@@ -133,6 +134,7 @@ function DevicePush({ email }) {
  */
 /** `embedded`: nằm trong trang Hồ sơ (Hồ sơ + Cài đặt gộp một trang) — bỏ khung và tiêu đề trang. */
 export default function EduSettings({ learner, onLearnerUpdate, embedded = false }) {
+  const [music, setMusic] = useState(soundOn);
   const { t, lang } = useEduText();
   const prefs = cleanEduPrefs(learner?.edu?.prefs || EDU_DEFAULT_PREFS);
 
@@ -168,6 +170,10 @@ export default function EduSettings({ learner, onLearnerUpdate, embedded = false
         <div className="edu-set-row">
           <div><b>{t("settings.sound")}</b><small>{t("settings.soundHint")}</small></div>
           <Switch label={t("settings.sound")} checked={prefs.sound} onChange={(sound) => set({ sound })} />
+        </div>
+        <div className="edu-set-row">
+          <div><b>{t("settings.music")}</b><small>{t("settings.musicHint")}</small></div>
+          <Switch label={t("settings.music")} checked={music} onChange={(v) => { setSound(v); setMusic(v); }} />
         </div>
         <div className="edu-set-row">
           <div><b>{t("settings.textSize")}</b></div>

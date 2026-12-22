@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { notify } from "../lib/notify";
 import { persona, PersonaAvatar } from "./EduPersona";
 import { useEduText } from "./eduText";
@@ -220,20 +220,14 @@ export function ProfileInfo({ profile, onEdit, onSaved }) {
     <section className="pg-info">
       <header className="pg-info-head">
         <b>{t("friends.pg.infoTitle")}</b>
-        {onEdit && <button type="button" className="pg-info-edit" onClick={onEdit}><span className="material-symbols-outlined" aria-hidden="true">edit</span>{t("friends.pg.edit")}</button>}
+        {onEdit && <button type="button" className="pg-info-edit" onClick={onEdit} aria-label={t("friends.pg.edit")}><span className="material-symbols-outlined" aria-hidden="true">edit</span>{t("friends.pg.edit")}</button>}
         {onSaved && <VisibilitySwitch on={isPublic} busy={busy} label={t("friends.pg.infoTitle")} onChange={toggle} />}
       </header>
-      <ul className="pg-rows">
-        {rows.map(([key, icon, value]) => (
-          <li key={key} className="pg-row">
-            <span className="pg-row-icon material-symbols-outlined" aria-hidden="true">{icon}</span>
-            <div className="pg-row-text">
-              <small>{t(`friends.pg.rows.${key}`)}</small>
-              {value === null ? <b className="is-empty">—</b> : typeof value === "string" ? <b>{value}</b> : value}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="me-chips">
+        {rows.map(([key, icon, value]) => (typeof value === "string" || value === null
+          ? <span key={key} className={value ? "" : "is-empty"} title={t(`friends.pg.rows.${key}`)}><span className="material-symbols-outlined" aria-hidden="true">{icon}</span>{value || t(`friends.pg.rows.${key}`)}</span>
+          : <Fragment key={key}>{value}</Fragment>))}
+      </div>
       {isPublic && <small className="pg-info-note">{t("friends.pg.birthdayNote")}</small>}
     </section>
   );

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
 import { GemIcon, gemText } from "./gems";
-import { EDU_CAST, streakPush } from "../../packages/shared/eduStreak";
-import { StreakChip } from "./EduStreak";
+import { EDU_CAST, eduPush } from "../../packages/shared/eduNotes";
+import { HeartChip, Jar } from "./playStore";
 import { useEduText } from "./eduText";
 import AnimIcon from "../components/icons/animated/AnimIcon";
 import { playEduSound } from "./eduSound";
@@ -11,8 +11,8 @@ import { setEduCourse, useEduCourse } from "./useEduCourse";
 import { courseOfStep } from "../../packages/courses/courseOfStep.js";
 
 /**
- * Thanh trên Hugo Lab — 4 ô kiểu Duolingo: khoá học · chuỗi lửa · Ngọc · thông báo.
- * Mỗi ô (trừ chuỗi lửa) mở một bảng nhỏ ngay dưới thanh; bấm ra ngoài là đóng.
+ * Thanh trên Hugo Lab — 4 ô: khoá học · lọ tim · Ngọc · thông báo.
+ * Mỗi ô (trừ lọ tim) mở một bảng nhỏ ngay dưới thanh; bấm ra ngoài là đóng.
  */
 const COURSES = [
   { id: "coding", cast: 1, ready: true, total: 26 },
@@ -77,7 +77,7 @@ function JoyPanel({ learner }) {
 
 /** Chữ một thông báo theo ngôn ngữ người đọc (khoá STREAK_PUSH), hoặc chữ admin viết sẵn. */
 function textOf(item, lang) {
-  const text = item.key && streakPush(lang, item.key, item.params || {});
+  const text = item.key && eduPush(lang, item.key, item.params || {});
   return text ? { title: text.title, message: text.body } : { title: item.title, message: item.message };
 }
 
@@ -163,7 +163,6 @@ export default function EduTopBar({ learner, signedIn, inbox }) {
   const navigate = useNavigate();
   const pop = usePopover();
   const { items, unread } = inbox;
-  const streak = learner?.edu?.streak;
   // Có thông báo chưa đọc: chuông tự rung vài giây một lần + chấm đỏ đếm số.
   const bell = useRef(null);
   useEffect(() => {
@@ -187,9 +186,7 @@ export default function EduTopBar({ learner, signedIn, inbox }) {
       <button type="button" className="edu-chip" onClick={() => pop.toggle("course")} aria-expanded={pop.open === "course"} aria-label={t("topbar.courses")}>
         <img className="edu-chip-course" src={`/edu/cast-${COURSES.find((c) => c.id === course)?.cast || 1}.webp`} alt="" width="30" height="30" />
       </button>
-      {signedIn && streak
-        ? <StreakChip streak={streak} onOpen={() => navigate("/streak")} />
-        : <Link className="edu-chip" to="/login" aria-label={t("streak.title")}><span className="material-symbols-outlined edu-chip-icon edu-tone-orange" aria-hidden="true">local_fire_department</span><b>0</b></Link>}
+      {signedIn ? <HeartChip /> : <Link className="edu-chip heart-chip" to="/login" aria-label={t("play.hearts.title")}><Jar hearts={5} /><b>5</b></Link>}
       <button type="button" className="edu-chip edu-joy" onPointerDown={flipCoin} onClick={() => (signedIn ? pop.toggle("joy") : navigate("/login"))} aria-expanded={pop.open === "joy"} aria-label={t("shell.balance", { joy: gemText(learner?.gems || 0) })}>
         <GemIcon /><b>{gemText(learner?.gems || 0, { unit: false })}</b>
       </button>

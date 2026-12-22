@@ -11,6 +11,7 @@ import QuizQuestion from "./QuizQuestion";
 import LessonBuddy from "./LessonBuddy";
 import BattleLane from "../../../education/BattleLane";
 import { Art, HeroLive, StepReward } from "../../../education/hero";
+import { QuestDots } from "../../../education/questStore";
 import { GemIcon } from "../../../education/GemIcon";
 import { Runway } from "../../../education/SkyRail";
 import { useHero } from "../../../education/heroStore";
@@ -208,6 +209,7 @@ function LessonDone({ course, reward, play, onExit, onNext, lessonLabel, nextLab
         </div>
         <GemPrize gems={reward.gems} />
         {!play && <StepReward />}
+        <QuestDots />
       </div>
 
       <div className="lesson-done-actions">

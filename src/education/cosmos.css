@@ -31,7 +31,7 @@
 }
 
 /* ── Buttons: gold leads, glass follows; ordinary letters ── */
-.edu-btn, .edu-nav, .edu-card header a, .edu-side .edu-nav, .streak-tabs-line button, .edu .fr-h, .arena-cta, .edu-shop-price.is-owned, .edu-dev-link, .cmap-pop button { text-transform: none; letter-spacing: 0; }
+.edu-btn, .edu-nav, .edu-card header a, .edu-side .edu-nav, .edu .fr-h, .arena-cta, .edu-shop-price.is-owned, .edu-dev-link, .cmap-pop button { text-transform: none; letter-spacing: 0; }
 .edu-btn { min-height: 52px; border-radius: 18px; background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold) !important; box-shadow: 0 4px 0 var(--gold-lip); font-size: 16px; }
 .edu-btn:active { box-shadow: 0 0 0 var(--gold-lip); }
 .edu-btn:disabled { background: var(--edu-soft); box-shadow: 0 4px 0 var(--edu-line); }
@@ -62,13 +62,12 @@
 .edu-app::before { opacity: .6; }
 
 /* ── Cards: glass over the sky ── */
-.edu-card, .edu-wallet, .edu-offer, .edu-profile, .edu-shop-item, .edu .fr-card, .persona-info, .streak-pair span, .streak-goal, .streak-body .streak-cal-card, .edu-dash, .comm-post, .comm-composer,
-.edu .fr-overview :is(span, a), .edu .fr-ach li, .edu .fr-list, .edu .fr-league, .edu .fr-league-goal, .edu .fr-strip, .edu .fr-tabs, .edu-set, .pg-info, .cintro-hero, .cintro-stages > li, .cintro-other, .edu-spot, .edu .dev-card, .edu-gate-card { background: var(--glass); border: 1.5px solid var(--edu-line); border-radius: 24px; box-shadow: none; }
+.edu-card, .edu-wallet, .edu-offer, .edu-profile, .edu-shop-item, .edu .fr-card, .persona-info, .edu-dash, .comm-post, .comm-composer, .edu .fr-list, .edu .fr-league, .edu .fr-league-goal, .edu .fr-tabs, .edu-set, .pg-info, .cintro-hero, .cintro-stages > li, .cintro-other, .edu-spot, .edu .dev-card, .edu-gate-card { background: var(--glass); border: 1.5px solid var(--edu-line); border-radius: 24px; box-shadow: none; }
 .edu-rail .edu-card, .edu-rail .edu-card.edu-dash { background: var(--glass); color: var(--edu-ink); border: 1.5px solid var(--edu-line); box-shadow: none; }
 .edu-rail .edu-card h2, .edu-rail .edu-card strong, .edu-rail .edu-card b, .edu-rail .edu-card header a { color: var(--edu-ink); }
 .edu-rail .edu-card p { color: var(--edu-muted); }
 .edu-rail .edu-card .edu-btn { background: linear-gradient(180deg, #ffe3a6, var(--gold)); box-shadow: 0 4px 0 var(--gold-lip); }
-.edu .fr-row + .fr-row, .edu .fr-league li + li, .edu-set-row, .pg-row { border-top-width: 1px; }
+.edu .fr-row + .fr-row, .edu .fr-league li + li, .edu-set-row { border-top-width: 1px; }
 .edu .fr-tabs button { text-transform: none; letter-spacing: 0; }
 .edu .fr-tabs button[aria-selected="true"], .edu .fr-count { color: var(--edu-ink); border-bottom-color: var(--gold-lip); }
 .edu .fr-qr-btn { width: 56px; }
@@ -197,10 +196,7 @@
 .arena-rival-av { background: linear-gradient(135deg, #8fb0ff, #ff8fc0); }
 
 /* ── Streak: the black behind the flame becomes the night itself ── */
-.streak-page { background: none; --hs-blue: var(--edu-blue); }
-:root .edu .streak-page[class] { --band: #150a42; }
-:root.dark .edu .streak-page[class] { --band: transparent; }
-.streak-page .band-rive { mix-blend-mode: screen; }
+
 .edu .fr-league-head { background: linear-gradient(120deg, #ffe3a6, #ffb35c); color: var(--on-gold); border-radius: 24px; }
 
 /* Small screens: the greeting page and the sheets */

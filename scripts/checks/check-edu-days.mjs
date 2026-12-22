@@ -1,13 +1,12 @@
-// Luật chuỗi lửa Hugo Lab (packages/shared/eduStreak.js) — máy chủ là nơi DUY NHẤT tính.
-// Kiểm: sang ngày đúng 00:00 giờ VN, mỗi ngày tính tối đa một lần, lỡ ngày thì đóng băng,
-// quá MAX_FREEZES lần/tháng thì mất chuỗi, phá băng hợp lệ, thưởng mốc không trả đôi.
+// Ngày theo múi giờ người dùng, bảng tuần, biệt danh, nhân vật, bài nhỏ, và luật chuỗi nhiệm vụ (packages/shared/quests.js).
 import assert from "node:assert/strict";
 import { cleanEduPrefs, clockIn, dayStartIn, vnClock } from "../../packages/shared/eduPrefs.js";
 import { checkNickname } from "../../packages/persona/nickname.js";
 import { checkAvatar, randomAvatar } from "../../packages/persona/avatar.js";
 import { WEB_COURSES } from "../../packages/courses/coding/index.js";
 import { nextLesson, stepLessons } from "../../packages/courses/coding/lessons.js";
-import { MAX_FREEZES, leagueTimeLeft, settleStreak, streakView, studyToday, thawDay } from "../../packages/shared/eduStreak.js";
+import { leagueTimeLeft } from "../../packages/shared/eduNotes.js";
+import { TRAIL, dayQuests, dayView, trailView } from "../../packages/shared/quests.js";
 
 // 1. Ranh giới ngày = 00:00 Asia/Ho_Chi_Minh (UTC+7) = 17:00 UTC hôm trước.
 assert.equal(vnClock(new Date("2026-11-01T16:59:59Z")).day, "2026-11-01");
@@ -31,46 +30,24 @@ assert.deepEqual(leagueTimeLeft(new Date("2026-11-08T16:00:00Z")), { d: 0, h: 1 
 assert.deepEqual(leagueTimeLeft(new Date("2026-11-08T17:00:00Z")), { d: 7, h: 0 });   // T2 00:00 VN: tuần mới
 assert.deepEqual(leagueTimeLeft(new Date("2026-11-11T05:00:00Z")), { d: 4, h: 12 });  // T4 12:00 VN
 
-// 2. Học nhiều bài trong một ngày chỉ +1.
-let s = studyToday({}, "2026-11-02").state;
-s = studyToday(s, "2026-11-02").state;
-assert.equal(s.count, 1);
-assert.equal(streakView(s, "2026-11-02").studiedToday, true);
+// 2. Chuỗi nhiệm vụ ngày: làm lại cùng một bài chỉ tính một; rương chỉ mở khi đã nhận đủ các chặng; trận đấu cũng là một ván.
+const day = "2026-12-22", [need] = dayQuests(day), pick = dayQuests(day).find((q) => q.id === "pick").game;
+const same = Array.from({ length: 5 }, () => ({ kind: "lesson", stepId: "step1", lesson: 0, score: 1 }));
+let v = dayView(day, same);
+assert.equal(v.list[0].done, 1);
+assert.equal(v.list[3].done, 0);
+const all = [...Array.from({ length: need.goal }, (_, lesson) => ({ kind: "lesson", stepId: "step1", lesson, score: 3 })), { kind: "game", game: pick }, { kind: "challenge" }, { kind: "challenge" }];
+v = dayView(day, all);
+assert.ok(v.list.every((q) => q.done === q.goal));
+assert.equal(v.chest.ready, false);
+assert.equal(dayView(day, all, v.list.map((q) => q.id)).chest.ready, true);
+for (let n = 0; n < 40; n += 1) assert.ok(dayQuests(new Date(Date.UTC(2026, 11, 1 + n)).toISOString().slice(0, 10)).every((q) => q.goal > 0 && (q.id !== "pick" || q.game)));
 
-// 3. Sang ngày mới (00:00) mà chưa học: hôm nay chưa giữ lửa, chuỗi chưa mất.
-let v = streakView(s, "2026-11-03");
-assert.equal(v.studiedToday, false);
-assert.equal(v.count, 1);
-s = studyToday(s, "2026-11-03").state;
-assert.equal(s.count, 2);
-
-// 4. Lỡ một ngày → ngày đó đóng băng, chuỗi giữ nhưng không tăng.
-v = streakView(s, "2026-11-05");
-assert.deepEqual(v.frozen, ["2026-11-04"]);
-assert.equal(v.count, 2);
-assert.equal(v.frozenNow, true);
-
-// 5. Phá băng: ngày đóng băng thành ngày giữ lửa (+1); phá ngày không đóng băng bị từ chối.
-const thawed = thawDay(s, "2026-11-04", "2026-11-05").state;
-assert.equal(thawed.count, 3);
-assert.deepEqual(thawed.frozen, []);
-assert.throws(() => thawDay(thawed, "2026-11-04", "2026-11-05"), { code: "NOT_FROZEN" });
-assert.throws(() => thawDay(s, "2026-11-06", "2026-11-05"), { code: "NOT_FROZEN" }); // ngày tương lai
-
-// 6. Quá MAX_FREEZES ngày đóng băng trong tháng → mất chuỗi, đếm lại.
-const lost = settleStreak(s, `2026-11-${String(4 + MAX_FREEZES + 1).padStart(2, "0")}`);
-assert.equal(lost.count, 0);
-assert.throws(() => thawDay(s, "2026-11-04", "2026-11-09"), { code: "STREAK_LOST" });
-
-// 7. Thưởng mốc 3 ngày đúng một lần, kể cả khi nộp lại cùng ngày.
-let m = studyToday({}, "2026-12-01").state;
-m = studyToday(m, "2026-12-02").state;
-const hit = studyToday(m, "2026-12-03");
-assert.deepEqual(hit.milestone, { day: 3, gems: 30 });
-assert.equal(studyToday(hit.state, "2026-12-03").milestone, null);
-
-// 8. Dữ liệu rác (client không ghi được chuỗi, nhưng DB cũ có thể bẩn) không làm sập.
-assert.equal(streakView({ count: "x", studied: ["bad", 5] }, "2026-11-02").count, 0);
+// 3. Chuỗi thử thách: 30 chặng, dữ liệu cũ thiếu trường không làm sập, hết đường thì không còn gì để nhận.
+assert.equal(TRAIL.length, 30);
+assert.deepEqual(trailView({}), { at: 0, done: 0, ready: false });
+assert.equal(trailView({ lessonsDone: { step1: [0] } }).ready, true);
+assert.equal(trailView({ trail: 30, gamesPlayed: 999 }).ready, false);
 
 // 9. Biệt danh bảng thi đua: chỉ chữ (mọi ngôn ngữ) + emoji, 2–20 ký tự.
 for (const ok of ["Huy", "Lê Gia Huy", "火苗", "Huy 🔥", "Thảo Vy 👩‍💻"]) assert.equal(checkNickname(ok).ok, true, ok);
@@ -95,4 +72,4 @@ assert.equal(nextLesson(5, [0, 1, 2, 3]), 4);
 
 console.log("Bài nhỏ: mỗi step 2–5 bài, đủ slide, trắc nghiệm cuối — đạt.");
 console.log("Biệt danh: chỉ chữ + emoji · nhân vật: chỉ mã trong danh sách — đạt.");
-console.log("Chuỗi lửa: ranh giới 00:00 theo múi giờ thiết bị, 1 lần/ngày, đóng băng, mất chuỗi, phá băng, thưởng mốc — đạt.");
+console.log("Nhiệm vụ: ngày theo múi giờ, không đếm trùng, rương mở đúng lúc, 30 thử thách — đạt.");

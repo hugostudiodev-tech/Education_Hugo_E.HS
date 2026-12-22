@@ -5,7 +5,6 @@ import { API_BASE } from "../config/apiBase";
 import { notify } from "../lib/notify";
 import { readCache, writeCache } from "../lib/offlineCache";
 import { playEduSound } from "./eduSound";
-import { GemIcon } from "./gems";
 import { localizeStepTitle, useEduText } from "./eduText";
 import { PersonaAvatar } from "./EduPersona";
 import QuizQuestion from "../components/member/hugoCoder/QuizQuestion";
@@ -15,7 +14,8 @@ import EduVersus from "./EduVersus";
 import CodeBlast from "./CodeBlast";
 import ArcadeRun from "./CodeArena";
 import { Art, ChestArt, HeroLive, Island } from "./hero";
-import { HeartBar, NoHearts, loadPlay, noHearts, setPlay, startGame } from "./playStore";
+import { HeartBar, loadPlay, noHearts, setPlay, startGame } from "./playStore";
+import { giftsOf, loadQuests, useQuests } from "./questStore";
 import { useHero } from "./heroStore";
 import { unlockedAt } from "../../packages/shared/heroes.js";
 
@@ -33,7 +33,7 @@ async function api(path, body) {
 }
 
 /**
- * Luyện tập: nhiệm vụ hôm nay, nên ôn hôm nay, sổ câu sai, thách đấu bạn bè.
+ * Luyện tập: việc nên làm lúc này, nên ôn hôm nay, sổ câu sai, thách đấu bạn bè.
  * Máy chủ tính hết (server/services/practice.js); trang này chỉ vẽ và gửi câu trả lời.
  */
 export default function EduPractice({ learner, onLearnerUpdate }) {
@@ -43,6 +43,7 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
   const [failed, setFailed] = useState(false);
   const [social, setSocial] = useState(() => readCache("social"));
   const all = Array.isArray(social?.friends) ? social.friends : [], friends = all.filter((f) => !f.me), me = all.find((f) => f.me) || null;
+  const quests = useQuests();
   const [versus, setVersus] = useState(null);
   const [run, setRun] = useState(null);
   const [game, setGame] = useState(null);
@@ -51,6 +52,7 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
 
   const load = useCallback(() => api("/practice").then((next) => { setData(next); writeCache("practice", next); setFailed(false); }).catch(() => setFailed(!readCache("practice"))), []);
   useEffect(() => { load(); loadPlay(); }, [load]);
+  useEffect(() => { if (!game) loadQuests(); }, [game]); // vào trang và sau mỗi ván
   useEffect(() => {
     api("/social").then((s) => { setSocial(s); writeCache("social", s); }).catch(() => {});
   }, []);
@@ -62,14 +64,6 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
   const onGems = (gems) => onLearnerUpdate?.({ gems });
   // Trừ tim trong cú chạm chứ không trong effect: StrictMode chạy effect hai lần sẽ trừ hai tim.
   const startRun = (id) => act(async () => { const d = await startGame(id, lang); if (d) setGame({ id, rounds: d.rounds, n: Date.now() }); });
-
-  const claim = () => act(async () => {
-    const r = await api("/practice/quests/claim", {});
-    onLearnerUpdate?.({ gems: r.balance });
-    playEduSound("coin");
-    notify.success(t("practice.claimedToast", { gems: r.gems }));
-    await load();
-  });
 
   const startMistakes = () => act(async () => {
     const { items } = await api(`/practice/mistakes?lang=${lang}`);
@@ -132,29 +126,26 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
   if (versus) {
     return full(<EduVersus {...versus} me={{ name: me?.name || learner?.nickname || t("friends.social.you"), avatar: me?.avatar }} onClose={() => { setVersus(null); load(); }} />);
   }
-  if (game) return <>{full(game.id === "blast" ? <CodeBlast onGems={onGems} onClose={() => setGame(null)} /> : <ArcadeRun key={game.n} game={game.id} rounds={game.rounds} onGems={onGems} onAgain={() => startRun(game.id)} onClose={() => setGame(null)} />)}<NoHearts onGems={onGems} /></>;
+  if (game) return full(game.id === "blast" ? <CodeBlast onGems={onGems} onClose={() => setGame(null)} /> : <ArcadeRun key={game.n} game={game.id} rounds={game.rounds} onGems={onGems} onAgain={() => startRun(game.id)} onClose={() => setGame(null)} />);
   if (run) return <QuizRun {...run} onClose={() => { setRun(null); load(); }} />;
   if (failed) return <section className="edu-page"><p>{t("practice.failed")}</p></section>;
   if (!data) return <section className="edu-page"><p className="practice-muted">…</p></section>;
 
-  const { quests, reviews, mistakes, challenges } = data;
+  const { reviews, mistakes, challenges } = data;
   const pending = challenges.filter((c) => c.mine === null).length;
-  const undone = quests.list.filter((q) => q.done < q.goal);
   // Tự chọn việc đáng làm lúc này: quà đang chờ → lời thách → câu từng sai → step sắp quên → nhiệm vụ còn dở. Xong việc nào, việc đó biến mất.
-  const waiting = challenges.find((c) => c.mine === null), old = [...reviews].sort((x, y) => (x.best ?? 101) - (y.best ?? 101))[0], quest = undone[0];
-  const questGo = { lessons: () => navigate("/learn"), quiz: () => navigate("/learn"), review: quickFight };
+  const waiting = challenges.find((c) => c.mine === null), old = [...reviews].sort((x, y) => (x.best ?? 101) - (y.best ?? 101))[0], gifts = giftsOf(quests), left = quests ? quests.today.list.filter((x) => !x.got).length : 0;
   const [main, ...more] = [
-    quests.complete && !quests.claimed && { id: "claim", art: "chest-shut", name: t("play.next.gift"), cta: t("practice.claim", { gems: quests.gems }), go: claim },
+    gifts > 0 && { id: "claim", art: "chest-shut", name: t("play.quest.waiting", { n: gifts }), cta: t("play.quest.claim"), go: () => navigate("/quests") },
     waiting && { id: "duel", art: "duel", name: t("practice.from", { name: waiting.opponent.name }), cta: t("practice.arenaCta"), go: () => play(waiting) },
     mistakes > 0 && { id: "bugs", art: "bug-1", name: t("play.next.bugs", { n: Math.min(10, mistakes) }), note: t("play.next.bugsWhy"), cta: t("play.next.catch"), go: startMistakes },
     old && { id: "old", art: "planet-1", name: stepTitle(old), note: old.best === null ? t("play.next.untested") : t("play.next.fading", { p: old.best }), cta: t("play.next.fly"), go: () => navigate(`/learn/${old.stepId}`, { state: { part: old.part } }) },
-    quest && !quests.claimed && { id: "quest", art: "chest-shut", name: t(`practice.quest.${quest.id}`), note: t("practice.questsLeft", { n: undone.length, gems: quests.gems }), cta: t("play.next.fly"), go: questGo[quest.id] || quickFight },
+    !gifts && left > 0 && { id: "quest", art: "chest-shut", name: t("play.quest.today"), note: t("play.quest.left", { n: left }), cta: t("play.next.fly"), go: () => navigate("/quests") },
   ].filter(Boolean);
   const rest = more.slice(0, 3);
   return (
     <section className="edu-page practice world">
       <h1 className="sr-only">{t("practice.title")}</h1>
-      <NoHearts onGems={onGems} />
       <World pending={pending} busy={busy} onDuel={quickFight} onPlay={(id) => { playEduSound("pop", { unlock: true }); if (id === "blast") setGame({ id }); else startRun(id); }}>
         {main && (
           <button key={main.id} type="button" className={`next-main is-${main.id}`} disabled={busy} onClick={main.go}>

@@ -185,6 +185,7 @@ function activityText(a) {
   if (a.kind === "review") return `ôn lại trắc nghiệm ${a.score}%`;
   if (a.kind === "practice") return `ôn sổ câu sai ${a.score}%`;
   if (a.kind === "challenge") return `thách đấu ${a.score}%`;
+  if (a.kind === "game") return `chơi ${a.game}`;
   if (a.kind === "admin_done") return `được admin hoàn tất (${a.by})`;
   if (a.kind === "admin_undo") return `bị admin gỡ (${a.by})`;
   return a.kind;
@@ -300,13 +301,13 @@ function Learners({ openLearner }) {
         <Btn tone="primary" icon="person_add" onClick={add}>Thêm</Btn>
       </Toolbar>
       <Group footer={list.items ? `${num(list.items.length)} người${list.items.length >= 200 ? " · 200 người hoạt động gần nhất" : ""}` : null}>
-        <Table list={list} onRow={(l) => openLearner(l.email)} empty="Không tìm thấy ai." head={["Người dùng", "Đang xem", "Step qua", "Ngọc", "Chuỗi", "Hoạt động"]} row={(l) => [
+        <Table list={list} onRow={(l) => openLearner(l.email)} empty="Không tìm thấy ai." head={["Người dùng", "Đang xem", "Step qua", "Ngọc", "Thử thách", "Hoạt động"]} row={(l) => [
           <span key="n" className="flex items-start gap-2.5"><span className="pt-1.5"><Dot on={isOnline(l.lastActiveAt)} /></span><span className="min-w-0">
             <b>{l.nickname || l.name || "—"}</b> {l.bannedAt && <Badge tone="red">Đã khoá</Badge>}
             <br /><small className="text-muted-foreground">{l.email}</small></span></span>,
           <span key="l" className="block max-w-[320px]"><LearningLine learning={l.learning} /></span>,
           <span key="s" className="tabular-nums">{l.steps}</span>, <span key="g" className="tabular-nums">{num(l.gems)}</span>,
-          l.streak ? `${l.streak} ngày` : "—",
+          l.trail ? `${l.trail}/30` : "—",
           <span key="t" className="whitespace-nowrap text-muted-foreground">{ago(l.lastActiveAt)}</span>,
         ]} />
       </Group>
@@ -335,7 +336,6 @@ function LearnerDetail({ email, onClose }) {
   const edit = act(async () => {
     const v = await ask({ title: "Sửa thông tin", confirm: "Lưu", fields: [
       { name: "name", label: "Tên", value: l.name || "" }, { name: "nickname", label: "Biệt danh", value: l.nickname || "" },
-      { name: "shields", label: "Khiên lửa", type: "number", min: 0, max: 99, value: String(l.shields ?? 0) },
       { name: "intro", label: "Giới thiệu", type: "textarea", maxLength: 300, value: l.intro || "" },
     ] });
     if (!v) return false;
@@ -392,8 +392,8 @@ function LearnerDetail({ email, onClose }) {
         <Group title="Thông tin">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 p-4 text-[14px] sm:grid-cols-3">
             {[["Email", l.email], ["Tên", l.name || "—"], ["Biệt danh", l.nickname || "—"], ["Mã bạn", l.friendCode || "—"],
-              ["Ngọc", num(l.gems)], ["Khiên lửa", l.shields ?? 0],
-              ["Chuỗi lửa", `${l.streak?.count ?? 0} ngày${l.streak?.studiedToday ? " · đã ghé hôm nay" : ""}`],
+              ["Ngọc", num(l.gems)],
+              ["Thử thách", `${l.trail || 0}/30`], ["Đã chơi", `${l.gamesPlayed || 0} ván`],
               ["Hoạt động", ago(l.lastActiveAt)], ["Tạo lúc", fmt(l.createdAt)],
             ].map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[12px] text-muted-foreground">{k}</dt><dd className="break-words text-foreground">{v}</dd></div>)}
           </dl>
@@ -680,7 +680,7 @@ function Slides() {
 }
 
 // ── Kinh doanh ────────────────────────────────────────────────────────────────
-const KINDS = [["badge", "Huy hiệu"], ["xp_boost", "Tăng XP"], ["streak_shield", "Khiên lửa"], ["hearts", "Đầy tim"], ["tool_hint", "Kính soi"], ["tool_skip", "Vé đổi đề"], ["tool_bomb", "Bom sao"], ["tool_life", "Pin dự phòng"]];
+const KINDS = [["badge", "Huy hiệu"], ["xp_boost", "Tăng XP"], ["hearts", "Đầy tim"], ["tool_hint", "Kính soi"], ["tool_skip", "Vé đổi đề"], ["tool_bomb", "Bom sao"], ["tool_life", "Pin dự phòng"]];
 function Store() {
   const list = useList("/admin/products");
   const receipts = useList("/admin/receipts");

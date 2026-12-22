@@ -1,4 +1,4 @@
-// Luyện tập: nhiệm vụ ngày, gợi ý ôn (ôn ngắt quãng), sổ câu sai, thách đấu bạn bè.
+// Luyện tập: gợi ý ôn (ôn ngắt quãng), sổ câu sai, thách đấu bạn bè.
 // Mọi thứ đọc từ dữ liệu sẵn có: nhật ký học (Activity), điểm (scores), ngày ôn (reviewedOn).
 import mongoose from 'mongoose';
 import { Activity, Challenge, GemTxn, Learner } from '../models.js';
@@ -8,7 +8,7 @@ import { addXp, XP_REVIEW } from './social.js';
 import { gradeStepQuiz, PASS_PERCENT } from './grading.js';
 import { notify } from '../lib/notify.js';
 import { fail } from '../lib/limits.js';
-import { cleanEduPrefs, clockIn, dayStartIn, vnClock } from '../../packages/shared/eduPrefs.js';
+import { cleanEduPrefs, clockIn, vnClock } from '../../packages/shared/eduPrefs.js';
 import { findStep } from '../../packages/courses/index.js';
 import { localizeCourse } from '../../packages/courses/coding/localize.js';
 import { stepLessons } from '../../packages/courses/coding/lessons.js';
@@ -16,7 +16,6 @@ import { presentQuiz, publicQuiz } from '../../packages/shared/stepQuiz.js';
 import { ARCADE, arcadeRounds, duelRounds, markRound, publicRound } from '../../packages/shared/codeGames.js';
 import { isQuizAnswerCorrect, quizAnswerText } from '../../packages/shared/quizKinds.js';
 
-export const QUEST_GEMS = 30;
 export const CHALLENGE_GEMS = 10;
 const CHALLENGES_PER_DAY = 5; // mỗi người tạo tối đa mỗi ngày
 const PAID_CHALLENGES_PER_DAY = 3; // ponytail: chặn hai tài khoản đấu nhau cày Ngọc bằng hạn mức ngày; cần chặt hơn thì chỉ thưởng khi hai bên khác thiết bị/IP
@@ -26,30 +25,6 @@ const DAY_MS = 86_400_000;
 const dayStart = (day) => new Date(`${day}T00:00:00+07:00`);
 const quizOf = (found, lang) => publicQuiz((found.course.localize || localizeCourse)(found.step, lang).quiz);
 const playable = (id) => { const f = findStep(id); return f && !f.step.draft && f.step.quiz?.length ? f : null; };
-
-/** 3 nhiệm vụ hôm nay, đếm từ nhật ký học — "hôm nay" theo múi giờ thiết bị của người học. */
-export async function questsOf(email, doc) {
-  const me = doc?.prefs ? doc : await Learner.findOne({ email }).select('prefs questDay').lean();
-  const zone = cleanEduPrefs(me?.prefs).timeZone;
-  const { day } = clockIn(new Date(), zone);
-  const rows = await Activity.find({ email, createdAt: { $gte: dayStartIn(day, zone) } }).select('kind stepId lesson score').lean();
-  const lessons = new Set(rows.filter((r) => r.kind === 'lesson').map((r) => `${r.stepId}:${r.lesson}`)).size;
-  const list = [
-    { id: 'lessons', goal: 2, done: Math.min(2, lessons) },
-    { id: 'quiz', goal: 1, done: rows.some((r) => ['quiz', 'review', 'challenge'].includes(r.kind) && r.score >= 80) ? 1 : 0 },
-    { id: 'review', goal: 1, done: rows.some((r) => ['review', 'practice', 'challenge'].includes(r.kind)) ? 1 : 0 },
-  ];
-  return { day, list, complete: list.every((q) => q.done >= q.goal), claimed: me?.questDay === day, gems: QUEST_GEMS };
-}
-
-export async function claimQuests(email) {
-  const quests = await questsOf(email);
-  if (!quests.complete) throw fail(409, 'QUESTS_OPEN', 'Chưa xong đủ 3 nhiệm vụ hôm nay.');
-  const first = await Learner.updateOne({ email, questDay: { $ne: quests.day } }, { $set: { questDay: quests.day } });
-  if (!first.modifiedCount) throw fail(409, 'QUESTS_CLAIMED', 'Hôm nay bạn đã nhận thưởng rồi.');
-  const { balance } = await addGems(email, QUEST_GEMS, 'quests', { note: `Nhiệm vụ ngày ${quests.day}`, refId: `quests-${quests.day}` });
-  return { success: true, gems: QUEST_GEMS, balance };
-}
 
 /** Ôn ngắt quãng: điểm tốt nhất ≥90% ôn sau 7 ngày, ≥80% sau 3 ngày, thấp hơn thì mỗi ngày. */
 const intervalOf = (best) => (best >= 90 ? 7 : best >= 80 ? 3 : 1);
@@ -231,6 +206,7 @@ async function finish(email, c, { score, passed, ms }) {
   const saved = await Challenge.updateOne({ _id: c._id, [field]: null }, { $set: { [field]: score, ...(ms ? { [`${side}Ms`]: ms } : {}) } });
   if (!saved.modifiedCount) throw fail(409, 'PLAYED', 'Bạn đã làm bài này rồi.');
   Activity.create({ email, kind: 'challenge', stepId: c.stepId, score, passed }).catch(() => {});
+  Learner.updateOne({ email }, { $inc: { gamesPlayed: 1 } }).catch(() => {});
   const other = side === 'from' ? c.to : c.from;
   const done = await Challenge.findOneAndUpdate(
     { _id: c._id, fromScore: { $ne: null }, toScore: { $ne: null }, settled: { $ne: true } },
@@ -254,7 +230,9 @@ export async function startGame(email, game, lang) {
   if (game !== 'blast' && !ARCADE.includes(game)) throw fail(404, 'NOT_FOUND', 'Không có trò này.');
   await needHeart(email);
   const { rounds } = game === 'blast' || game === 'pilot' ? {} : await arcade(email, game, lang);
-  return { rounds, play: await spendHeart(email) };
+  const play = await spendHeart(email);
+  await Promise.all([Activity.create({ email, kind: 'game', game }), Learner.updateOne({ email }, { $inc: { gamesPlayed: 1 } })]).catch((error) => console.error('[lượt chơi]', error.message));
+  return { rounds, play };
 }
 
 /** Góc trò chơi: đề lấy từ các step đã qua (chưa qua step nào thì lấy step mở đầu). Chơi vui, không cộng Ngọc nên gửi kèm lời giải. */
@@ -269,7 +247,8 @@ async function arcade(email, game, lang) {
 }
 
 export async function practiceView(email) {
-  const doc = (await Learner.findOne({ email }).select('completed scores reviewedOn mistakes questDay prefs').lean()) || {};
-  const [quests, challenges] = await Promise.all([questsOf(email, doc), challengesOf(email)]);
-  return { quests, reviews: dueReviews(doc, quests.day), mistakes: countMistakes(doc.mistakes), challenges };
+  const doc = (await Learner.findOne({ email }).select('completed scores reviewedOn mistakes prefs').lean()) || {};
+  const { day } = clockIn(new Date(), cleanEduPrefs(doc.prefs).timeZone);
+  // ponytail: `quests` rỗng giữ cho app bản cũ còn mở khỏi hỏng; bỏ sau khi mọi máy đã lên bản mới.
+  return { reviews: dueReviews(doc, day), mistakes: countMistakes(doc.mistakes), challenges: await challengesOf(email), quests: { list: [], complete: false, claimed: true, gems: 0 } };
 }

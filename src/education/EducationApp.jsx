@@ -15,6 +15,7 @@ import { useEduPrefs } from "./useEduPrefs";
 import { useEduText } from "./eduText";
 import { changeAppLanguage } from "../i18n/config";
 import { installEduTapSounds } from "./eduSound";
+import { installEduMusic } from "./eduMusic";
 import { PersonaGate, usePersona } from "./EduPersona";
 import EduStatus, { EduErrorBoundary } from "./EduStatus";
 import { API_BASE } from "../config/apiBase";
@@ -27,7 +28,7 @@ const PAGES = {
   login: () => import("./EduLogin"),
   onboard: () => import("./EduOnboard"),
   welcome: () => import("./EduWelcome"),
-  streak: () => import("./EduStreak"),
+  quests: () => import("./EduQuests"),
   course: () => import("./EduCourseIntro"),
   hub: () => import("../components/member/hugoCoder/HugoCoderHub"),
   community: () => import("./EduCommunity"),
@@ -41,29 +42,19 @@ const PAGES = {
   store: () => import("./EduStore"),
 };
 const EduLanding = lazy(PAGES.landing);
-// Vỏ app (thanh điều hướng, cửa hàng, cài đặt…) + màn mừng chuỗi lửa chỉ tải khi cần: khách ở trang chủ không phải tải chúng.
+// Vỏ app (thanh điều hướng, cửa hàng, cài đặt…) chỉ tải khi cần: khách ở trang chủ không phải tải chúng.
 const shellPart = (name) => lazy(() => import("./EduShell").then((m) => ({ default: m[name] })));
 const EduShell = shellPart("default");
 const EduInstallGate = shellPart("EduInstallGate");
-const EduProfile = shellPart("EduProfile");
+const EduProfile = lazy(() => import("./EduProfile"));
 const EduSettingsPage = shellPart("EduSettingsPage");
 const EduStore = lazy(() => PAGES.store().then((m) => ({ default: m.EduStore })));
-const StreakCelebration = lazy(() => PAGES.streak().then((m) => ({ default: m.StreakCelebration })));
 
-/** Nghe sự kiện mốc chuỗi lửa (EduStreak phát) — giữ ở đây để không kéo cả EduStreak vào gói đầu. */
-function useStreakCelebration() {
-  const [event, setEvent] = useState(null);
-  useEffect(() => {
-    const on = (e) => setEvent(e.detail);
-    window.addEventListener("edu:streak-milestone", on);
-    return () => window.removeEventListener("edu:streak-milestone", on);
-  }, []);
-  return useMemo(() => ({ event, close: () => setEvent(null) }), [event]);
-}
 const EduLogin = lazy(PAGES.login);
 const EduOnboard = lazy(PAGES.onboard);
 const EduWelcome = lazy(PAGES.welcome);
-const StreakView = lazy(() => PAGES.streak().then((mod) => ({ default: mod.StreakView })));
+const EduQuests = lazy(PAGES.quests);
+const QuestFab = lazy(() => PAGES.quests().then((m) => ({ default: m.QuestFab })));
 const EduCourseIntro = lazy(PAGES.course);
 const HugoCoderHub = lazy(PAGES.hub);
 const EduCommunity = lazy(PAGES.community);
@@ -89,20 +80,20 @@ const Loading = () => <EduStatus kind="loading" />;
 
 // Khung chính (thanh trên, menu, cột phải, hộp thông báo) dựng MỘT lần cho mọi trang trong nó;
 // chuyển trang chỉ đổi phần nội dung, chờ tải thì quay nhỏ ngay trong vùng nội dung.
-const VIEW_OF = [[/^\/(learn|courses)/, "learn"], [/^\/(practice|crew)/, "practice"], [/^\/(terms|privacy|guidelines)/, "legal"], [/^\/(feedback|profile|developer-team|friends|u\/)/, "profile"],
+const VIEW_OF = [[/^\/(learn|courses)/, "learn"], [/^\/(practice|crew|quests)/, "practice"], [/^\/(terms|privacy|guidelines)/, "legal"], [/^\/(feedback|profile|developer-team|friends|u\/)/, "profile"],
   [/^\/(ads|community)/, "community"], [/^\/store/, "store"]];
-function ShellLayout({ learner, signedIn }) {
+function ShellLayout({ learner, signedIn, onLearnerUpdate }) {
   const { pathname } = useLocation();
   // Trang đầu yên rồi thì tải sẵn các trang trên thanh điều hướng, từng trang một: bấm là có ngay, và bản mới lên giữa chừng cũng không thiếu file.
   useEffect(() => {
     if (navigator.connection?.saveData) return undefined;
     let gone = false;
-    const timer = setTimeout(async () => { for (const id of ["hub", ...(signedIn ? ["practice", "community", "friends", "store"] : [])]) { if (gone) return; await PAGES[id]().catch(() => {}); } }, 1500);
+    const timer = setTimeout(async () => { for (const id of ["hub", ...(signedIn ? ["practice", "community", "friends", "store", "quests"] : [])]) { if (gone) return; await PAGES[id]().catch(() => {}); } }, 1500);
     return () => { gone = true; clearTimeout(timer); };
   }, [signedIn]);
   const view = VIEW_OF.find(([re]) => re.test(pathname))?.[1] || "learn";
   return (
-    <EduShell view={view} learner={learner} signedIn={signedIn}>
+    <EduShell view={view} learner={learner} signedIn={signedIn} onLearnerUpdate={onLearnerUpdate}>
       <Suspense fallback={<EduStatus kind="loading" compact />}><Outlet /></Suspense>
     </EduShell>
   );
@@ -209,7 +200,8 @@ export default function EducationApp() {
   // Lần đầu vào: chọn ngôn ngữ → đồng ý điều khoản (xem EduWelcome). Âm thanh chạm cho cả site.
   const [welcome, setWelcome] = useState(needsWelcome);
   useEffect(() => installEduTapSounds(), []);
-  const celebration = useStreakCelebration();
+  const quiet = ["/", "/en", "/zh", "/developers", "/partners"].includes(window.location.pathname); // trang giới thiệu có nhạc riêng
+  useEffect(() => (quiet ? undefined : installEduMusic()), [quiet]);
   // Biệt danh + nhân vật bắt buộc (sau bước chào/điều khoản): chưa xong thì không vào học được.
   const [persona, setPersona] = usePersona(signedIn ? session.email : null);
 
@@ -226,7 +218,7 @@ export default function EducationApp() {
     }
   }, [signedIn, persona, session, refresh]);
   // Giờ theo THIẾT BỊ: múi giờ máy khác múi đã lưu (mới đăng ký, đi nước khác) thì tự đồng bộ —
-  // chuỗi lửa, mục tiêu ngày, nhiệm vụ và giờ nhắc tính theo ngày nơi người học đang ở.
+  // mục tiêu ngày, nhiệm vụ và giờ nhắc tính theo ngày nơi người học đang ở.
   const savedZone = learner?.edu?.prefs?.timeZone;
   useEffect(() => {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -263,7 +255,7 @@ export default function EducationApp() {
   // Trang công khai (chia sẻ, Google đọc) mở được cả trên trình duyệt điện thoại; còn lại mời cài app.
   const publicPage = ["/", "/en", "/zh", "/terms", "/privacy", "/guidelines", "/partners", "/developers"].includes(location.pathname) || location.pathname.startsWith("/courses/") || location.pathname.startsWith("/u/");
   const gated = phoneWeb && !publicPage;
-  const showInvite = signedIn && !inviteSeen && !welcome && !gated && persona?.complete && persona.profileDone !== false && !celebration.event
+  const showInvite = signedIn && !inviteSeen && !welcome && !gated && persona?.complete && persona.profileDone !== false
     && (me?.completedLessons?.length || 0) >= 1 && !me?.communityJoined && !/^\/learn\/./.test(location.pathname);
   return (
     <div className={`edu${textSize === "lg" ? " edu-text-lg" : ""}`}>
@@ -274,7 +266,6 @@ export default function EducationApp() {
       {/* Hồ sơ riêng tư (ngày sinh, tỉnh/thành, sở thích, giới tính): mới đăng ký thì hỏi ngay sau tạo nhân vật; thành viên cũ hỏi lần mở app tới. */}
       {!welcome && !gated && persona?.complete && persona.profileDone === false && <Suspense fallback={null}><ProfileGate current={persona} onDone={setPersona} /></Suspense>}
       {showInvite && <Suspense fallback={null}><CommunityInvite onLearnerUpdate={mergeLearner} onClose={closeInvite} /></Suspense>}
-      {celebration.event && <Suspense fallback={null}><StreakCelebration key={`${celebration.event.count}-${celebration.event.joy || 0}`} {...celebration.event} onClose={celebration.close} /></Suspense>}
       {!gated && <EduErrorBoundary><Suspense fallback={<Loading />}><Routes>
         <Route path="/" element={signedIn ? <Navigate to="/learn" replace /> : standalone ? <EduOnboard /> : <EduLanding />} />
         {/* Tải lại cả trang sau đăng nhập: bộ nhớ đệm bài học (401 lúc còn là khách) và phiên mới cùng sạch. */}
@@ -286,10 +277,10 @@ export default function EducationApp() {
         <Route path="/partners" element={<DevSite><div className="dev-legal"><EduLegal doc="partners" /></div></DevSite>} />
         <Route path="/login" element={signedIn ? <Navigate to="/learn" replace /> : (standalone ? <EduOnboard start={hasSavedAccounts() ? "signin" : "signinAs"} /> : <EduLogin onSignedIn={afterLogin} />)} />
         <Route path="/learn/:lessonId" element={<LessonView learner={me} onLearnerUpdate={mergeLearner} />} />
-        <Route path="/streak" element={signedIn ? <StreakView learner={me} onLearnerUpdate={mergeLearner} /> : needsLogin} />
+        <Route path="/streak" element={<Navigate to="/quests" replace />} />
         {/* Cài đặt đã gộp vào Hồ sơ; giữ địa chỉ cũ cho push/link cũ. */}
         <Route path="/settings" element={signedIn ? <div className="edu-settings-screen"><EduSettingsPage learner={me} persona={persona} onPersona={setPersona} onSignOut={signOut} onLearnerUpdate={mergeLearner} /></div> : needsLogin} />
-        <Route element={<ShellLayout learner={me} signedIn={signedIn} />}>
+        <Route element={<ShellLayout learner={me} signedIn={signedIn} onLearnerUpdate={mergeLearner} />}>
           <Route path="/learn" element={<LearnMap learner={me} onLearnerUpdate={mergeLearner} />} />
           <Route path="/courses/:id" element={<EduCourseIntro />} />
           {/* Văn bản pháp lý: công khai, không cần đăng nhập. */}
@@ -300,6 +291,7 @@ export default function EducationApp() {
           <Route path="/community/*" element={<Navigate to="/ads" replace />} />
           <Route path="/crew" element={signedIn ? <EduCrew onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/practice" element={signedIn ? <EduPractice learner={me} onLearnerUpdate={mergeLearner} /> : needsLogin} />
+          <Route path="/quests" element={signedIn ? <EduQuests onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/store" element={signedIn ? <EduStore learner={me} onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/friends" element={signedIn ? <EduFriends /> : needsLogin} />
           <Route path="/friends/find" element={signedIn ? <EduFindFriends /> : needsLogin} />
@@ -324,6 +316,7 @@ function LearnMap({ learner, onLearnerUpdate }) {
   return (
     <Suspense fallback={<EduStatus kind="loading" compact />}>
       <HugoCoderHub key={course} framed course={course} bio={learner} onBioUpdate={onLearnerUpdate} onLessonChange={(id, part) => navigate(id ? `/learn/${id}` : "/learn", { state: { part } })} />
+      {learner?.email && <QuestFab />}
     </Suspense>
   );
 }

@@ -14,6 +14,8 @@ import { useEduCourse } from "./useEduCourse";
 import { legalFor } from "./legalText";
 import { supportMailUrl } from "./eduSupport";
 import EduTopBar, { useEduInbox } from "./EduTopBar";
+import { HeartJar } from "./playStore";
+import { loadQuests, useQuests } from "./questStore";
 import AnimIcon from "../components/icons/animated/AnimIcon";
 import EduSettings from "./EduSettings";
 import { FeedbackHistory } from "./EduFeedback";
@@ -87,7 +89,7 @@ export function EduInstallGate() {
             <p className="edu-gate-done">{t("install.done")}</p>
           </section>
           <ul className="edu-gate-why">
-            {[["home_app_logo", "why1"], ["fullscreen", "why2"], ["local_fire_department", "why3"]].map(([icon, key]) => (
+            {[["home_app_logo", "why1"], ["fullscreen", "why2"], ["redeem", "why3"]].map(([icon, key]) => (
               <li key={key}><span className="material-symbols-outlined" aria-hidden="true">{icon}</span>{t(`install.${key}`)}</li>
             ))}
           </ul>
@@ -121,14 +123,15 @@ function useLearnerStats(learner) {
   }, [courses, stages, learner]);
 }
 
-export default function EduShell({ view, learner, signedIn, children }) {
+export default function EduShell({ view, learner, signedIn, onLearnerUpdate, children }) {
   const { t } = useEduText();
   const stats = useLearnerStats(learner);
   const location = useLocation();
   const navigate = useNavigate();
-  // ?streak=1 (thông báo đẩy cũ) → màn chuỗi lửa.
+  useEffect(() => { if (signedIn) loadQuests(); }, [signedIn]);
+  // ?streak=1 (thông báo đẩy cũ) → trang nhiệm vụ.
   useEffect(() => {
-    if (new URLSearchParams(location.search).has("streak")) navigate("/streak", { replace: true });
+    if (new URLSearchParams(location.search).has("streak")) navigate("/quests", { replace: true });
   }, [location.search, navigate]);
   const nav = NAV.map((item) => ({ ...item, label: t(`nav.${item.key}`), to: signedIn || item.to === "/learn" ? item.to : "/login" }));
 
@@ -155,6 +158,7 @@ export default function EduShell({ view, learner, signedIn, children }) {
 
       <header className="edu-top"><EduTopBar learner={learner} signedIn={signedIn} stats={stats} inbox={inbox} /></header>
 
+      {signedIn && <HeartJar onGems={(gems) => onLearnerUpdate?.({ gems })} />}
       <main className="edu-main">
         {children}
       </main>
@@ -177,6 +181,7 @@ export default function EduShell({ view, learner, signedIn, children }) {
 
 function Rail({ learner, signedIn, stats }) {
   const { t } = useEduText();
+  const quests = useQuests(), questsDone = quests ? quests.today.list.filter((x) => x.done >= x.goal).length : 0;
   if (!signedIn) {
     return (
       <section className="edu-card edu-card--cta">
@@ -190,12 +195,11 @@ function Rail({ learner, signedIn, stats }) {
   const { current } = stats;
   const zips = stats.stages.filter((row) => row.complete);
   const today = learner?.edu?.today;
-  const streak = learner?.edu?.streak;
   // MỘT biểu đồ cho cả tình hình: 4 thanh, mỗi thanh một chỉ số 0–100%.
   const rings = [
     { key: "today", to: "/profile", color: "var(--dash-today, #58cc02)", value: today ? Math.min(1, today.done / today.goal) : 0, text: today ? `${Math.min(today.done, today.goal)}/${today.goal}` : "—" },
     { key: "stage", to: "/learn", color: "var(--dash-stage, #1cb0f6)", value: current?.total ? current.finished / current.total : 0, text: current ? `${current.finished}/${current.total}` : "—", label: current?.code },
-    { key: "streak", to: "/streak", color: "var(--dash-streak, #ff9600)", value: streak?.next?.day ? Math.min(1, streak.count / streak.next.day) : 0, text: streak ? `${streak.count}/${streak.next.day}` : "0" },
+    { key: "quests", to: "/quests", color: "var(--dash-streak, #ff9600)", value: quests ? questsDone / quests.today.list.length : 0, text: quests ? `${questsDone}/${quests.today.list.length}` : "—" },
     { key: "score", to: "/learn", color: "var(--dash-score, #ce82ff)", value: (stats.average || 0) / 100, text: stats.average === null ? "—" : `${stats.average}%` },
   ];
   return (
@@ -228,59 +232,8 @@ function Rail({ learner, signedIn, stats }) {
   );
 }
 
-/** Hồ sơ: trang thông tin của người học. Cài đặt nằm ở trang riêng (bánh răng góc phải). */
 const ProfileGate = lazy(() => import("./EduProfileGate"));
 const ProfileInfo = lazy(() => import("./EduProfileGate").then((m) => ({ default: m.ProfileInfo })));
-const ProfileSocial = lazy(() => import("./EduFriends").then((m) => ({ default: m.ProfileSocial })));
-
-export function EduProfile({ learner, persona, onPersona }) {
-  const { t, lang } = useEduText();
-  const support = supportMailUrl({ lang, nickname: persona?.nickname });
-  const [editing, setEditing] = useState(false);
-  const [editInfo, setEditInfo] = useState(false);
-  const stats = useLearnerStats(learner);
-  const name = persona?.nickname || learner?.displayName || t("profile.learner");
-  const hero = (
-    <div className="edu-me-hero">
-      {/* Sửa nhân vật: nút bút nhỏ ở góc ảnh nhân vật. */}
-      <span className="edu-me-avatar">
-        <PersonaAvatar avatar={persona?.avatar} name={name} size={112} />
-        {onPersona && <button type="button" className="edu-me-avatar-edit" onClick={() => setEditing(true)} aria-label={t("persona.edit")}><span className="material-symbols-outlined" aria-hidden="true">edit</span></button>}
-      </span>
-      {editing && <PersonaGate editOnly current={persona} onDone={(saved) => { if (saved) onPersona(saved); setEditing(false); }} />}
-      <b className={persona?.nickname ? "nick-font" : ""}>{name}</b>
-      {persona?.intro && <p>{persona.intro}</p>}
-    </div>
-  );
-  return (
-    <section className="edu-page edu-me">
-      <header className="edu-me-bar">
-        <h1 className="edu-page-title">{t("profile.title")}</h1>
-        <Link to="/settings" className="edu-icon-btn" aria-label={t("nav.settings")}>
-          <span className="material-symbols-outlined" aria-hidden="true">settings</span>
-        </Link>
-      </header>
-      {/* Kiểu Duolingo: dải Mã bạn | Bạn bè | Lời mời, Thêm bạn + QR, Tổng quan, Streak bạn bè, Thành tích (EduFriends, tải lười). */}
-      <Suspense fallback={<>{hero}<div className="fr-skel"><span className="edu-skel is-card" /><span className="edu-skel is-card" /></div></>}>
-        <ProfileSocial learner={learner} name={name} steps={stats.done} links={persona?.links} onPersona={onPersona}>{hero}</ProfileSocial>
-      </Suspense>
-      {/* Thông tin cá nhân: chỉ chính chủ thấy; sửa ngay tại đây hoặc trong Cài đặt. */}
-      <Suspense fallback={null}>
-        <ProfileInfo profile={persona?.profile} onEdit={onPersona ? () => setEditInfo(true) : null} onSaved={onPersona} />
-        {editInfo && <ProfileGate editAll current={persona} onDone={(saved) => { if (saved) onPersona(saved); setEditInfo(false); }} />}
-      </Suspense>
-      {/* Đánh giá app (khảo sát /feedback) + phản hồi/hỗ trợ (thư soạn sẵn tới support@hugowishpax.studio) — chung một hàng. */}
-      <div className="edu-me-actions">
-        <Link className="edu-btn edu-btn--ghost" to="/feedback">
-          <span className="material-symbols-outlined" aria-hidden="true">star</span> {t("history.write")}
-        </Link>
-        <a className="edu-btn edu-btn--ghost" href={support} target={support.startsWith("mailto:") ? undefined : "_blank"} rel="noopener">
-          <span className="material-symbols-outlined" aria-hidden="true">support_agent</span> {t("common.support")}
-        </a>
-      </div>
-    </section>
-  );
-}
 
 /** /settings — mọi chỉnh sửa và tuỳ chọn. Nút X đóng, quay về Hồ sơ. */
 export function EduSettingsPage({ learner, persona, onPersona, onSignOut, onLearnerUpdate }) {

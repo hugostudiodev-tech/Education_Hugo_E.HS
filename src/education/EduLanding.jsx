@@ -4,7 +4,7 @@ import HugoLogo from "../components/HugoLogo";
 import { STUDIO_SOCIAL_LINKS } from "../config/studioSocialLinks";
 import { CATALOG } from "../../packages/courses/catalog";
 import { VOYAGE } from "../galaxy/copy";
-import { babble, chime, closeSound, fill, join, onNod, playTune, rest, setSound, soundOn, wake } from "../galaxy/voices";
+import { babble, chime, closeSound, fill, join, onNod, playTune, rest, setSound, soundOn, volume, wake } from "../galaxy/voices";
 import { EduBrand, EduInstall } from "./EduBrand";
 import { useEduText } from "./eduText";
 import { EDU_LANGS } from "./eduCopy";
@@ -46,7 +46,7 @@ function Stop({ index, w, arrived, show, onNext }) {
             <output className={ran ? "is-on" : ""}>{p.out}</output>
           </div>
         )}
-        {p.done && <p className={`gx-lit${ran ? " is-on" : ""}`}><span className="material-symbols-outlined" aria-hidden="true">local_fire_department</span>{p.done}</p>}
+        {p.done && <p className={`gx-lit${ran ? " is-on" : ""}`}><span className="material-symbols-outlined" aria-hidden="true">celebration</span>{p.done}</p>}
         {p.topics && <nav className="gx-topics">{p.topics.map((label, i) => <Link key={label} to={`/courses/${CATALOG[i].id}`}>{label}</Link>)}</nav>}
         <div className="gx-foot"><button type="button" className="gx-link" onClick={run}>{w.again}</button><button type="button" className="gx-up" onClick={onNext}><span className="material-symbols-outlined" aria-hidden="true">keyboard_arrow_up</span>{w.up}</button></div>
       </div>
@@ -120,7 +120,7 @@ export default function EduLanding() {
     else if (kind === "name") { cue.met += 1; fill(Math.min(3, 1 + cue.met / 4)); setLine(extra); speak(extra, extra === "leo" ? 1 : 0); } else if (kind === "all") { setLine(null); ["geminus", "leo", "pisces"].forEach((id, i) => setTimeout(() => speak(id, 1), i * 90)); }
     else if (kind === "leo") { chime("fire"); speak("leo", 1); } else if (kind === "panic") { if (cue.last !== extra) { cue.last = extra; speak("leo", 1); } } else if (kind === "aquarius") { speak("aquarius", 1); timers.current.push(setTimeout(() => chime("pour"), 950)); } else if (kind === "hiss") chime("hiss"); else if (kind === "laugh") ["leo", "aquarius", "capricornus"].forEach((id, i) => setTimeout(() => speak(id, 1), i * 160));
   };
-  const drop = () => { if (stage !== "gate" || state !== "ready") return; fill(0); playTune(true); setStage("fall"); };
+  const drop = () => { if (stage !== "gate" || state !== "ready") return; volume(0.9); fill(0); playTune(true); setStage("fall"); };
   const finish = () => { fill(2); setLine(null); setStage("done"); try { sessionStorage.setItem(SEEN, "1"); } catch { /* plays again next time */ } };
   const go = (step) => { const el = root.current.querySelectorAll(".gx-stop")[step]; window.scrollTo({ top: el.offsetTop + el.offsetHeight - window.innerHeight, behavior: calm() ? "auto" : "smooth" }); };
   const show = (i) => { chime(i ? "right" : "fire"); scene.current?.show(i); const who = ["leo", "capricornus", "pisces", "geminus"][i]; setTimeout(() => speak(who, 1), 240); };
@@ -159,7 +159,7 @@ export default function EduLanding() {
       };
       let drag = null;
       // Trình duyệt chỉ cho phát tiếng sau cú chạm đầu tiên: từ đó nhạc chạy liên tục.
-      const music = () => { if (!hold.current) playTune(); }; onNod((id) => g.nod(id));
+      const music = () => { if (!hold.current) { volume(0.9); playTune(); } }; onNod((id) => g.nod(id));
       const down = (e) => { music(); drag = { x: e.clientX, y: e.clientY, moved: false, free: !e.target.closest("a,button,.gx-panel,footer,header") }; };
       const move = (e) => { g.look(e.clientX, e.clientY); if (!drag?.free) return; const dx = e.clientX - (drag.last ?? drag.x); drag.last = e.clientX; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 9) drag.moved = true; if (!drag.moved) return; g.spin(dx); const string = Math.floor((e.clientX / window.innerWidth) * 12); if (string !== drag.string) { drag.string = string; chime("strum", string); g.glitter(e.clientX, e.clientY); } };
       const up = (e) => { music(); if (drag?.free && !drag.moved && !hold.current) { const id = g.playing ? null : g.tap(e.clientX, e.clientY); if (g.playing) g.glitter(e.clientX, e.clientY); if (id) { join(id); g.say(id, babble(id, Math.random() < 0.5 ? 0 : 1)); setLine(id); } else chime("star", Math.floor((e.clientX / window.innerWidth) * 8)); } drag = null; };
@@ -169,7 +169,7 @@ export default function EduLanding() {
       clean = () => { on.forEach(([el, type, fn]) => el.removeEventListener(type, fn)); g.destroy(); scene.current = null; };
       setState("ready");
     }).catch((error) => { console.warn("Hugo Lab: no 3D sky here.", error?.message); if (!off) { setState("flat"); setStage("done"); } });
-    return () => { off = true; clean(); waits.forEach(clearTimeout); closeSound(); };
+    return () => { off = true; clean(); waits.forEach(clearTimeout); closeSound(); volume(0.32); };
   }, []);
   cue.end = finish;
 

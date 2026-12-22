@@ -3,10 +3,11 @@ import express from 'express';
 import { requireUser } from '../lib/auth.js';
 import { handle, limit } from '../lib/limits.js';
 import {
-  challengeQuiz, claimQuests, createChallenge, gradeMistakes, mistakeRound, playChallenge, playRound, practiceView, startGame,
+  challengeQuiz, createChallenge, gradeMistakes, mistakeRound, playChallenge, playRound, practiceView, startGame,
 } from '../services/practice.js';
 import { finishJump, startJump } from '../services/jump.js';
-import { playView, useTool } from '../services/play.js';
+import { finishAd, playView, startAd, useTool } from '../services/play.js';
+import { claimQuest, questView } from '../services/quests.js';
 import { dressHero, heroes, openChest } from '../services/heroes.js';
 
 const router = express.Router();
@@ -14,7 +15,8 @@ const langOf = (q) => (['en', 'zh'].includes(q) ? q : 'vi');
 router.use(requireUser, (_req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
 
 router.get('/', limit(60), handle((req) => practiceView(req.email)));
-router.post('/quests/claim', limit(10), handle((req) => claimQuests(req.email)));
+router.get('/quests', limit(60), handle((req) => questView(req.email)));
+router.post('/quests/claim', limit(40), handle((req) => claimQuest(req.email, String(req.body?.id || ''))));
 router.get('/mistakes', limit(30), handle((req) => mistakeRound(req.email, langOf(req.query.lang))));
 router.post('/mistakes', limit(20), handle((req) => gradeMistakes(req.email, req.body?.answers)));
 router.post('/challenges', limit(10), handle((req) => createChallenge(req.email, req.body?.code)));
@@ -28,6 +30,7 @@ router.post('/heroes/dress', limit(60), handle((req) => dressHero(req.email, Str
 router.get('/play', limit(60), handle((req) => playView(req.email)));
 router.post('/play', limit(20), handle((req) => startGame(req.email, String(req.body?.game || ''), langOf(req.body?.lang))));
 router.post('/tool', limit(60), handle((req) => useTool(req.email, String(req.body?.tool || ''))));
+router.post('/ad', limit(20), handle((req) => (req.body?.done ? finishAd : startAd)(req.email)));
 router.post('/challenges/:id', limit(20), handle((req) => playChallenge(req.email, req.params.id, req.body?.answers)));
 
 export default router;

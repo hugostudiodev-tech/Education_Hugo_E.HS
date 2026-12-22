@@ -5,12 +5,14 @@ import { notify } from "../lib/notify";
 import { API_BASE } from "../config/apiBase";
 import { readCache, writeCache } from "../lib/offlineCache";
 import { PersonaAvatar } from "./EduPersona";
+import { Art } from "./hero";
+import { Medals, ProfileStage } from "./ProfileCard";
 import { useEduText } from "./eduText";
 import { playEduSound } from "./eduSound";
 import { EduSkeleton } from "./EduStatus";
 import { supportMailUrl } from "./eduSupport";
 import { PublicAbout } from "./EduProfileGate";
-import { leagueTimeLeft } from "../../packages/shared/eduStreak";
+import { leagueTimeLeft } from "../../packages/shared/eduNotes";
 
 // Tài khoản chính thức Hugo Lab: nút theo dõi mạng xã hội. href rỗng = ẩn nút (điền sau).
 const OFFICIAL_LINKS = [
@@ -31,7 +33,7 @@ const MEMBER_LINKS = [
 ];
 
 /** Nút link MXH của member (chỉ những link đã gắn). */
-function LinkButtons({ links }) {
+export function LinkButtons({ links }) {
   const items = MEMBER_LINKS.filter((l) => links?.[l.key]);
   if (!items.length) return null;
   return (
@@ -46,7 +48,7 @@ function LinkButtons({ links }) {
 }
 
 /** Sửa link MXH: mỗi nền tảng một ô, để trống = không hiện. Máy chủ kiểm tên miền (packages/persona/links.js). */
-function LinksEditor({ links, onSaved, onClose }) {
+export function LinksEditor({ links, onSaved, onClose }) {
   const { t } = useEduText();
   const [form, setForm] = useState(() => ({ ...links }));
   const [busy, setBusy] = useState(false);
@@ -168,7 +170,6 @@ function OfficialBody() {
  *  /friends       danh sách Bạn bè | Lời mời
  *  /friends/find  Tìm bạn bè: tìm theo biệt danh/mã/email, chia sẻ liên kết, gợi ý
  *  /u/:code       hồ sơ công khai
- * ProfileSocial gắn vào trang Hồ sơ của chính mình: nút Thêm bạn + QR, Tổng quan, Streak bạn bè, Thành tích.
  */
 const PROFILE_URL = (code) => `${window.location.origin}/u/${code}`;
 const CACHE = "social";
@@ -221,106 +222,12 @@ export function QrSheet({ name, code, onClose }) {
   );
 }
 
-// Thành tích: cấp = số mốc đã vượt. Ảnh là nhân vật của Hugo Lab.
-const ACHIEVEMENTS = [
-  { key: "streak", art: "/edu/cast-3.webp", goals: [3, 7, 14, 30, 60, 100, 365] },
-  { key: "steps", art: "/edu/buddy-practice.webp", goals: [1, 5, 10, 20, 40, 80] },
-  { key: "friends", art: "/edu/cast-5.webp", goals: [1, 3, 5, 10, 25, 50] },
-  { key: "gems", art: "/edu/cast-7.webp", goals: [100, 500, 1000, 2000, 5000, 10000] },
-];
-
-export function Achievements({ values }) {
-  const { t } = useEduText();
-  const items = ACHIEVEMENTS.filter((a) => values[a.key] !== undefined);
-  return (
-    <>
-      <h2 className="fr-h">{t("friends.achievements")}</h2>
-      <ul className="fr-ach">
-        {items.map((a) => {
-          const cur = values[a.key] || 0;
-          const level = a.goals.filter((g) => cur >= g).length;
-          const goal = a.goals[Math.min(level, a.goals.length - 1)];
-          return (
-            <li key={a.key} className={level ? "" : "is-locked"} title={t(`friends.achHint.${a.key}`, { cur, goal })}>
-              <span className="fr-ach-art"><img src={a.art} alt="" width="72" height="72" loading="lazy" /><b>{level ? a.goals[level - 1] : 0}</b></span>
-              <strong>{t(`friends.ach.${a.key}`)}</strong>
-              <i className="fr-bar"><i style={{ width: `${Math.min(100, (cur / goal) * 100)}%` }} /></i>
-              <small>{t(`friends.achHint.${a.key}`, { cur, goal })}</small>
-            </li>
-          );
-        })}
-      </ul>
-    </>
-  );
-}
-
-function Overview({ streak, xp, rank, steps }) {
-  const { t } = useEduText();
-  return (
-    <>
-      <h2 className="fr-h">{t("friends.overview")}</h2>
-      <div className="fr-overview">
-        <span><i className="material-symbols-outlined is-fire" aria-hidden="true">local_fire_department</i>{t("friends.days", { n: streak })}</span>
-        <span><i className="material-symbols-outlined is-xp" aria-hidden="true">bolt</i>{xp} XP</span>
-        <Link to="/friends?tab=league"><i className="material-symbols-outlined is-rank" aria-hidden="true">trophy</i>{rank ? t("friends.rank", { n: rank }) : t("friends.noRank")}</Link>
-        <span><i className="material-symbols-outlined is-step" aria-hidden="true">task_alt</i>{t("friends.stepsN", { n: steps })}</span>
-      </div>
-    </>
-  );
-}
-
-/** Phần mạng xã hội trong Hồ sơ của chính mình (gắn dưới ảnh nhân vật). */
-export function ProfileSocial({ learner, name, steps, links, onPersona, children }) {
-  const { t } = useEduText();
-  const { data } = useSocial();
-  const [qr, setQr] = useState(false);
-  const [editLinks, setEditLinks] = useState(false);
-  if (!data) return <>{children}<div className="fr-skel"><span className="edu-skel is-line" /><span className="edu-skel is-card" /><span className="edu-skel is-card" /></div></>;
-  const friends = (data.friends || []).filter((r) => !r.me);
-  const rankIndex = (data.league || []).findIndex((r) => r.me);
-  const slots = [...friends].sort((a, b) => b.streak - a.streak).slice(0, 5);
-  return (
-    <>
-      {children}
-      <div className="fr-strip">
-        <span><b translate="no">{data.code || "—"}</b><small>{t("friends.yourCode")}</small></span>
-        <Link to="/friends"><b>{friends.length}</b><small>{t("friends.title")}</small></Link>
-        <Link to="/friends?tab=requests" className={data.requestsIn?.length ? "is-new" : ""}><b>{data.requestsIn?.length || 0}</b><small>{t("friends.tabRequests")}</small></Link>
-      </div>
-      {/* MXH tuỳ chọn: chưa gắn thì nhắc nổi bật, gắn rồi thì hiện nút + bút sửa. */}
-      {Object.values(links || {}).some(Boolean) ? (
-        <div className="fr-links-row"><LinkButtons links={links} />{onPersona && <button type="button" className="fr-links-edit" onClick={() => setEditLinks(true)} aria-label={t("friends.links.edit")}><span className="material-symbols-outlined" aria-hidden="true">edit</span></button>}</div>
-      ) : onPersona && (
-        <button type="button" className="fr-nudge" onClick={() => setEditLinks(true)}>
-          <span className="fr-nudge-logos" aria-hidden="true">{MEMBER_LINKS.slice(0, 3).map((l) => <i key={l.key} style={{ "--brand": l.color, "--logo": `url(/edu/brand/${l.key}.svg)` }} />)}</span>
-          <span><b>{t("friends.links.add")}</b><small>{t("friends.links.nudge")}</small></span>
-          <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-        </button>
-      )}
-      {editLinks && <LinksEditor links={links || {}} onSaved={onPersona} onClose={() => setEditLinks(false)} />}
-      <div className="fr-cta">
-        <Link to="/friends/find" className="edu-btn"><span className="material-symbols-outlined" aria-hidden="true">person_add</span>{t("friends.addFriends")}</Link>
-        {data.code && <button type="button" className="edu-btn edu-btn--ghost fr-qr-btn" onClick={() => setQr(true)} aria-label={t("friends.myQr")}><span className="material-symbols-outlined" aria-hidden="true">qr_code_2</span></button>}
-      </div>
-      {qr && <QrSheet name={name} code={data.code} onClose={() => setQr(false)} />}
-      <Overview streak={learner?.edu?.streak?.count ?? data.me?.streak ?? 0} xp={data.me?.xp || 0} rank={rankIndex >= 0 ? rankIndex + 1 : 0} steps={steps} />
-      <h2 className="fr-h">{t("friends.friendStreak")}</h2>
-      <div className="fr-slots">
-        {Array.from({ length: 5 }, (_, i) => (slots[i]
-          ? <Link key={slots[i].code} to={`/u/${slots[i].code}`} className="fr-slot" title={slots[i].name}><PersonaAvatar avatar={slots[i].avatar} name={slots[i].name} size={56} /><small><i className="material-symbols-outlined" aria-hidden="true">local_fire_department</i>{slots[i].streak}</small></Link>
-          : <Link key={`empty-${i}`} to="/friends/find" className="fr-slot is-empty" aria-label={t("friends.addFriends")}><span className="material-symbols-outlined" aria-hidden="true">add</span></Link>))}
-      </div>
-      <Achievements values={{ streak: learner?.edu?.streak?.best ?? learner?.edu?.streak?.count ?? 0, steps: (learner?.completedLessons || []).length, friends: friends.length, gems: learner?.gems || 0 }} />
-    </>
-  );
-}
-
 function PersonRow({ row, children }) {
   return (
     <li className="fr-row">
       <Link to={`/u/${row.code}`} className="fr-row-main">
         <PersonaAvatar avatar={row.avatar} name={row.name} size={56} />
-        <span><b className="nick-font">{row.name}{row.official && <Verified />}</b><small><i className="material-symbols-outlined" aria-hidden="true">local_fire_department</i>{row.streak} · {row.xp} XP</small></span>
+        <span><b className="nick-font">{row.name}{row.official && <Verified />}</b><small>{row.xp} XP</small></span>
       </Link>
       {children || <span className="material-symbols-outlined fr-chev" aria-hidden="true">chevron_right</span>}
     </li>
@@ -602,21 +509,16 @@ export function EduPublicProfile() {
     guest: <Link className="edu-btn" to={`/login?next=${encodeURIComponent(`/u/${p.code}`)}`}><span className="material-symbols-outlined" aria-hidden="true">person_add</span>{t("friends.add")}</Link>,
   }[p.relation];
   return (
-    <section className="edu-page edu-me fr">
-      <PageHead title={p.name} />
-      <div className="edu-me-hero">
-        <span className="edu-me-avatar"><PersonaAvatar avatar={p.avatar} name={p.name} size={112} /></span>
-        <b className="nick-font">{p.name}{p.official && <Verified />}</b>
-        <small className="fr-handle" translate="no">@{p.code}</small>
-        {p.joined && <small>{t("friends.joined", { date: new Date(p.joined).toLocaleDateString(lang, { month: "long", year: "numeric" }) })} · {t(p.official ? "friends.followers" : "friends.friendCount", { n: p.friends })}</small>}
-        {p.intro && <p>{p.intro}</p>}
-      </div>
+    <section className="edu-page me fr">
+      <PageHead title="" />
+      <ProfileStage hero={p.hero || { id: "geminus" }} avatar={p.avatar} name={p.name} badge={p.official && <Verified />} code={p.code} intro={p.intro} />
+      {p.joined && <small className="me-since">{t("friends.joined", { date: new Date(p.joined).toLocaleDateString(lang, { month: "long", year: "numeric" }) })} · {t(p.official ? "friends.followers" : "friends.friendCount", { n: p.friends })}</small>}
+      <div className="fr-cta">{button}</div>
       {!p.official && <LinkButtons links={p.links} />}
       {!p.official && <PublicAbout about={p.about} />}
-      <div className="fr-cta">{button}</div>
       {p.official ? <OfficialBody /> : <>
-        <Overview streak={p.streak} xp={p.xp} rank={0} steps={p.steps} />
-        <Achievements values={{ streak: p.streak, steps: p.steps, friends: p.friends }} />
+        <div className="me-nums"><span><Art name="pad-done" /><b>{p.steps}</b><small>step</small></span><span><Art name="star" /><b>{p.xp}</b><small>XP</small></span></div>
+        <Medals values={{ trail: p.trail, steps: p.steps, friends: p.friends }} />
       </>}
       {!["self", "guest"].includes(p.relation) && !p.official && (
         <button type="button" className="fr-report" onClick={() => setReporting(true)}>

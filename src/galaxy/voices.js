@@ -26,6 +26,8 @@ const plain = (s) => s.normalize("NFD").replace(/\u031b/g, "").replace(/[\u0300\
 
 let ctx, out, hall, noise, tune, timer, step = 0, next = 0, born = 0, full = 1, nod = () => {}, on = (() => { try { return localStorage.getItem("lab.sound") !== "off"; } catch { return true; } })();
 const band = {}, LOUD = 1.6;
+let level = 0.32; // the tune under the app is quiet; the film and the block game turn it up
+export function volume(v) { level = v; if (tune) tune.gain.setTargetAtTime(v, ctx.currentTime, 0.4); }
 export const soundOn = () => on;
 export function setSound(v) { on = v; try { localStorage.setItem("lab.sound", v ? "on" : "off"); } catch { /* this visit only */ } if (out) out.gain.setTargetAtTime(v ? LOUD : 0, ctx.currentTime, 0.08); }
 export function wake() {
@@ -90,7 +92,7 @@ function pump() {
 export function playTune(again = false) {
   if (!wake() || (timer && !again)) return; clearInterval(timer); Object.keys(band).forEach((id) => delete band[id]);
   if (tune) { const old = tune; old.gain.setTargetAtTime(0, ctx.currentTime, 0.2); setTimeout(() => old.disconnect(), 1500); }
-  tune = ctx.createGain(); tune.gain.value = 0.9; tune.connect(out); step = 0; born = next = ctx.currentTime + 0.06; timer = setInterval(pump, 60); pump();
+  tune = ctx.createGain(); tune.gain.value = level; tune.connect(out); step = 0; born = next = ctx.currentTime + 0.06; timer = setInterval(pump, 60); pump();
 }
 /** How many play along: 0 chords alone, 1 bass and drum, 2 the melody, 3 the harp. */
 export const fill = (n) => { full = n; };
@@ -102,7 +104,7 @@ export function join(id) { if (timer) band[id] = step + 64; }
 export function babble(id, mood = 0) {
   if (!ready()) return 0.6;
   const [home, size, speed, words] = VOICE[id] || VOICE.geminus, said = plain(words[mood]).toLowerCase().split("-"), start = soon(); let at = start;
-  if (tune) { tune.gain.setTargetAtTime(0.6, start, 0.05); tune.gain.setTargetAtTime(0.9, start + 0.7, 0.35); }
+  if (tune) { tune.gain.setTargetAtTime(level * 0.66, start, 0.05); tune.gain.setTargetAtTime(level, start + 0.7, 0.35); }
   said.forEach((s, i) => {
     const mouth = VOWEL[[...s].reverse().find((c) => VOWEL[c]) || "u"], last = i === said.length - 1, long = (last ? 0.34 : 0.17) / speed, f = deg(home + (s.includes("\u0301") ? 2 : i % 2) - (mood === 2 ? 1 : 0));
     const o = ctx.createOscillator(), sub = ctx.createOscillator(), sway = ctx.createOscillator(), depth = ctx.createGain(), env = ctx.createGain(), soft = ctx.createBiquadFilter(), wet = ctx.createGain(), body = ctx.createGain();

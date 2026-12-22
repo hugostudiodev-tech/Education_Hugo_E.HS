@@ -177,35 +177,18 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
       onBioUpdate?.({
         ...bio,
         completedLessons: [...new Set([...(bio?.completedLessons || []), course.id])],
-        ...(data.eduStreak ? { edu: { ...(bio?.edu || {}), streak: data.eduStreak.streak } } : {}),
         scores: { ...(bio?.scores || {}), [course.id]: (({ best, firstTry } = bio?.scores?.[course.id] || {}) => ({ best: Math.max(Number(best) || 0, data.score), firstTry: firstTry ?? data.score }))() },
         ...(Number.isFinite(data.balance) ? { gems: data.balance } : {}),
       });
-      announceStreak(data.eduStreak);
       if (program === "hugoteam") onProgramProgress?.(data);
     }
     if (member && program === "hugoteam" && data.alreadyCompleted) onProgramProgress?.(data);
-    // Học lại step đã qua cũng giữ lửa hôm nay (Hugo Lab).
-    if (member && data.alreadyCompleted && data.eduStreak) {
-      onBioUpdate?.({ ...bio, edu: { ...(bio?.edu || {}), streak: data.eduStreak.streak } });
-      announceStreak(data.eduStreak);
-    }
     if (!member && data.passed) notify.info(edu("hub.guestSaved"));
     return data;
   };
 
-  // Hugo Lab: chạm mốc → màn chúc mừng; bài ĐẦU TIÊN trong ngày → hoạt cảnh thắp lửa.
-  // Chỉ đọc kết quả máy chủ trả về (eduStreak), không tự tính gì ở client.
-  function announceStreak(eduStreak) {
-    if (!eduStreak?.streak) return;
-    const { streak, milestone } = eduStreak;
-    const firstToday = streak.studiedToday && !bio?.edu?.streak?.studiedToday;
-    if (milestone) window.dispatchEvent(new CustomEvent("edu:streak-milestone", { detail: { count: milestone.day, joy: milestone.gems, stage: streak.stage } }));
-    else if (firstToday) window.dispatchEvent(new CustomEvent("edu:streak-milestone", { detail: { count: streak.count, stage: streak.stage } }));
-  }
-
   const onJumped = (r) => {
-    onBioUpdate?.({ ...bio, completedLessons: r.completed, scores: r.scores, ...(r.eduStreak ? { edu: { ...(bio?.edu || {}), streak: r.eduStreak.streak } } : {}) });
+    onBioUpdate?.({ ...bio, completedLessons: r.completed, scores: r.scores });
   };
 
   const currentCourse = courses.find((course) => course.id === selectedLessonId) || null;
@@ -233,10 +216,9 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
     if (!response.ok) throw new Error(data.error || edu("player.submitFailed"));
     onBioUpdate?.({
       ...bio,
-      edu: { ...(bio?.edu || {}), lessons: { ...(bio?.edu?.lessons || {}), [course.id]: data.lessons }, ...(data.eduStreak ? { streak: data.eduStreak.streak } : {}) },
+      edu: { ...(bio?.edu || {}), lessons: { ...(bio?.edu?.lessons || {}), [course.id]: data.lessons } },
       ...(Number.isFinite(data.balance) ? { gems: data.balance } : {}),
     });
-    announceStreak(data.eduStreak);
     return data;
   };
   // Step kế tiếp theo đúng thứ tự lộ trình; step cuối thì không có nút "Step tiếp".
