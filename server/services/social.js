@@ -5,7 +5,7 @@
 //  - Bảng xếp hạng chỉ lộ PERSONA (biệt danh + nhân vật pixel, modules/persona) + chuỗi + XP:
 //    không tên thật, không ảnh thật, không email. Chưa có biệt danh thì hiện "Hugo learner".
 import { randomInt } from 'node:crypto';
-import { Learner as EduLearner, Report } from '../models.js';
+import { Learner as EduLearner, Notification, Report } from '../models.js';
 import { announceTo, notify } from '../lib/notify.js';
 import { STAGES } from '../../packages/courses/coding/index.js';
 import { vnClock } from '../../packages/shared/eduPrefs.js';
@@ -252,6 +252,16 @@ export async function announce({ title, body, url }) {
   const fans = await EduLearner.find({ friends: OFFICIAL.code, official: { $ne: true } }).select('email').lean();
   await announceTo(fans.map((f) => f.email), { title: t, body: b, url: link });
   return { sent: fans.length };
+}
+
+/** Tin "có bản mới" tới MỌI người, mỗi người đúng một lần cho mỗi đợt; máy chủ khởi động lại giữa chừng thì gửi tiếp phần còn thiếu. */
+const UPDATE = { rel: '2026-12-22', before: new Date('2026-12-23T00:00:00+07:00') };
+export async function tellUpdate() {
+  const told = await Notification.distinct('email', { key: 'update', 'params.rel': UPDATE.rel });
+  const rest = await EduLearner.find({ official: { $ne: true }, bannedAt: null, createdAt: { $not: { $gte: UPDATE.before } }, email: { $nin: told } }).select('email').lean();
+  // ponytail: gửi tuần tự; chia lô khi người dùng lên hàng chục nghìn.
+  for (const { email } of rest) await notify(email, { key: 'update', vars: { rel: UPDATE.rel }, tag: 'edu-update' });
+  if (rest.length) console.log(`[bản mới] đã báo ${rest.length} người`);
 }
 
 export const REPORT_REASONS = ['nickname', 'avatar', 'intro', 'links', 'harassment', 'cheating', 'other'];

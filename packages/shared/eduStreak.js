@@ -152,6 +152,7 @@ export function stageOf(count) {
  */
 export const STREAK_PUSH = {
   vi: {
+    update: [['Hugo Lab có bản mới!', 'Mình vừa làm lại cả bầu trời: bản đồ thiên hà, các bạn cung hoàng đạo 3D và trò chơi nhỏ trong từng bài. Ghé chơi với mình nhé!']],
     remind: [
       ['Chào bạn! Hugo đây.', 'Tới giờ khám phá rồi. Chỉ 5 phút cho một bài nhỏ là chuỗi {n} ngày cháy thêm một ngày.'],
       ['Nghỉ tay chút không?', 'Lửa Nhỏ đang ngóng bạn đó nha. Chuỗi {n} ngày đang chờ bạn.'],
@@ -180,6 +181,7 @@ export const STREAK_PUSH = {
     welcome: [['Chào bạn! Hugo đây.', 'Chào mừng tới Hugo Lab — góc chia sẻ miễn phí cho học sinh – sinh viên mọi ngành, Hugo đồng hành cùng bạn trong từng bài. Bắt đầu bài đầu tiên nhé!']],
   },
   en: {
+    update: [['Hugo Lab has a new look!', 'A galaxy map, 3D zodiac friends and small games inside the steps. Come and play!']],
     remind: [
       ["Hi! It's Hugo.", "It's time for your daily lesson. Take 5 minutes now to keep your {n}-day streak burning."],
       ['Ready for a break?', "Your lessons won't take themselves. Your {n}-day streak is waiting."],
@@ -208,6 +210,7 @@ export const STREAK_PUSH = {
     welcome: [['Hi! Hugo here.', 'Welcome to Hugo Lab: free courses for students in every field, and Hugo is with you in every lesson. Start your first lesson!']],
   },
   zh: {
+    update: [['Hugo Lab 焕然一新！', '银河地图、3D 星座伙伴，每一步里还有小游戏。来玩玩吧！']],
     remind: [
       ['嗨！我是 Hugo。', '到学习时间啦。花 5 分钟学一节小课，让 {n} 天连续记录继续燃烧。'],
       ['想休息一下吗？', '课程可不会自己学完哦。你的 {n} 天连续记录在等你。'],
@@ -247,7 +250,7 @@ export function streakPush(lang, key, vars = {}) {
 }
 
 /** Nhân vật đi kèm từng loại thông báo Edu — hộp thông báo và thư (apps/web/public/edu/<tên>.svg, bản PNG cho thư ở edu/mail/). */
-export const EDU_CAST = { welcome: "cast-1", remind: "cast-1", remindNew: "buddy-learn", nearMilestone: "cast-3", lastCall: "cast-2", frozen: "buddy-wrong", shield: "cast-2", purchase: "cast-5", milestone: "buddy-done", security: "buddy-exam", friendRequest: "cast-6", friendAccepted: "cast-7", challenge: "cast-6", challengeDone: "buddy-done" };
+export const EDU_CAST = { update: "cast-1", welcome: "cast-1", remind: "cast-1", remindNew: "buddy-learn", nearMilestone: "cast-3", lastCall: "cast-2", frozen: "buddy-wrong", shield: "cast-2", purchase: "cast-5", milestone: "buddy-done", security: "buddy-exam", friendRequest: "cast-6", friendAccepted: "cast-7", challenge: "cast-6", challengeDone: "buddy-done" };
 
 /**
  * Thời gian còn lại tới khi bảng thi đua tuần làm mới (00:00 thứ Hai giờ VN, UTC+7 không đổi giờ).

@@ -20,7 +20,7 @@ import practice from './routes/practice.js';
 import { inbox, push } from './routes/inbox.js';
 import { runReminders } from './services/learning.js';
 import { seedProducts } from './services/store.js';
-import { seedOfficial } from './services/social.js';
+import { seedOfficial, tellUpdate } from './services/social.js';
 
 for (const name of ['MONGODB_URI', 'BETTER_AUTH_SECRET']) {
   if (!process.env[name]) { console.error(`Thiếu biến môi trường ${name}.`); process.exit(1); }
@@ -69,6 +69,8 @@ app.use('/api', (_req, res) => res.status(404).json({ code: 'NOT_FOUND', error: 
 cron.schedule('0 * * * *', () => runReminders().catch((error) => console.error('[cron nhắc ghé]', error.message)), { timezone: 'Asia/Ho_Chi_Minh' });
 seedProducts().catch((error) => console.error('[seed cửa hàng]', error.message));
 seedOfficial().catch((error) => console.error('[seed tài khoản chính thức]', error.message));
+
+if (isProd) mongoose.connection.asPromise().then(tellUpdate).catch((error) => console.error('[bản mới]', error.message));
 
 const PORT = Number(process.env.PORT || 8100);
 app.listen(PORT, () => console.log(`Hugo Lab API chạy ở cổng ${PORT}`));
