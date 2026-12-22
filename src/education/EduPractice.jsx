@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
 import { notify } from "../lib/notify";
@@ -10,8 +11,13 @@ import QuizQuestion from "../components/member/hugoCoder/QuizQuestion";
 import "../styles/hugoCoderLearning.css";
 import EduSpotlight from "./EduSpotlight";
 import EduVersus from "./EduVersus";
+import CodeBlast from "./CodeBlast";
+import ArcadeRun from "./CodeArena";
+import { Art, ChestArt, HeroLive, Island } from "./hero";
+import { HeartBar, NoHearts, loadPlay, noHearts, setPlay, startGame } from "./playStore";
+import { useHero } from "./heroStore";
+import { unlockedAt } from "../../packages/shared/heroes.js";
 
-const QUEST_ICON = { lessons: "menu_book", quiz: "target", review: "replay" };
 
 async function api(path, body) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -21,7 +27,7 @@ async function api(path, body) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || res.statusText);
+  if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { code: data.code });
   return data;
 }
 
@@ -38,19 +44,23 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
   const [me, setMe] = useState(null);
   const [versus, setVersus] = useState(null);
   const [run, setRun] = useState(null);
+  const [game, setGame] = useState(null);
   const [busy, setBusy] = useState(false);
   const stepTitle = (item) => localizeStepTitle(item.title, item.index, lang, item.course);
 
   const load = useCallback(() => api("/practice").then((next) => { setData(next); setFailed(false); }).catch(() => setFailed(true)), []);
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); loadPlay(); }, [load]);
   useEffect(() => {
     api("/social").then((s) => { setFriends((s.friends || []).filter((f) => !f.me)); setMe((s.friends || []).find((f) => f.me) || null); }).catch(() => {});
   }, []);
 
   const act = async (fn) => {
     setBusy(true);
-    try { await fn(); } catch (error) { notify.error(error.message || t("practice.failed")); } finally { setBusy(false); }
+    try { await fn(); } catch (error) { if (error.code === "NO_HEART") { loadPlay(); noHearts(); } else notify.error(error.message || t("practice.failed")); } finally { setBusy(false); }
   };
+  const onGems = (gems) => onLearnerUpdate?.({ gems });
+  // Trừ tim trong cú chạm chứ không trong effect: StrictMode chạy effect hai lần sẽ trừ hai tim.
+  const startRun = (id) => act(async () => { const d = await startGame(id, lang); if (d) setGame({ id, rounds: d.rounds, n: Date.now() }); });
 
   const claim = () => act(async () => {
     const r = await api("/practice/quests/claim", {});
@@ -75,11 +85,21 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
 
   // Thách đấu một chạm: vào thẳng màn VS rồi làm bài, không qua bước "gửi lời thách" riêng.
   const versusFor = async (id, opponent) => {
-    const quiz = await api(`/practice/challenges/${id}/quiz?lang=${lang}`);
+    const quiz = await api(`/practice/challenges/${id}/quiz?v=2&lang=${lang}`);
+    setPlay(quiz.play);
     setVersus({
       opponent,
       title: stepTitle(quiz),
       questions: quiz.questions,
+      rounds: quiz.rounds,
+      marks: quiz.marks,
+      play: async (k, answer) => {
+        const r = await api(`/practice/challenges/${id}/round`, { k, answer, lang });
+        if (Number.isFinite(r.balance)) onLearnerUpdate?.({ gems: r.balance });
+        if (r.mine === undefined) return r;
+        const line = r.won === null ? t("practice.resultWait", { score: r.mine }) : t(r.won > 0 ? "practice.resultWon" : r.won < 0 ? "practice.resultLost" : "practice.resultTie", { mine: r.mine, theirs: r.theirs });
+        return { ...r, summary: `${line} ${t("play.time", { n: Math.round(r.ms / 1000) })}${r.theirMs ? ` – ${t("play.time", { n: Math.round(r.theirMs / 1000) })}` : ""}${r.reward ? `. ${t("practice.gemsLine", { gems: r.reward })}` : ""}` };
+      },
       submit: async (answers) => {
         try {
           const r = await api(`/practice/challenges/${id}`, { answers });
@@ -103,146 +123,89 @@ export default function EduPractice({ learner, onLearnerUpdate }) {
     const waiting = data?.challenges.find((c) => c.mine === null);
     if (waiting) return play(waiting);
     if (!friends.length) return navigate("/friends");
-    return act(async () => {
-      for (const f of [...friends].sort(() => Math.random() - 0.5)) {
-        try {
-          const { id } = await api("/practice/challenges", { code: f.code });
-          return await versusFor(id, { name: f.name, avatar: f.avatar });
-        } catch (error) { if (!/step/i.test(error.message)) throw error; }
-      }
-      throw new Error(t("practice.noCommon"));
-    });
+    return fight(friends[Math.floor(Math.random() * friends.length)]);
   };
 
+  // Màn chơi phủ cả trang: đặt ở gốc app, vì khung nội dung có chuyển động nên `fixed` bên trong chỉ phủ được khung.
+  const full = (view) => createPortal(view, document.querySelector(".edu") || document.body);
   if (versus) {
-    return <EduVersus {...versus} me={{ name: me?.name || learner?.nickname || t("friends.social.you"), avatar: me?.avatar }} onClose={() => { setVersus(null); load(); }} />;
+    return full(<EduVersus {...versus} me={{ name: me?.name || learner?.nickname || t("friends.social.you"), avatar: me?.avatar }} onClose={() => { setVersus(null); load(); }} />);
   }
+  if (game) return <>{full(game.id === "blast" ? <CodeBlast onGems={onGems} onClose={() => setGame(null)} /> : <ArcadeRun key={game.n} game={game.id} rounds={game.rounds} onGems={onGems} onAgain={() => startRun(game.id)} onClose={() => setGame(null)} />)}<NoHearts onGems={onGems} /></>;
   if (run) return <QuizRun {...run} onClose={() => { setRun(null); load(); }} />;
   if (failed) return <section className="edu-page"><p>{t("practice.failed")}</p></section>;
   if (!data) return <section className="edu-page"><p className="practice-muted">…</p></section>;
 
   const { quests, reviews, mistakes, challenges } = data;
   const pending = challenges.filter((c) => c.mine === null).length;
+  const undone = quests.list.filter((q) => q.done < q.goal);
+  // Tự chọn việc đáng làm lúc này: quà đang chờ → lời thách → câu từng sai → step sắp quên → nhiệm vụ còn dở. Xong việc nào, việc đó biến mất.
+  const waiting = challenges.find((c) => c.mine === null), old = [...reviews].sort((x, y) => (x.best ?? 101) - (y.best ?? 101))[0], quest = undone[0];
+  const questGo = { lessons: () => navigate("/learn"), quiz: () => navigate("/learn"), review: quickFight };
+  const [main, ...more] = [
+    quests.complete && !quests.claimed && { id: "claim", art: "chest-shut", name: t("play.next.gift"), cta: t("practice.claim", { gems: quests.gems }), go: claim },
+    waiting && { id: "duel", art: "duel", name: t("practice.from", { name: waiting.opponent.name }), cta: t("practice.arenaCta"), go: () => play(waiting) },
+    mistakes > 0 && { id: "bugs", art: "bug-1", name: t("play.next.bugs", { n: Math.min(10, mistakes) }), note: t("play.next.bugsWhy"), cta: t("play.next.catch"), go: startMistakes },
+    old && { id: "old", art: "planet-1", name: stepTitle(old), note: old.best === null ? t("play.next.untested") : t("play.next.fading", { p: old.best }), cta: t("play.next.fly"), go: () => navigate(`/learn/${old.stepId}`, { state: { part: old.part } }) },
+    quest && !quests.claimed && { id: "quest", art: "chest-shut", name: t(`practice.quest.${quest.id}`), note: t("practice.questsLeft", { n: undone.length, gems: quests.gems }), cta: t("play.next.fly"), go: questGo[quest.id] || quickFight },
+  ].filter(Boolean);
+  const rest = more.slice(0, 3);
   return (
-    <section className="edu-page practice">
-      <h1 className="edu-page-title">{t("practice.title")}</h1>
+    <section className="edu-page practice world">
+      <h1 className="sr-only">{t("practice.title")}</h1>
+      <NoHearts onGems={onGems} />
+      <World pending={pending} busy={busy} onDuel={quickFight} onPlay={(id) => { playEduSound("pop", { unlock: true }); if (id === "blast") setGame({ id }); else startRun(id); }}>
+        {main && (
+          <button key={main.id} type="button" className={`next-main is-${main.id}`} disabled={busy} onClick={main.go}>
+            <Art name={main.art} /><span className="next-say"><small>{t("play.next.now")}</small><b>{main.name}</b>{main.note && <i>{main.note}</i>}</span><span className="edu-btn">{main.cta}</span>
+          </button>
+        )}
+      </World>
 
-      {/* Thách đấu đứng đầu và nổi nhất; Thi đua tuần nằm kế bên (thẻ cố định, không có nút ẩn). */}
-      <div className="arena-row">
-        <button type="button" className="arena-tile" disabled={busy} onClick={quickFight}>
-          <span className="arena-vs" aria-hidden="true"><i>V</i><i>S</i></span>
-          <b className="arena-title">{t("practice.arenaTitle")}</b>
-          <small>{pending ? t("practice.arenaPending", { n: pending }) : t("practice.arenaBody", { gems: 10 })}</small>
-          <span className="arena-cta">{t("practice.arenaCta")}<span className="material-symbols-outlined" aria-hidden="true">bolt</span></span>
-          {pending > 0 && <span className="arena-badge" aria-hidden="true">{pending}</span>}
-        </button>
-        <Link to="/friends?tab=league" className="league-tile">
-          <span className="league-icon material-symbols-outlined" aria-hidden="true">trophy</span>
-          <b>{t("practice.leagueTile")}</b>
-          <small>{t("practice.leagueBody")}</small>
-          <span className="material-symbols-outlined league-go" aria-hidden="true">chevron_right</span>
-        </Link>
-      </div>
+      {rest.length > 0 && <div className="next-rest">{rest.map((x) => <button key={x.id} type="button" disabled={busy} onClick={x.go}><Art name={x.art} /><b>{x.name}</b></button>)}</div>}
 
-      <div className="edu-card practice-card arena-card">
-        <h2 className="practice-h">{t("practice.rivals")}</h2>
-        {friends.length ? (
-          <ul className="arena-rivals">
-            {friends.map((f) => (
-              <li key={f.code}>
-                <button type="button" disabled={busy} onClick={() => fight(f)} aria-label={`${t("practice.challengeSend")} ${f.name}`}>
-                  <span className="arena-rival-av"><PersonaAvatar avatar={f.avatar} name={f.name} size={56} /><i className="material-symbols-outlined" aria-hidden="true">swords</i></span>
-                  <span className="nick-font">{f.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="practice-empty">{t("practice.challengeNoFriends")} <Link to="/friends">→</Link></p>}
-        {challenges.length > 0 && (<>
-          <h3 className="practice-sub">{t("practice.history")}</h3>
-          <ul className="practice-list">
-            {challenges.map((c) => (
-              <li key={c.id}>
-                <button type="button" className={`practice-item practice-person ${c.mine === null ? "is-live" : ""}`} disabled={busy || c.mine !== null} onClick={() => play(c)}>
-                  <PersonaAvatar avatar={c.opponent.avatar} name={c.opponent.name} size={40} />
-                  <span className="practice-item-text">
-                    <b>{t(c.sent ? "practice.to" : "practice.from", { name: c.opponent.name })}</b>
-                    <small>{stepTitle(c)}</small>
-                  </span>
-                  {c.mine === null
-                    ? <span className="edu-btn practice-small">{t("practice.arenaCta")}</span>
-                    : c.theirs === null
-                      ? <small className="practice-wait">{t("practice.waitShort", { mine: c.mine })}</small>
-                      : <b className={`practice-result ${c.mine > c.theirs ? "practice-win" : c.mine < c.theirs ? "practice-lose" : ""}`}>{c.mine}–{c.theirs}</b>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>)}
+      <div className="rivals">
+        {friends.map((f) => {
+          const last = challenges.find((c) => c.opponent.code === f.code), live = last?.mine === null;
+          const state = !last ? null : live ? "!" : last.theirs === null ? "…" : `${last.mine}–${last.theirs}`;
+          return (
+            <button key={f.code} type="button" className={live ? "is-live" : ""} disabled={busy} onClick={() => (live ? play(last) : fight(f))} aria-label={`${t("practice.challengeSend")} ${f.name}`}>
+              <span className="rival-face"><PersonaAvatar avatar={f.avatar} name={f.name} size={62} />{state && <i className={last.won > 0 ? "is-win" : last.won < 0 ? "is-lose" : ""}>{state}</i>}</span>
+              <b className="nick-font">{f.name}</b>
+            </button>
+          );
+        })}
+        <Link to="/friends"><span className="rival-face is-plus" aria-hidden="true">+</span><b>{t("play.next.add")}</b></Link>
+        <Link to="/friends?tab=league"><span className="rival-face is-plus"><Art name="star" /></span><b>{t("practice.leagueTile")}</b></Link>
       </div>
 
       {/* Điện thoại không có cột phải: gợi ý tính năng hiện ở đây. Máy tính đã có trong Rail. */}
       <div className="edu-spot-mobile"><EduSpotlight learner={learner} /></div>
-
-      <div className="edu-card practice-card">
-        <header className="practice-head">
-          <h2 className="practice-h">{t("practice.questsTitle")}</h2>
-          <span className="practice-chip"><GemIcon size={16} />{quests.gems}</span>
-        </header>
-        <ul className="practice-quests">
-          {quests.list.map((q) => {
-            const done = q.done >= q.goal;
-            return (
-              <li key={q.id} className={done ? "is-done" : ""}>
-                <span className="practice-tick material-symbols-outlined" aria-hidden="true">{done ? "check" : QUEST_ICON[q.id]}</span>
-                <div>
-                  <span>{t(`practice.quest.${q.id}`)}</span>
-                  <i className="practice-bar" style={{ "--v": q.done / q.goal }}><b>{q.done}/{q.goal}</b></i>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        {quests.claimed
-          ? <p className="practice-claimed"><span className="material-symbols-outlined" aria-hidden="true">check_circle</span>{t("practice.claimed")}</p>
-          : quests.complete
-            ? <button type="button" className="edu-btn practice-claim" disabled={busy} onClick={claim}><GemIcon size={20} />{t("practice.claim", { gems: quests.gems })}</button>
-            : <p className="practice-muted">{t("practice.questsLeft", { n: quests.list.filter((q) => q.done < q.goal).length, gems: quests.gems })}</p>}
-      </div>
-
-      <div className="edu-card practice-card">
-        <h2 className="practice-h">{t("practice.reviewTitle")}</h2>
-        <p className="practice-muted">{t("practice.reviewHint")}</p>
-        {reviews.length ? (
-          <ul className="practice-list">
-            {reviews.map((r) => (
-              <li key={r.stepId}>
-                {/* Cả hàng là một nút: chạm vào đâu cũng mở trắc nghiệm, không có nút nhỏ bị đẩy khỏi màn. */}
-                <button type="button" className="practice-item" onClick={() => navigate(`/learn/${r.stepId}`, { state: { part: r.part } })}>
-                  <span className={`practice-score ${r.best === null ? "" : r.best >= 80 ? "is-ok" : "is-low"}`}>{r.best === null ? "—" : `${r.best}%`}</span>
-                  <span className="practice-item-text">
-                    <b>{stepTitle(r)}</b>
-                    {r.age !== null && <small>{t("practice.age", { n: r.age })}</small>}
-                  </span>
-                  <span className="material-symbols-outlined practice-go" aria-hidden="true">chevron_right</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="practice-empty">{t("practice.reviewEmpty")}</p>}
-      </div>
-
-      <div className="edu-card practice-card">
-        <h2 className="practice-h">{t("practice.mistakesTitle")}</h2>
-        {mistakes > 0 ? (
-          <>
-            <p className="practice-big"><b>{mistakes}</b><span>{t("practice.mistakesBody", { n: mistakes })}</span></p>
-            <button type="button" className="edu-btn" disabled={busy} onClick={startMistakes}>{t("practice.mistakesStart", { n: Math.min(10, mistakes) })}</button>
-          </>
-        ) : <p className="practice-empty">{t("practice.mistakesEmpty")}</p>}
-      </div>
-
     </section>
+  );
+}
+
+const GAMES = ["pilot", "bug", "flash", "guess", "gap", "twins"];
+
+/** Một trò chơi = một hòn đảo bay. */
+const Orb = ({ id, name, i, big, children, ...rest }) => <button type="button" className={`orb${big ? " is-big" : ""}`} style={{ "--i": i }} {...rest}><Art name={id} /><b>{name}</b>{children}</button>;
+
+/** Luyện tập là một góc trời: nhân vật đứng giữa trên đảo bay, mỗi trò chơi là một hòn đảo trôi quanh. */
+function World({ pending, busy, onDuel, onPlay, children }) {
+  const { t } = useEduText();
+  const hero = useHero();
+  return (
+    <div className="world-sky">
+      <Orb id="duel" name={t("practice.arenaTitle")} i={0} big disabled={busy} onClick={onDuel}>{pending > 0 && <i className="orb-badge">{pending}</i>}</Orb>
+      <Link to="/crew" className="world-hero" aria-label={t("play.crew")}>
+        <HeroLive id={hero.active} item={hero.wear[hero.active]} /><Island />
+        {hero.chests > 0 ? <span className="crew-gift"><ChestArt /><i>{hero.chests}</i></span> : <small>{unlockedAt(hero.steps).length}/12</small>}
+      </Link>
+      <HeartBar />
+      {children}
+      <Orb id="blast" name={t("play.game.blast")} i={1} big onClick={() => onPlay("blast")} />
+      {GAMES.map((id, i) => <Orb key={id} id={id} disabled={busy} name={t(`play.game.${id}`)} i={i + 2} onClick={() => onPlay(id)} />)}
+    </div>
   );
 }
 

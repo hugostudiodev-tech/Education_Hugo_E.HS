@@ -19,6 +19,7 @@ const learnerSchema = new Schema({
   lessonsDone: { type: Mixed, default: () => ({}) },
   reviewedOn: { type: Mixed, default: () => ({}) },
   lastStep: String, // step xem bài nhỏ gần nhất (admin xem "đang xem")
+  jump: { type: Mixed, default: undefined }, // lượt bay vượt đang mở: { to, picks: [[stepId, chỉ số câu]] }
   mistakes: { type: Mixed, default: undefined }, // sổ câu sai: { stepId: [chỉ số câu sai ở lần làm gần nhất] }
   questDay: String, // ngày đã nhận thưởng nhiệm vụ (chặn nhận đôi)
   // Ngọc — điểm tiêu được của Edu (thay JOY). Chỉ đổi qua services/gems.js.
@@ -39,6 +40,8 @@ const learnerSchema = new Schema({
   shields: { type: Number, default: 0, min: 0 },
   xpBoostUntil: Date,
   badge: String,
+  play: { type: Mixed, default: undefined }, // tim + đồ nghề chơi game: { hearts, at, tools, rev } — chỉ đổi qua services/play.js
+  hero: { type: Mixed, default: undefined }, // phi hành đoàn: { active, level, items, wear, opened } — packages/shared/heroes.js
   // Persona công khai (không tên thật)
   nickname: { type: String, default: '' },
   avatar: { type: Mixed, default: null },
@@ -82,7 +85,7 @@ export const GemTxn = model('GemTxn', new Schema({
 
 export const Product = model('Product', new Schema({
   slug: { type: String, required: true, unique: true },
-  kind: { type: String, enum: ['badge', 'xp_boost', 'streak_shield'], default: 'badge' },
+  kind: { type: String, enum: ['badge', 'xp_boost', 'streak_shield', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'], default: 'badge' },
   value: { type: Number, default: 1 },
   name: { vi: String, en: String, zh: String },
   description: { vi: String, en: String, zh: String },
@@ -217,6 +220,14 @@ export const Challenge = model('Challenge', new Schema({
   fromScore: Number,
   toScore: Number,
   settled: Boolean,
+  // Đấu bằng trò chơi code: điểm từng ván (0–1), lúc mở đề và tổng thời gian — đều do máy chủ ghi. Không có `kind` = trận trắc nghiệm cũ.
+  kind: String,
+  fromMarks: { type: [Number], default: undefined },
+  toMarks: { type: [Number], default: undefined },
+  fromAt: Date,
+  toAt: Date,
+  fromMs: Number,
+  toMs: Number,
   createdAt: { type: Date, default: Date.now, expires: 7 * 86_400 },
 }));
 

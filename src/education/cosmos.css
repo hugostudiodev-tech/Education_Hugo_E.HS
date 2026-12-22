@@ -88,7 +88,7 @@
 .edu .cmap-zone:nth-child(even) { --gx: 66%; }
 .edu .cmap-banner {
   max-width: 480px; margin-bottom: 72px; padding: 12px 12px 12px 18px; border: 1.5px solid color-mix(in srgb, var(--banner) 60%, #fff 12%); border-radius: 24px;
-  background: color-mix(in srgb, var(--banner) 46%, #150a42); box-shadow: 0 10px 30px rgb(6 1 26 / .45);
+  background: linear-gradient(color-mix(in srgb, var(--banner) 82%, #ff5fa8), color-mix(in srgb, var(--banner) 62%, #3a14a0)); box-shadow: 0 10px 30px rgb(6 1 26 / .45);
 }
 .edu .cmap-banner small { text-transform: none; letter-spacing: 0; font-weight: 700; opacity: .9; }
 .edu .cmap-info { width: 40px; height: 40px; border: 0; }

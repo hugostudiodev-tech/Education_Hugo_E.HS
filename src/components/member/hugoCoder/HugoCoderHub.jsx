@@ -182,8 +182,6 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
         ...(Number.isFinite(data.balance) ? { gems: data.balance } : {}),
       });
       announceStreak(data.eduStreak);
-      // Qua step lần đầu: +5 Ngọc mỗi câu đúng (máy chủ tính, server/services/learning.js).
-      if (data.gemsEarned > 0) notify.success(edu("hub.earned", { joy: gemText(data.gemsEarned), correct: data.correct, total: data.total }));
       if (program === "hugoteam") onProgramProgress?.(data);
     }
     if (member && program === "hugoteam" && data.alreadyCompleted) onProgramProgress?.(data);
@@ -206,6 +204,10 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
     else if (firstToday) window.dispatchEvent(new CustomEvent("edu:streak-milestone", { detail: { count: streak.count, stage: streak.stage } }));
   }
 
+  const onJumped = (r) => {
+    onBioUpdate?.({ ...bio, completedLessons: r.completed, scores: r.scores, ...(r.eduStreak ? { edu: { ...(bio?.edu || {}), streak: r.eduStreak.streak } } : {}) });
+  };
+
   const currentCourse = courses.find((course) => course.id === selectedLessonId) || null;
   // Step chia bài nhỏ; mở step là vào bài đầu tiên chưa học (step đã qua thì từ bài 1).
   const plan = useMemo(() => (currentCourse?.slides?.length ? stepLessons(currentCourse.slides) : null), [currentCourse?.slides]);
@@ -214,18 +216,18 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
   useEffect(() => setPicked({}), [selectedLessonId]);
   const lessonAt = plan ? picked[currentCourse.id] ?? (Number.isInteger(askedPart) && askedPart < plan.length ? askedPart : null) ?? (progressBio?.completedLessons?.includes(currentCourse.id) ? 0 : nextLesson(plan.length, lessonsDone(currentCourse.id))) : 0;
 
-  const finishLesson = async (course, lesson) => {
+  const finishLesson = async (course, lesson, stars) => {
     if (!getMemberSession()?.email) {
       const all = readGuestLessons();
       all[course.id] = [...new Set([...(all[course.id] || []), lesson])];
       try { localStorage.setItem(GUEST_LESSONS, JSON.stringify(all)); } catch { /* chỉ mất tiến độ bài trong máy */ }
-      return;
+      return undefined;
     }
     const response = await fetch(`${apiBase}/learn/lesson`, {
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lessonId: course.id, lesson, program }),
+      body: JSON.stringify({ lessonId: course.id, lesson, stars, program }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || edu("player.submitFailed"));
@@ -235,6 +237,7 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
       ...(Number.isFinite(data.balance) ? { gems: data.balance } : {}),
     });
     announceStreak(data.eduStreak);
+    return data;
   };
   // Step kế tiếp theo đúng thứ tự lộ trình; step cuối thì không có nút "Step tiếp".
   const nextLessonId = (() => {
@@ -255,7 +258,7 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
   if (framed) {
     return (
       <>
-        <CoderLearningJourney bio={progressBio} courses={courses} stages={stages} loading={loading} onOpenLesson={openLesson} includeLocalProgress={program !== "hugoteam"} />
+        <CoderLearningJourney bio={progressBio} courses={courses} stages={stages} loading={loading} onOpenLesson={openLesson} onJumped={onJumped} includeLocalProgress={program !== "hugoteam"} />
         {progressSheet}
       </>
     );
@@ -271,10 +274,11 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
           lesson={lessonAt}
           // Ghim bài đang học TRƯỚC khi máy chủ ghi tiến độ: tiến độ đổi thì lessonAt tự nhảy sang bài
           // kế, trình phát dựng lại và mất màn chúc mừng. Chỉ nút "Học tiếp" (onNextPart) mới sang bài mới.
-          onLessonDone={() => { setPicked((all) => ({ ...all, [currentCourse.id]: lessonAt })); return finishLesson(currentCourse, lessonAt); }}
+          onLessonDone={(stars) => { setPicked((all) => ({ ...all, [currentCourse.id]: lessonAt })); return finishLesson(currentCourse, lessonAt, stars); }}
           onNextPart={() => setPicked((all) => ({ ...all, [currentCourse.id]: lessonAt + 1 }))}
           onExit={() => { setPicked(({ [currentCourse.id]: _drop, ...rest }) => rest); exitLesson(); }}
-          onSubmitQuiz={(answers) => submitQuiz(currentCourse, answers)}
+          // Ghim luôn bài trắc nghiệm: vừa qua step là "bài đang mở" bị tính lại về bài 1, mất màn kết quả và Ngọc.
+          onSubmitQuiz={(answers) => { if (plan) setPicked((all) => ({ ...all, [currentCourse.id]: lessonAt })); return submitQuiz(currentCourse, answers); }}
           onNextLesson={nextLessonId ? () => openLesson(nextLessonId) : undefined}
         />
       ) : (

@@ -178,7 +178,13 @@ export function bonusGame(slides, parts, n, seed) {
   return ["bug", "gap"].includes(later?.game) ? later : null;
 }
 function gameFrom(slides, n, seed = "") {
-  const make = {
+  const plan = [["pairs", "bug", "order", "gap"], ["order", "pairs", "bug", "gap"], ["bug", "order", "gap", "pairs"], ["gap", "bug", "pairs", "order"]][n % 4];
+  for (const g of plan) { const got = makers(slides, seed)[g](); if (got) return got; }
+  return null;
+}
+/** Từng trò một, dựng từ các slide đưa vào. Đấu bạn và Góc trò chơi (codeGames.js) cũng dùng. */
+export function makers(slides, seed = "") {
+  return {
     order: () => {
       for (const s of [...slides].reverse()) {
         const cell = cellOf(s);
@@ -206,7 +212,4 @@ function gameFrom(slides, n, seed = "") {
     },
     pairs: () => { const pairs = pairsOf(slides, seed); return pairs && { game: "pairs", pairs }; },
   };
-  const plan = [["pairs", "bug", "order", "gap"], ["order", "pairs", "bug", "gap"], ["bug", "order", "gap", "pairs"], ["gap", "bug", "pairs", "order"]][n % 4];
-  for (const g of plan) { const got = make[g](); if (got) return got; }
-  return null;
 }

@@ -3,6 +3,7 @@ import { notify } from "../lib/notify";
 import { persona, PersonaAvatar } from "./EduPersona";
 import { useEduText } from "./eduText";
 import { playEduSound } from "./eduSound";
+import Talk from "./Talk";
 import { HOBBIES, MAX_HOBBIES, MIN_AGE, PROVINCES, SENSITIVE_GENDERS, profileDone } from "../../packages/persona/profile.js";
 
 /**
@@ -109,8 +110,9 @@ export default function ProfileGate({ current, onDone, editAll = false }) {
         {editAll && <button type="button" className="pg-close" onClick={() => onDone(null)} aria-label={t("common.close")}><span className="material-symbols-outlined" aria-hidden="true">close</span></button>}
         <span className="pg-progress" aria-hidden="true"><i style={{ width: `${((index + 1) / steps.length) * 100}%` }} /></span>
         <small className="pg-count">{index + 1}/{steps.length}{optional ? ` · ${t("friends.pg.optional")}` : ""}</small>
-        <h2 id="pg-title">{t(`friends.pg.${step}.title`)}</h2>
-        <p>{t(`friends.pg.${step}.body`)}{step === "hobbies" && ` (${hobbies.length}/${MAX_HOBBIES})`}</p>
+        <Talk id="pg-title" say={t(`friends.pg.${step}.title`)} mate={{ birth: "leo", province: "sagittarius", hobbies: "libra", gender: "geminus" }[step]}>
+          <p>{t(`friends.pg.${step}.body`)}{step === "hobbies" && ` (${hobbies.length}/${MAX_HOBBIES})`}</p>
+        </Talk>
 
         {step === "birth" && (
           <div className="persona-nick">

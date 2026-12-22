@@ -9,6 +9,11 @@ import { notify } from "../../../lib/notify";
 import { useArcadeSound } from "../../../hooks/useArcadeSound";
 import QuizQuestion from "./QuizQuestion";
 import LessonBuddy from "./LessonBuddy";
+import BattleLane from "../../../education/BattleLane";
+import { Art, HeroLive, StepReward } from "../../../education/hero";
+import { GemIcon } from "../../../education/GemIcon";
+import { Runway } from "../../../education/SkyRail";
+import { useHero } from "../../../education/heroStore";
 import CodingVisual from "./CodingVisual";
 // SQLite wasm chỉ tải khi slide có ô SQL.
 const SqlPlayground = lazy(() => import("./SqlPlayground"));
@@ -184,23 +189,25 @@ function CodeCard({ code, file }) {
  * ngang nhau vì cả hai đều hợp lệ — học tiếp hay dừng ở đây là quyền người học,
  * không phải thứ giao diện nên hối thúc.
  */
-function LessonDone({ course, stepCount, play, onExit, onNext, lessonLabel, nextLabel }) {
+function LessonDone({ course, reward, play, onExit, onNext, lessonLabel, nextLabel }) {
   const { t } = useEduText();
+  const hero = useHero();
+  const live = useRef(null);
+  useEffect(() => { const timer = setTimeout(() => { live.current?.hop(0.7); live.current?.act({ gesture: "cheer", mood: "joy" }, 4000); }, 500); return () => clearTimeout(timer); }, []);
   return (
     <div className="lesson-done">
       {/* Phần chúc mừng ở giữa, nút ở đáy (vùng ngón cái): nút chính trên, nút phụ dưới, mỗi nút một dòng. */}
       <div className="lesson-done-hero">
-        <LessonBuddy mood="done" size="lg" seed={stepCount} />
+        {lessonLabel ? <Runway n={lessonLabel.n} total={lessonLabel.total} /> : !hero.chests ? <HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} className="chest-hero" /> : null}
+        {lessonLabel && <b className="runway-yay">{t("play.jump.yay")[(lessonLabel.n - 1) % 5]}</b>}
         <h2>{lessonLabel ? t("player.lessonDone", lessonLabel) : t("player.doneTitle")}</h2>
         <p>{course.title.replace(/^\d+\.\s*/, "")}</p>
-        {lessonLabel && (
-          <ol className="lesson-done-track" aria-hidden="true">
-            {Array.from({ length: lessonLabel.total }, (_, i) => <li key={i} className={i < lessonLabel.n ? "is-on" : ""} />)}
-          </ol>
-        )}
-        {play?.got.length > 0
-          ? <span className="lesson-done-count is-stars"><Star aria-hidden="true" />{t("games.stars", { n: play.got.length })}{play.best > 1 ? ` · ${t("games.combo", { n: play.best })}` : ""}</span>
-          : <span className="lesson-done-count">{t("player.doneCount", { n: stepCount })}</span>}
+        <div className="grade" role="img" aria-label={`${t("play.grade.stars", { n: reward.stars })}. ${t("play.grade.say")[reward.stars - 1]}`}>
+          <span>{[1, 2, 3].map((i) => <Art key={i} name="star" className={i <= reward.stars ? "is-on" : ""} style={{ "--i": i }} />)}</span>
+          <b>{t("play.grade.say")[reward.stars - 1]}{play?.best > 1 ? ` · ${t("games.combo", { n: play.best })}` : ""}</b>
+        </div>
+        <GemPrize gems={reward.gems} />
+        {!play && <StepReward />}
       </div>
 
       <div className="lesson-done-actions">
@@ -209,6 +216,19 @@ function LessonDone({ course, stepCount, play, onExit, onNext, lessonLabel, next
       </div>
     </div>
   );
+}
+
+/** Ngọc vừa nhận, đếm lên từng viên. `undefined` = khách chưa đăng nhập; 0 = bài đã nhận thưởng trước đó. */
+function GemPrize({ gems }) {
+  const { t } = useEduText();
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!gems) return undefined;
+    let timer = setTimeout(() => { playEduSound("coin"); timer = setInterval(() => setN((x) => { if (x + 1 >= gems) clearInterval(timer); return Math.min(gems, x + 1); }), Math.min(110, 1200 / gems)); }, 1100);
+    return () => { clearTimeout(timer); clearInterval(timer); };
+  }, [gems]);
+  if (!gems) return <small className="prize-note">{t(gems === 0 ? "play.grade.had" : "play.grade.guest")}</small>;
+  return <strong className="prize" aria-label={t("play.chest.gems", { gems })}><GemIcon size={64} /><span>+{n}</span></strong>;
 }
 
 /** Lời giải từng câu sau khi máy chủ chấm. */
@@ -343,11 +363,14 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [result, setResult] = useState(null);
+  const [reward, setReward] = useState({ stars: 3 });
   const [submitting, setSubmitting] = useState(false);
   // Sao và chuỗi đúng của lượt chơi này. Mỗi trò tính sao một lần; quay lại chơi nữa không cộng thêm.
-  const [play, setPlay] = useState({ got: [], combo: 0, best: 0 });
+  const [play, setPlay] = useState({ got: [], combo: 0, best: 0, miss: 0 });
   const [open, setOpen] = useState(1); // số miếng chữ đang hiện
   const [won, setWon] = useState(false); // trò kết bài đã xong
+  const [shot, setShot] = useState({ n: 0 }); // nhân vật trên làn chiến đấu phản ứng theo người chơi
+  const fire = (kind) => setShot((x) => ({ n: x.n + 1, kind }));
   // Dùng lại bộ âm của Arcade: tổng hợp bằng Web Audio, không tải tệp nào.
   // Âm thanh tắt được và nhớ lựa chọn trên máy — học ở thư viện, lớp học thì cần im.
   const sound = useArcadeSound();
@@ -365,7 +388,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
     setAnswers({});
     setDone(false);
     setResult(null);
-    setPlay({ got: [], combo: 0, best: 0 });
+    setPlay({ got: [], combo: 0, best: 0, miss: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ đặt lại khi đổi step/bài
   }, [trackId]);
 
@@ -406,15 +429,14 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   const gap = step.py || step.sql || step.live || step.code ? null : gapOf(step);
   const score = (right, name) => {
     if (!muted) playEduSound(right ? "right" : "wrong");
+    fire(right ? "right" : "wrong");
     const id = `${index}.${name}`;
     setPlay((p) => {
-      if (!right) return { ...p, combo: 0 };
+      if (!right) return { ...p, combo: 0, miss: p.miss + 1 };
       if (p.got.includes(id)) return p;
-      return { got: [...p.got, id], combo: p.combo + 1, best: Math.max(p.best, p.combo + 1) };
+      return { ...p, got: [...p.got, id], combo: p.combo + 1, best: Math.max(p.best, p.combo + 1) };
     });
   };
-  // Có thứ để chạm vào thì nhân vật nhường chỗ.
-  const busy = Boolean(gap || step.kind === "game" || (!more && (step.py || step.sql || step.live)));
   const cellId = `${course.id}-${step.title}`;
 
   const submitQuiz = async () => {
@@ -424,10 +446,13 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
       const graded = await onSubmitQuiz(ordered);
       setResult(graded);
       if (graded.passed) {
+        setReward({ stars: graded.score >= 100 ? 3 : graded.score >= 85 ? 2 : 1, gems: graded.alreadyCompleted ? 0 : graded.gemsEarned === undefined ? undefined : graded.gemsEarned + (graded.stageReward?.gems || 0) });
         sfx("playWin");
+        fire("win");
         confetti({ particleCount: 170, spread: 105, origin: { y: 0.62 }, disableForReducedMotion: true });
       } else {
         sfx("playLose");
+        fire("lose");
       }
     } catch (error) {
       notify.error(error.message || t("player.submitFailed"));
@@ -440,7 +465,9 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   const finishPart = async () => {
     setSubmitting(true);
     try {
-      await onLessonDone?.();
+      const stars = play.miss ? (play.miss < 3 ? 2 : 1) : 3;
+      const saved = await onLessonDone?.(stars);
+      setReward({ stars, gems: saved?.gems });
       sfx("playWin");
       setDone(true);
     } catch (error) {
@@ -454,6 +481,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
     sfx("playBeep");
     if (more) {
       setOpen(open + 1);
+      fire("right");
       requestAnimationFrame(() => [...document.querySelectorAll(".lesson-bite")].at(-1)?.scrollIntoView({ block: "start", behavior: "smooth" }));
       return;
     }
@@ -466,10 +494,11 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
     // Câu trắc nghiệm cuối cùng: sang màn kết quả là nộp luôn.
     if (steps[index + 1]?.kind === "result") {
       setIndex(index + 1);
+      fire("step");
       submitQuiz();
       return;
     }
-    if (!last) setIndex(index + 1);
+    if (!last) { setIndex(index + 1); fire("step"); }
   };
 
   const retry = () => {
@@ -486,14 +515,13 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
     ? <CodingVisual name={step.visual} label={step.title} />
     : step.image ? <img className="coding-shot-img" src={asset(step.image.src)} alt={step.image.alt} loading="lazy" decoding="async" /> : null;
   const KindIcon = kind.icon;
-  const STEP_MOOD = { apply: "practice", check: "exam", result: result?.passed ? "correct" : result ? "wrong" : "exam" };
 
   if (done) {
     return (
       <div className="lesson-player">
         <LessonDone
           course={course}
-          stepCount={steps.length}
+          reward={reward}
           play={slidePart ? play : null}
           onExit={onExit}
           onNext={slidePart ? onNextPart : onNextLesson}
@@ -522,6 +550,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
           <MessageSquareWarning aria-hidden="true" />
         </button>
       </header>
+      <BattleLane left={Math.max(1, steps.length - index)} total={steps.length} shot={shot} muted={muted} />
 
       <main key={index} className={`lesson-player-body is-${step.kind}`} style={{ "--step-tone": kind.tone }}>
         <div className="lesson-player-head">
@@ -592,7 +621,6 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
           )}
         </div>
 
-        {!busy && <LessonBuddy mood={STEP_MOOD[step.kind] || "learn"} seed={index} />}
       </main>
 
       {!(step.kind === "result" && result && !result.passed) && (

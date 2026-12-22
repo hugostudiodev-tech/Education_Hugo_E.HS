@@ -3,6 +3,7 @@
 import mongoose from 'mongoose';
 import { Activity, Challenge, GemTxn, Learner } from '../models.js';
 import { addGems } from './gems.js';
+import { giveHeart, needHeart, spendHeart } from './play.js';
 import { addXp, XP_REVIEW } from './social.js';
 import { gradeStepQuiz, PASS_PERCENT } from './grading.js';
 import { notify } from '../lib/notify.js';
@@ -12,6 +13,7 @@ import { findStep } from '../../packages/courses/index.js';
 import { localizeCourse } from '../../packages/courses/coding/localize.js';
 import { stepLessons } from '../../packages/courses/coding/lessons.js';
 import { presentQuiz, publicQuiz } from '../../packages/shared/stepQuiz.js';
+import { ARCADE, arcadeRounds, duelRounds, markRound, publicRound } from '../../packages/shared/codeGames.js';
 import { isQuizAnswerCorrect, quizAnswerText } from '../../packages/shared/quizKinds.js';
 
 export const QUEST_GEMS = 30;
@@ -108,6 +110,9 @@ export async function gradeMistakes(email, answers) {
 // —— Thách đấu ——
 const nameOf = (doc) => doc?.nickname || 'Hugo learner';
 
+/** 1 = người thách thắng, -1 = người được thách, 0 = hoà. Đồng điểm ở trận code thì ai nhanh hơn thắng. */
+const verdict = (c) => Math.sign(c.fromScore - c.toScore) || (c.kind === 'code' && c.fromMs && c.toMs ? Math.sign(c.toMs - c.fromMs) : 0);
+
 function challengeView(c, email, other) {
   const sent = c.from === email;
   const mine = (sent ? c.fromScore : c.toScore) ?? null;
@@ -117,7 +122,7 @@ function challengeView(c, email, other) {
     id: String(c._id), sent, stepId: c.stepId, course: found?.key, index: found?.index, title: found?.step.title || c.stepId,
     opponent: { name: nameOf(other), avatar: other?.avatar || null, code: other?.friendCode || '' },
     // Điểm đối thủ chỉ lộ sau khi mình làm xong — không làm bài với áp lực một con số.
-    mine, theirsPlayed: theirs !== null, theirs: mine === null ? null : theirs, at: c.createdAt,
+    mine, theirsPlayed: theirs !== null, theirs: mine === null ? null : theirs, won: mine === null || theirs === null ? null : verdict(c) * (sent ? 1 : -1), at: c.createdAt,
   };
 }
 
@@ -130,19 +135,20 @@ export async function challengesOf(email) {
 
 export async function createChallenge(email, rawCode) {
   const code = String(rawCode || '').toUpperCase();
+  await needHeart(email);
   const me = await Learner.findOne({ email }).select('friends completed nickname').lean();
   if (!code || !me?.friends?.includes(code)) throw fail(404, 'NOT_FRIEND', 'Chỉ thách đấu được bạn bè.');
   const friend = await Learner.findOne({ friendCode: code }).select('email completed').lean();
   if (!friend) throw fail(404, 'NOT_FRIEND', 'Chỉ thách đấu được bạn bè.');
   const theirs = new Set(friend.completed || []);
   const common = (me.completed || []).filter((id) => theirs.has(id) && playable(id));
-  if (!common.length) throw fail(409, 'NO_COMMON_STEP', 'Hai bạn chưa cùng qua step nào. Đi thêm vài step rồi thách đấu nhé!');
   const { day } = vnClock();
   if (await Challenge.countDocuments({ from: email, createdAt: { $gte: dayStart(day) } }) >= CHALLENGES_PER_DAY) {
     throw fail(429, 'CHALLENGE_LIMIT', `Mỗi ngày tạo tối đa ${CHALLENGES_PER_DAY} thách đấu.`);
   }
-  const stepId = common[Math.floor(Math.random() * common.length)];
-  const doc = await Challenge.create({ from: email, to: friend.email, stepId });
+  // Chưa có step chung thì lấy step mở đầu: ai cũng chơi được, và luôn có hai màn lái tàu.
+  const stepId = common.length ? common[Math.floor(Math.random() * common.length)] : 'step1';
+  const doc = await Challenge.create({ from: email, to: friend.email, stepId, kind: 'code' });
   notify(friend.email, { key: 'challenge', vars: { name: nameOf(me), step: findStep(stepId).step.title }, url: '/practice', tag: 'edu-challenge' });
   return { success: true, id: String(doc._id) };
 }
@@ -154,16 +160,50 @@ async function challengeFor(email, id) {
   return c;
 }
 
-export async function challengeQuiz(email, id, lang) {
+const roundsOf = (c, found, lang) => duelRounds((found.course.localize || localizeCourse)(found.step, lang).slides, String(c._id));
+const sideOf = (c, email) => (c.from === email ? 'from' : 'to');
+
+export async function challengeQuiz(email, id, lang, version) {
   const c = await challengeFor(email, id);
   const found = playable(c.stepId);
   if (!found) throw fail(409, 'STEP_NOT_READY', 'Step này đang được soạn.');
-  return { title: found.step.title, course: found.key, index: found.index, questions: quizOf(found, lang) };
+  const head = { title: found.step.title, course: found.key, index: found.index };
+  if (c.kind !== 'code') return { ...head, questions: quizOf(found, lang) };
+  if (version !== '2') throw fail(409, 'UPDATE_APP', 'Đấu bạn vừa có bản mới. Tải lại trang rồi vào trận nhé!');
+  const side = sideOf(c, email);
+  // Vào trận lần đầu tốn 1 tim; thoát ra vào lại trận dở thì không.
+  const first = !c[`${side}At`];
+  const play = first ? await spendHeart(email) : undefined;
+  // Đồng hồ chạy từ lần mở đề đầu tiên; thoát ra vào lại không được tính lại.
+  const opened = await Challenge.updateOne({ _id: c._id, [`${side}At`]: null }, { $set: { [`${side}At`]: new Date() } });
+  if (first && !opened.modifiedCount) await giveHeart(email); // hai máy cùng mở: chỉ tính một tim
+  return { ...head, rounds: roundsOf(c, found, lang).map(publicRound), marks: c[`${side}Marks`] || [], play };
+}
+
+/** Nộp một ván: chấm ngay và trả lời giải. Mỗi ván một lần; ván cuối thì chốt trận. */
+export async function playRound(email, id, k, answer, lang) {
+  const c = await challengeFor(email, id);
+  const found = playable(c.stepId);
+  if (!found || c.kind !== 'code') throw fail(409, 'STEP_NOT_READY', 'Trận này không còn chơi được.');
+  const side = sideOf(c, email);
+  const rounds = roundsOf(c, found, lang);
+  const marks = c[`${side}Marks`] || [];
+  if (k !== marks.length || !rounds[k] || !c[`${side}At`]) throw fail(409, 'PLAYED', 'Ván này đã chơi rồi.');
+  const mark = markRound(rounds[k], answer);
+  const all = [...marks, mark];
+  const field = `${side}Marks`;
+  const saved = await Challenge.updateOne({ _id: c._id, ...(k ? { [field]: { $size: k } } : { [`${field}.0`]: { $exists: false } }) }, { $set: { [field]: all } });
+  if (!saved.modifiedCount) throw fail(409, 'PLAYED', 'Ván này đã chơi rồi.');
+  const shown = { mark, key: rounds[k].key, fix: rounds[k].fix };
+  if (all.length < rounds.length) return shown;
+  const score = Math.round((all.reduce((n, m) => n + m, 0) / all.length) * 100);
+  return { ...shown, ...(await finish(email, c, { score, passed: score >= PASS_PERCENT, ms: Date.now() - new Date(c[`${side}At`]).getTime() })) };
 }
 
 /** Thưởng khi cả hai đã làm: thắng nhận cả phần, hoà chia đôi. Cờ `settled` đặt nguyên tử nên chỉ trả một lần. */
 async function settle(c) {
-  const winners = c.fromScore === c.toScore ? [c.from, c.to] : [c.fromScore > c.toScore ? c.from : c.to];
+  const won = verdict(c);
+  const winners = won ? [won > 0 ? c.from : c.to] : [c.from, c.to];
   const gems = CHALLENGE_GEMS / winners.length;
   const since = dayStart(vnClock().day);
   const paid = new Map();
@@ -175,15 +215,23 @@ async function settle(c) {
   return paid;
 }
 
+/** Trận trắc nghiệm cũ (tạo trước khi có trò chơi code, tự hết hạn sau 7 ngày). */
 export async function playChallenge(email, id, answers) {
   const c = await challengeFor(email, id);
+  if (c.kind === 'code') throw fail(409, 'UPDATE_APP', 'Đấu bạn vừa có bản mới. Tải lại trang rồi vào trận nhé!');
   const graded = gradeStepQuiz(c.stepId, answers);
   if (!graded) throw fail(409, 'STEP_NOT_READY', 'Step này đang được soạn.');
-  const field = c.from === email ? 'fromScore' : 'toScore';
-  const saved = await Challenge.updateOne({ _id: c._id, [field]: null }, { $set: { [field]: graded.score } });
+  return { ...graded, passPercent: PASS_PERCENT, ...(await finish(email, c, graded)) };
+}
+
+/** Chốt điểm một bên; đủ hai bên thì phân thắng thua và trả thưởng. */
+async function finish(email, c, { score, passed, ms }) {
+  const side = sideOf(c, email);
+  const field = `${side}Score`;
+  const saved = await Challenge.updateOne({ _id: c._id, [field]: null }, { $set: { [field]: score, ...(ms ? { [`${side}Ms`]: ms } : {}) } });
   if (!saved.modifiedCount) throw fail(409, 'PLAYED', 'Bạn đã làm bài này rồi.');
-  Activity.create({ email, kind: 'challenge', stepId: c.stepId, score: graded.score, passed: graded.passed }).catch(() => {});
-  const other = c.from === email ? c.to : c.from;
+  Activity.create({ email, kind: 'challenge', stepId: c.stepId, score, passed }).catch(() => {});
+  const other = side === 'from' ? c.to : c.from;
   const done = await Challenge.findOneAndUpdate(
     { _id: c._id, fromScore: { $ne: null }, toScore: { $ne: null }, settled: { $ne: true } },
     { $set: { settled: true } },
@@ -194,8 +242,30 @@ export async function playChallenge(email, id, answers) {
     const me = await Learner.findOne({ email }).select('nickname').lean();
     notify(other, { key: 'challengeDone', vars: { name: nameOf(me) }, url: '/practice', tag: 'edu-challenge' });
   }
-  const theirs = done ? (field === 'fromScore' ? done.toScore : done.fromScore) : null;
-  return { ...graded, passPercent: PASS_PERCENT, mine: graded.score, theirs, reward: paid.get(email)?.gems || 0, balance: paid.get(email)?.balance };
+  const theirs = done ? (side === 'from' ? done.toScore : done.fromScore) : null;
+  return {
+    mine: score, theirs, won: done ? verdict(done) * (side === 'from' ? 1 : -1) : null, ms,
+    theirMs: done?.[side === 'from' ? 'toMs' : 'fromMs'], reward: paid.get(email)?.gems || 0, balance: paid.get(email)?.balance,
+  };
+}
+
+/** Vào một lượt chơi: tốn 1 tim. Đề soạn xong mới trừ, nên lỗi giữa chừng không mất tim. */
+export async function startGame(email, game, lang) {
+  if (game !== 'blast' && !ARCADE.includes(game)) throw fail(404, 'NOT_FOUND', 'Không có trò này.');
+  await needHeart(email);
+  const { rounds } = game === 'blast' || game === 'pilot' ? {} : await arcade(email, game, lang);
+  return { rounds, play: await spendHeart(email) };
+}
+
+/** Góc trò chơi: đề lấy từ các step đã qua (chưa qua step nào thì lấy step mở đầu). Chơi vui, không cộng Ngọc nên gửi kèm lời giải. */
+async function arcade(email, game, lang) {
+  const doc = await Learner.findOne({ email }).select('completed').lean();
+  const passed = (doc?.completed || []).map(playable).filter(Boolean);
+  const start = ['py1', 'py2', 'step1', 'step3'].map(playable).filter(Boolean);
+  const slides = (list) => list.sort(() => Math.random() - 0.5).slice(0, 12).flatMap((f) => (f.course.localize || localizeCourse)(f.step, lang).slides);
+  const seed = String(Math.random());
+  const rounds = arcadeRounds(game, slides(passed), seed);
+  return { rounds: rounds.length >= 6 ? rounds : [...rounds, ...arcadeRounds(game, slides(start), `${seed}s`)] };
 }
 
 export async function practiceView(email) {

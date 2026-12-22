@@ -254,7 +254,7 @@ router.post('/learners/:email/links', handle(async (req) => {
 }));
 
 // ── Cửa hàng ──────────────────────────────────────────────────────────────────
-const KINDS = ['badge', 'xp_boost', 'streak_shield'];
+const KINDS = ['badge', 'xp_boost', 'streak_shield', 'hearts', 'tool_hint', 'tool_skip', 'tool_bomb', 'tool_life'];
 function productBody(b = {}) {
   const set = {};
   const text = (v) => ({ vi: String(v?.vi || '').slice(0, 300), en: String(v?.en || '').slice(0, 300), zh: String(v?.zh || '').slice(0, 300) });

@@ -7,6 +7,8 @@
  * Nội dung bài (slide trong lessons/steps) vẫn là tiếng Việt: chỉ tên chặng, tên step
  * và phần giới thiệu chặng được dịch ở `curriculum`.
  */
+import { GAME_COPY } from "./gameCopy.js";
+
 export const EDU_LANGS = [
   { code: "vi", label: "Tiếng Việt", path: "/" },
   { code: "en", label: "English", path: "/en" },
@@ -18,14 +20,15 @@ export const EDU_COPY = {
     persona: { stepNick: "Biệt danh của bạn?", nickBody: "Tên này hiện cho bạn bè thấy thay cho tên thật.", next: "Tiếp tục", stepAvatar: "Tạo nhân vật của bạn", avatarBody: "Nhân vật đại diện bạn ở mọi nơi trong Hugo Lab.", random: "Ngẫu nhiên", done: "Xong", saved: "Đã lưu nhân vật", edit: "Sửa nhân vật", close: "Đóng", failed: "Chưa lưu được, thử lại nhé.", parts: { hair: "Tóc", eyes: "Mắt", mouth: "Miệng", clothes: "Áo", glasses: "Kính", hat: "Mũ", beard: "Râu", accessories: "Phụ kiện", skinColor: "Da", hairColor: "Màu tóc", clothingColor: "Màu áo", backgroundColor: "Nền" }, none: "Không", credit: "Nhân vật: DiceBear Pixel Art (CC0)",
       intro: "Giới thiệu", introPlaceholder: "Vài dòng về bạn: đang xem gì, mục tiêu…", saveInfo: "Lưu" },
     brand: { aria: "Hugo Lab, thuộc Hugo Studio", },
-    nav: { learn: "Bản đồ", practice: "Luyện tập", progress: "Tiến độ", store: "Cửa hàng", profile: "Hồ sơ", community: "Tin tức", settings: "Cài đặt" },
+    nav: { learn: "Bản đồ", practice: "Game", progress: "Tiến độ", store: "Cửa hàng", profile: "Hồ sơ", community: "Tin tức", settings: "Cài đặt" },
+    play: GAME_COPY.vi,
     practice: {
-      title: "Luyện tập", questsTitle: "Nhiệm vụ hôm nay",
+      title: "Game", questsTitle: "Nhiệm vụ hôm nay",
       quest: { lessons: "Xem 2 bài nhỏ", quiz: "Đạt từ 80% một bài trắc nghiệm", review: "Ôn lại: step cũ, sổ câu sai hoặc thách đấu" },
       claim: "Nhận {gems} Ngọc", claimed: "Đã nhận thưởng hôm nay. Hẹn mai nhé!", questsLeft: "Còn {n} nhiệm vụ nữa để nhận {gems} Ngọc.", waitShort: "{mine}% · chờ", claimedToast: "+{gems} Ngọc! Hẹn mai nhé.",
       reviewTitle: "Nên ôn hôm nay", reviewHint: "Điểm càng thấp, Hugo nhắc ôn càng sớm.", reviewEmpty: "Chưa có step nào cần ôn. Giỏi lắm!", age: "{n} ngày trước",
       mistakesTitle: "Sổ câu sai", mistakesBody: "câu đang chờ bạn làm lại. Làm đúng là câu đó rời sổ.", mistakesEmpty: "Sổ trống, chưa có câu sai nào.", mistakesStart: "Luyện {n} câu", mistakesDone: "Đúng {correct}/{total} câu. Còn {left} câu trong sổ.",
-      challengeNoFriends: "Kết bạn trước để thách đấu.", challengeSend: "Thách đấu", arenaTitle: "Thách đấu", arenaBody: "Đấu 1–1 với bạn bè. Thắng nhận {gems} Ngọc!", arenaCta: "Đấu ngay", arenaPending: "{n} lời thách đang chờ bạn", rivals: "Chọn đối thủ", history: "Trận gần đây", leagueTile: "Thi đua tuần", leagueBody: "Xem bạn đang đứng hạng mấy.", noCommon: "Chưa bạn nào cùng qua step với bạn. Đi thêm vài step rồi quay lại nhé!", vsGo: "Bắt đầu!", vs: { win: "Chiến thắng!", lose: "Thua rồi!", tie: "Hoà!", wait: "Đã nộp bài!" }, vsReview: "Xem lời giải", vsHide: "Ẩn lời giải", vsDone: "Xong", vsNext: "Tiếp", vsCount: "Câu {n}/{total}", vsGrading: "Đang chấm…",
+      challengeNoFriends: "Kết bạn trước để thách đấu.", challengeSend: "Thách đấu", arenaTitle: "Thách đấu", arenaBody: "5 ván trò chơi code. Thắng nhận {gems} Ngọc!", arenaCta: "Đấu ngay", arenaPending: "{n} lời thách đang chờ bạn", rivals: "Chọn đối thủ", history: "Trận gần đây", leagueTile: "Thi đua tuần", leagueBody: "Xem bạn đang đứng hạng mấy.", noCommon: "Chưa bạn nào cùng qua step với bạn. Đi thêm vài step rồi quay lại nhé!", vsGo: "Bắt đầu!", vs: { win: "Chiến thắng!", lose: "Thua rồi!", tie: "Hoà!", wait: "Đã nộp bài!" }, vsReview: "Xem lời giải", vsHide: "Ẩn lời giải", vsDone: "Xong", vsNext: "Tiếp", vsCount: "Câu {n}/{total}", vsGrading: "Đang chấm…",
       from: "{name} thách bạn", to: "Bạn thách {name}",
       resultWait: "Bạn được {score}%. Chờ bạn kia làm xong nhé.", resultWon: "Bạn thắng {mine}% – {theirs}%!", resultLost: "Thua {mine}% – {theirs}%. Ôn thêm rồi phục thù!", resultTie: "Hoà {mine}% – {theirs}%!", gemsLine: "+{gems} Ngọc.",
       submit: "Nộp bài", close: "Đóng", failed: "Chưa tải được, thử lại sau.",
@@ -58,7 +61,7 @@ export const EDU_COPY = {
       ],
       links: { title: "Mạng xã hội", nudge: "Gắn link mạng xã hội để bạn bè dễ tìm và kết nối với bạn.", add: "Thêm liên kết", edit: "Sửa liên kết", save: "Lưu", saved: "Đã lưu liên kết", bad: "Link không đúng nền tảng — kiểm tra lại nhé.", hint: "Không bắt buộc · hiện công khai trên hồ sơ · xoá được bất cứ lúc nào" },
       community: { title: "Tham gia cộng đồng Hugo Lab", body: "Bạn vừa xong bài đầu tiên! Vào cộng đồng để hỏi bài, nhận mẹo nhỏ và tin sự kiện.", reward: "Bấm tham gia lần đầu: +{n} Ngọc", later: "Để sau", got: "+{n} Ngọc — cảm ơn bạn đã tham gia!", note: "Không bắt buộc. Kênh WhatsApp không hiển thị số điện thoại của bạn." },
-      pg: {"optional":"Không bắt buộc","public":"Công khai","private":"Riêng tư","birthdayNote":"Ngày sinh công khai chỉ hiện ngày và tháng, không hiện năm sinh.","aboutTitle":"Giới thiệu thêm","birthday":"Sinh nhật","rows":{"birthDate":"Ngày sinh","province":"Nơi sống","gender":"Giới tính","hobbies":"Sở thích"},"infoTitle":"Thông tin cá nhân","edit":"Sửa","next":"Tiếp tục","skip":"Bỏ qua","done":"Đã lưu thông tin. Đi thôi!","birth":{"title":"Ngày sinh của bạn","body":"Chọn ngày, tháng, năm sinh.","why":"Vì sao hỏi: xác minh bạn đủ 14 tuổi, bảo vệ người dùng dưới 16 tuổi theo luật, và gợi ý bạn bè cùng độ tuổi. Không hiện trên hồ sơ."},"province":{"title":"Bạn đang sống ở đâu?","body":"Chỉ cần tỉnh/thành phố, không cần địa chỉ nhà.","pick":"Chọn tỉnh/thành phố","abroad":"Ngoài Việt Nam","why":"Vì sao hỏi: gợi ý bạn bè cùng khu vực, mời bạn sự kiện gần nơi bạn ở và thống kê theo vùng. Không hiện trên hồ sơ."},"hobbies":{"title":"Bạn thích gì?","body":"Chọn những sở thích của bạn","why":"Vì sao hỏi: gợi ý bạn bè cùng sở thích và bài tập, dự án hợp gu (ví dụ làm web về game hay K-pop). Bạn có thể bỏ qua.","list":{"games":"Chơi game","esports":"Esports","anime":"Anime","manga":"Truyện tranh","kpop":"K-pop","music":"Nghe nhạc","singing":"Ca hát","instrument":"Chơi nhạc cụ","dance":"Nhảy","football":"Bóng đá","basketball":"Bóng rổ","badminton":"Cầu lông","gym":"Gym","swimming":"Bơi lội","cycling":"Đạp xe","drawing":"Vẽ","photo":"Chụp ảnh","video":"Làm video","design":"Thiết kế","reading":"Đọc sách","writing":"Viết lách","movies":"Xem phim","travel":"Du lịch","cooking":"Nấu ăn","coding":"Lập trình","robotics":"Robot","science":"Khoa học","pets":"Thú cưng","chess":"Cờ","languages":"Ngoại ngữ"}},"gender":{"title":"Giới tính của bạn","body":"Chọn một lựa chọn bạn thấy thoải mái.","why":"Vì sao hỏi: thống kê tổng hợp để nội dung phù hợp với mọi người. Bạn có thể bỏ qua hoặc chọn “Không tiết lộ”.","list":{"male":"Nam","female":"Nữ","other":"Khác","private":"Không tiết lộ","otherAll":"Khác (chung)","lesbian":"Lesbian","gay":"Gay","bisexual":"Bisexual","transgender":"Transgender"},"consent":"Tôi đồng ý chia sẻ thông tin nhạy cảm này. Thông tin không công khai, không dùng để gợi ý bạn bè, và tôi xoá được bất cứ lúc nào."},"err":{"TOO_YOUNG":"Hugo Lab dành cho người từ 14 tuổi.","BIRTH_BAD":"Ngày sinh không hợp lệ.","PROVINCE_BAD":"Hãy chọn tỉnh/thành phố.","HOBBIES_BAD":"Chọn tối đa 8 sở thích.","CONSENT_NEEDED":"Hãy tick ô đồng ý để lưu lựa chọn này."}},
+      pg: {"optional":"Không bắt buộc","public":"Công khai","private":"Riêng tư","birthdayNote":"Ngày sinh công khai chỉ hiện ngày và tháng, không hiện năm sinh.","aboutTitle":"Giới thiệu thêm","birthday":"Sinh nhật","rows":{"birthDate":"Ngày sinh","province":"Nơi sống","gender":"Giới tính","hobbies":"Sở thích"},"infoTitle":"Thông tin cá nhân","edit":"Sửa","next":"Tiếp tục","skip":"Bỏ qua","done":"Đã lưu thông tin. Đi thôi!","birth":{"title":"Sinh nhật bạn là ngày nào?","body":"Để mình nhớ mà chúc mừng.","why":"Vì sao hỏi: xác minh bạn đủ 14 tuổi, bảo vệ người dùng dưới 16 tuổi theo luật, và gợi ý bạn bè cùng độ tuổi. Không hiện trên hồ sơ."},"province":{"title":"Bạn đang sống ở đâu?","body":"Chỉ cần tỉnh/thành phố, không cần địa chỉ nhà.","pick":"Chọn tỉnh/thành phố","abroad":"Ngoài Việt Nam","why":"Vì sao hỏi: gợi ý bạn bè cùng khu vực, mời bạn sự kiện gần nơi bạn ở và thống kê theo vùng. Không hiện trên hồ sơ."},"hobbies":{"title":"Bạn thích gì?","body":"Chọn những sở thích của bạn","why":"Vì sao hỏi: gợi ý bạn bè cùng sở thích và bài tập, dự án hợp gu (ví dụ làm web về game hay K-pop). Bạn có thể bỏ qua.","list":{"games":"Chơi game","esports":"Esports","anime":"Anime","manga":"Truyện tranh","kpop":"K-pop","music":"Nghe nhạc","singing":"Ca hát","instrument":"Chơi nhạc cụ","dance":"Nhảy","football":"Bóng đá","basketball":"Bóng rổ","badminton":"Cầu lông","gym":"Gym","swimming":"Bơi lội","cycling":"Đạp xe","drawing":"Vẽ","photo":"Chụp ảnh","video":"Làm video","design":"Thiết kế","reading":"Đọc sách","writing":"Viết lách","movies":"Xem phim","travel":"Du lịch","cooking":"Nấu ăn","coding":"Lập trình","robotics":"Robot","science":"Khoa học","pets":"Thú cưng","chess":"Cờ","languages":"Ngoại ngữ"}},"gender":{"title":"Giới tính của bạn","body":"Chọn một lựa chọn bạn thấy thoải mái.","why":"Vì sao hỏi: thống kê tổng hợp để nội dung phù hợp với mọi người. Bạn có thể bỏ qua hoặc chọn “Không tiết lộ”.","list":{"male":"Nam","female":"Nữ","other":"Khác","private":"Không tiết lộ","otherAll":"Khác (chung)","lesbian":"Lesbian","gay":"Gay","bisexual":"Bisexual","transgender":"Transgender"},"consent":"Tôi đồng ý chia sẻ thông tin nhạy cảm này. Thông tin không công khai, không dùng để gợi ý bạn bè, và tôi xoá được bất cứ lúc nào."},"err":{"TOO_YOUNG":"Hugo Lab dành cho người từ 14 tuổi.","BIRTH_BAD":"Ngày sinh không hợp lệ.","PROVINCE_BAD":"Hãy chọn tỉnh/thành phố.","HOBBIES_BAD":"Chọn tối đa 8 sở thích.","CONSENT_NEEDED":"Hãy tick ô đồng ý để lưu lựa chọn này."}},
       findTitle: "Tìm bạn bè", shareLink: "Chia sẻ đường dẫn kết bạn", shareShort: "Chia sẻ đường dẫn", copyLink: "Sao chép đường dẫn", suggest: "Gợi ý kết bạn", addFriends: "Thêm bạn bè", overview: "Tổng quan", friendStreak: "Streak bạn bè", achievements: "Thành tích", days: "{n} ngày", rank: "Hạng tuần #{n}", noRank: "Chưa xếp hạng", stepsN: "{n} step", tabRequests: "Lời mời", myQr: "Mã QR của tôi", level: "Cấp {n}", ach: { streak: "Lửa bền", steps: "Chăm ghé", friends: "Kết nối", gems: "Nhà sưu tầm" }, achHint: { streak: "Chuỗi dài nhất {cur}/{goal} ngày", steps: "Qua {cur}/{goal} step", friends: "{cur}/{goal} bạn bè", gems: "{cur}/{goal} Ngọc" },
     },
     topbar: {
@@ -93,7 +96,7 @@ export const EDU_COPY = {
       codeTitle: "Mã nguồn Nhịp", 
       view: "Xem", 
     },
-    shop: { title: "Vật phẩm", buy: "Mua", confirm: "Mua {name}?", bought: "Đã mua {name}!", owned: "Đã có", soldOut: "Hết hàng", left: "Còn {n}", receipt: { title: "Hoá đơn", code: "Mã hoá đơn", item: "Vật phẩm", effect: "Tác dụng", before: "Số dư trước", after: "Số dư sau", at: "Thời gian", sent: "Hoá đơn đã được lưu trong hộp thông báo của bạn.", ok: "Đã hiểu", kinds: { badge: "Huy hiệu — đã đeo lên thẻ thành viên", xp_boost: "Nhân đôi XP {n} giờ — đang chạy", streak_shield: "+{n} Khiên lửa" } }, bag: "Túi đồ", wear: "Đeo", wearing: "Đang đeo", shields: "Đang có {n} khiên", boostLeft: "Đang nhân đôi XP · còn {n} giờ", effect: { badge: "Trừ {price}. Huy hiệu tự đeo lên thẻ thành viên và hồ sơ của bạn.", xp_boost: "Trừ {price}. XP nhân đôi trong {n} giờ, bắt đầu ngay.", streak_shield: "Trừ {price}. Thêm {n} khiên — tự phá băng khi bạn lỡ một ngày." } },
+    shop: { soldOut: "Hết hàng", back: "Hàng trước", next: "Hàng sau", have: "Đang có: {n}", more: "Kiếm thêm {n} Ngọc", fair: "Dùng ở Góc trò chơi, không dùng khi đấu với bạn.", sent: "Hoá đơn {code} đã lưu trong hộp thông báo.", ok: "Tuyệt!", short: { hearts: "Tim", hearts_full: "Bình tim", tool_hint: "Kính soi", tool_skip: "Vé đổi đề", tool_bomb: "Bom sao", tool_life: "Pin", streak_shield: "Khiên lửa", xp_boost: "XP x2" } },
     store: {
       title: "Cửa hàng", wallet: "Số Ngọc của bạn",
       
@@ -102,7 +105,6 @@ export const EDU_COPY = {
       current: "Hạn hiện tại: còn {n} ngày. ", expired: "Tài khoản đã hết hạn. ", chain: "Gia hạn nối tiếp vào hạn hiện tại.",
       fee: "+ {tax} phí sáng tạo", exchange: "Đổi Ngọc",
       verify: "Xác minh",
-      earnTitle: "Kiếm Ngọc", earnFirst: "Qua một step lần đầu: <b>+{joy} Ngọc</b> cho mỗi câu trắc nghiệm đúng.", earnReplay: "Xem lại step đã qua để ôn — không cộng thêm Ngọc.",
     },
     profile: {
       title: "Hồ sơ", learner: "Người dùng", steps: "Step đã qua", average: "Điểm trung bình", verified: "Đã xác minh", left: "Ngày còn lại",
@@ -162,7 +164,7 @@ export const EDU_COPY = {
     },
     welcome: {
       title: "Một bước nữa là lên tàu", safe: "Không quảng cáo · Không theo dõi · Không xin vị trí",
-      langTitle: "Chọn ngôn ngữ", 
+      sayLang: "Chào bạn, mình là Song Tử! Mình nói với bạn bằng tiếng nào nhỉ?", sayAge: "Bạn bao nhiêu tuổi rồi?", sayGuardian: "Vậy cho mình xin số của cha mẹ hoặc người giám hộ nhé.", sayTerms: "Xong rồi! Hai bên hứa với nhau một câu nha.", 
       
       
       cookieMore: "Xem từng mục",
@@ -264,7 +266,6 @@ export const EDU_COPY = {
       imageAlt: "Hugo Lab — khám phá lập trình miễn phí cùng các nhân vật clay",
       h1: "Khám phá lập trình miễn phí cho người mới bắt đầu",
       lead: "Hugo Lab là nơi mình chia sẻ lập trình web miễn phí với bạn bằng tiếng Việt: mỗi bài vài phút, có minh hoạ, có mã mẫu để gõ theo và trắc nghiệm do máy chủ chấm ngay. Cả hành trình xoay quanh một sản phẩm thật — tự tay dựng mạng xã hội Nhịp từ trang HTML tĩnh tới bản PHP + MySQL chạy trên Internet.",
-      learnTitle: "Mình chia sẻ với bạn những gì",
       faqTitle: "Câu hỏi thường gặp",
       faq: [
         ["Khám phá lập trình ở Hugo Lab có mất phí không?", "Không. Mọi chủ đề đều miễn phí và không thu học phí; dự án chỉ nhận ủng hộ tự nguyện. Sáu step đầu xem thử không cần tài khoản; đăng nhập để lưu tiến độ."],
@@ -289,14 +290,15 @@ export const EDU_COPY = {
     persona: { stepNick: "What's your nickname?", nickBody: "Other members see this instead of your real name.", next: "Continue", stepAvatar: "Create your character", avatarBody: "Your character represents you everywhere in Hugo Lab.", random: "Random", done: "Done", saved: "Character saved", edit: "Edit character", close: "Close", failed: "Couldn't save, please try again.", parts: { hair: "Hair", eyes: "Eyes", mouth: "Mouth", clothes: "Top", glasses: "Glasses", hat: "Hat", beard: "Beard", accessories: "Extras", skinColor: "Skin", hairColor: "Hair colour", clothingColor: "Top colour", backgroundColor: "Background" }, none: "None", credit: "Characters: DiceBear Pixel Art (CC0)",
       intro: "About", introPlaceholder: "A few words about you: what you're learning, your goal…", saveInfo: "Save" },
     brand: { aria: "Hugo Lab, part of Hugo Studio", },
-    nav: { learn: "Map", practice: "Practice", progress: "Progress", store: "Shop", profile: "Profile", community: "News", settings: "Settings" },
+    nav: { learn: "Map", practice: "Games", progress: "Progress", store: "Shop", profile: "Profile", community: "News", settings: "Settings" },
+    play: GAME_COPY.en,
     practice: {
-      title: "Practice", questsTitle: "Today's quests",
+      title: "Games", questsTitle: "Today's quests",
       quest: { lessons: "Finish 2 lessons", quiz: "Score 80%+ on a quiz", review: "Review: an old step, your mistakes or a challenge" },
       claim: "Claim {gems} Gems", claimed: "Claimed today", questsLeft: "{n} more quests to earn {gems} Gems.", waitShort: "{mine}% · waiting", claimedToast: "+{gems} Gems! See you tomorrow.",
       reviewTitle: "Review today", reviewHint: "The lower your score, the sooner Hugo asks you to review.", reviewEmpty: "Nothing to review. Great job!", age: "{n} days ago",
       mistakesTitle: "Mistake book", mistakesBody: "questions waiting for another try. Get one right and it leaves the book.", mistakesEmpty: "Empty, no mistakes yet.", mistakesStart: "Practice {n} questions", mistakesDone: "{correct}/{total} correct. {left} left in the book.",
-      challengeNoFriends: "Add friends to challenge them.", challengeSend: "Challenge", arenaTitle: "Challenge", arenaBody: "1-on-1 with friends. Win {gems} Gems!", arenaCta: "Fight now", arenaPending: "{n} challenges waiting for you", rivals: "Pick an opponent", history: "Recent matches", leagueTile: "Weekly league", leagueBody: "See where you rank.", noCommon: "None of your friends has passed the same step yet. Learn a bit more and come back!", vsGo: "Go!", vs: { win: "Victory!", lose: "Defeat!", tie: "Draw!", wait: "Submitted!" }, vsReview: "Show answers", vsHide: "Hide answers", vsDone: "Done", vsNext: "Next", vsCount: "Question {n}/{total}", vsGrading: "Grading…",
+      challengeNoFriends: "Add friends to challenge them.", challengeSend: "Challenge", arenaTitle: "Challenge", arenaBody: "5 rounds of code games. Win {gems} Gems!", arenaCta: "Fight now", arenaPending: "{n} challenges waiting for you", rivals: "Pick an opponent", history: "Recent matches", leagueTile: "Weekly league", leagueBody: "See where you rank.", noCommon: "None of your friends has passed the same step yet. Learn a bit more and come back!", vsGo: "Go!", vs: { win: "Victory!", lose: "Defeat!", tie: "Draw!", wait: "Submitted!" }, vsReview: "Show answers", vsHide: "Hide answers", vsDone: "Done", vsNext: "Next", vsCount: "Question {n}/{total}", vsGrading: "Grading…",
       from: "{name} challenged you", to: "You challenged {name}",
       resultWait: "You scored {score}%. Waiting for your friend.", resultWon: "You won {mine}% – {theirs}%!", resultLost: "Lost {mine}% – {theirs}%. Review and get revenge!", resultTie: "Tie {mine}% – {theirs}%!", gemsLine: "+{gems} Gems.",
       submit: "Submit", close: "Close", failed: "Couldn't load, try again later.",
@@ -364,7 +366,7 @@ export const EDU_COPY = {
       codeTitle: "Nhịp source code", 
       view: "View", 
     },
-    shop: { title: "Items", buy: "Buy", confirm: "Buy {name}?", bought: "You got {name}!", owned: "Owned", soldOut: "Sold out", left: "{n} left", receipt: { title: "Receipt", code: "Receipt no.", item: "Item", effect: "Effect", before: "Balance before", after: "Balance after", at: "Date", sent: "Your receipt is saved in your notifications.", ok: "Got it", kinds: { badge: "Badge — now on your member card", xp_boost: "Double XP for {n}h — active now", streak_shield: "+{n} Streak Shield" } }, bag: "Your bag", wear: "Wear", wearing: "Wearing", shields: "You have {n} shield(s)", boostLeft: "Double XP active · {n}h left", effect: { badge: "{price} will be deducted. The badge goes straight onto your member card and profile.", xp_boost: "{price} will be deducted. XP is doubled for {n} hours, starting now.", streak_shield: "{price} will be deducted. Adds {n} shield — it thaws a missed day automatically." } },
+    shop: { soldOut: "Sold out", back: "Previous items", next: "More items", have: "You have: {n}", more: "Earn {n} more gems", fair: "For the game corner, not for duels with friends.", sent: "Receipt {code} is saved in your notifications.", ok: "Great!", short: { hearts: "Heart", hearts_full: "Heart jar", tool_hint: "Magnifier", tool_skip: "Swap ticket", tool_bomb: "Star bomb", tool_life: "Battery", streak_shield: "Shield", xp_boost: "XP x2" } },
     store: {
       title: "Shop", wallet: "Your gems",
       
@@ -373,7 +375,6 @@ export const EDU_COPY = {
       current: "Current term: {n} days left. ", expired: "Your account has expired. ", chain: "Renewal is added on top of your current term.",
       fee: "+ {tax} creator fee", exchange: "Exchange gems",
       verify: "Verify",
-      earnTitle: "Earn gems", earnFirst: "Pass a step for the first time: <b>+{joy} gems</b> for every correct quiz answer.", earnReplay: "Redo a passed step to review — no extra gems.",
     },
     profile: {
       title: "Profile", learner: "Member", steps: "Steps passed", average: "Average score", verified: "Verified", left: "Days left",
@@ -433,7 +434,7 @@ export const EDU_COPY = {
     },
     welcome: {
       title: "One step and you are in", safe: "No ads · No tracking · No location access",
-      langTitle: "Choose your language", 
+      sayLang: "Hi, I'm Gemini! Which language shall we speak?", sayAge: "How old are you?", sayGuardian: "Then may I have a parent or guardian's number?", sayTerms: "Almost there! One promise between us.", 
       
       
       cookieMore: "See each item",
@@ -535,7 +536,6 @@ export const EDU_COPY = {
       imageAlt: "Hugo Lab — learn to code for free with clay characters",
       h1: "Learn to code for free, from zero",
       lead: "Hugo Lab is a free place to learn web development: lessons take a few minutes, come with illustrations and sample code to type along, and end with a quiz graded instantly by the server. The whole topic builds one real product — Nhịp, a small social network, from a static HTML page to PHP + MySQL running on the Internet. Lesson content is currently in Vietnamese.",
-      learnTitle: "What you'll learn",
       faqTitle: "Frequently asked questions",
       faq: [
         ["Does Hugo Lab cost anything?", "No. Every topic is free with no tuition fee; the project only accepts voluntary donations. The first six steps work without an account; log in to save your progress."],
@@ -647,14 +647,15 @@ export const EDU_COPY = {
     persona: { stepNick: "你的昵称是？", nickBody: "其他同学看到的是昵称，而不是你的真实姓名。", next: "继续", stepAvatar: "创建你的角色", avatarBody: "角色会在 Hugo Lab 各处代表你。", random: "随机", done: "完成", saved: "角色已保存", edit: "编辑角色", close: "关闭", failed: "保存失败，请重试。", parts: { hair: "发型", eyes: "眼睛", mouth: "嘴巴", clothes: "上衣", glasses: "眼镜", hat: "帽子", beard: "胡子", accessories: "配饰", skinColor: "肤色", hairColor: "发色", clothingColor: "衣服颜色", backgroundColor: "背景" }, none: "无", credit: "角色：DiceBear Pixel Art (CC0)",
       intro: "简介", introPlaceholder: "简单介绍自己：在学什么、目标…", saveInfo: "保存" },
     brand: { aria: "Hugo Lab，隶属 Hugo Studio", },
-    nav: { learn: "地图", practice: "练习", progress: "进度", store: "商店", profile: "个人资料", community: "资讯", settings: "设置" },
+    nav: { learn: "地图", practice: "游戏", progress: "进度", store: "商店", profile: "个人资料", community: "资讯", settings: "设置" },
+    play: GAME_COPY.zh,
     practice: {
-      title: "练习", questsTitle: "今日任务",
+      title: "游戏", questsTitle: "今日任务",
       quest: { lessons: "完成 2 节小课", quiz: "一次测验达到 80% 以上", review: "复习：旧步骤、错题本或挑战" },
       claim: "领取 {gems} 宝石", claimed: "今日已领取", questsLeft: "再完成 {n} 个任务即可领取 {gems} 宝石。", waitShort: "{mine}% · 等待", claimedToast: "+{gems} 宝石！明天见。",
       reviewTitle: "今日该复习", reviewHint: "分数越低，Hugo 越早提醒你复习。", reviewEmpty: "暂时没有要复习的步骤。真棒！", age: "{n} 天前",
       mistakesTitle: "错题本", mistakesBody: "道题等你再做一次。答对后会移出错题本。", mistakesEmpty: "错题本是空的。", mistakesStart: "练习 {n} 题", mistakesDone: "答对 {correct}/{total} 题。错题本还剩 {left} 题。",
-      challengeNoFriends: "先添加好友才能挑战。", challengeSend: "挑战", arenaTitle: "挑战", arenaBody: "和好友一对一比拼，赢了得 {gems} 宝石！", arenaCta: "立即对战", arenaPending: "{n} 个挑战等你应战", rivals: "选择对手", history: "最近对战", leagueTile: "每周排行", leagueBody: "看看你排第几。", noCommon: "还没有好友和你通过同一个步骤。再学一点再来吧！", vsGo: "开始！", vs: { win: "胜利！", lose: "失败！", tie: "平局！", wait: "已提交！" }, vsReview: "查看解析", vsHide: "隐藏解析", vsDone: "完成", vsNext: "下一题", vsCount: "第 {n}/{total} 题", vsGrading: "评分中…",
+      challengeNoFriends: "先添加好友才能挑战。", challengeSend: "挑战", arenaTitle: "挑战", arenaBody: "五局代码小游戏，赢了得 {gems} 宝石！", arenaCta: "立即对战", arenaPending: "{n} 个挑战等你应战", rivals: "选择对手", history: "最近对战", leagueTile: "每周排行", leagueBody: "看看你排第几。", noCommon: "还没有好友和你通过同一个步骤。再学一点再来吧！", vsGo: "开始！", vs: { win: "胜利！", lose: "失败！", tie: "平局！", wait: "已提交！" }, vsReview: "查看解析", vsHide: "隐藏解析", vsDone: "完成", vsNext: "下一题", vsCount: "第 {n}/{total} 题", vsGrading: "评分中…",
       from: "{name} 向你挑战", to: "你挑战了 {name}",
       resultWait: "你得了 {score}%。等好友完成吧。", resultWon: "你赢了 {mine}% – {theirs}%！", resultLost: "输了 {mine}% – {theirs}%。复习后再来！", resultTie: "平局 {mine}% – {theirs}%！", gemsLine: "+{gems} 宝石。",
       submit: "提交", close: "关闭", failed: "加载失败，请稍后再试。",
@@ -722,7 +723,7 @@ export const EDU_COPY = {
       codeTitle: "Nhịp 源代码", 
       view: "查看", 
     },
-    shop: { title: "道具", buy: "购买", confirm: "购买 {name}？", bought: "已获得 {name}！", owned: "已拥有", soldOut: "已售罄", left: "剩 {n} 件", receipt: { title: "收据", code: "收据编号", item: "道具", effect: "效果", before: "扣除前余额", after: "扣除后余额", at: "时间", sent: "收据已保存在你的通知中。", ok: "知道了", kinds: { badge: "徽章——已佩戴在会员卡上", xp_boost: "双倍 XP {n} 小时——已生效", streak_shield: "+{n} 火焰护盾" } }, bag: "背包", wear: "佩戴", wearing: "佩戴中", shields: "持有 {n} 个护盾", boostLeft: "双倍 XP 生效中 · 剩 {n} 小时", effect: { badge: "扣除 {price}。徽章自动佩戴在会员卡和个人主页上。", xp_boost: "扣除 {price}。XP 翻倍 {n} 小时，立即生效。", streak_shield: "扣除 {price}。增加 {n} 个护盾——漏学时自动破冰。" } },
+    shop: { soldOut: "售罄", back: "上一页", next: "下一页", have: "已有：{n}", more: "再赚 {n} 宝石", fair: "用于游戏角，好友对战中不能使用。", sent: "收据 {code} 已保存在通知里。", ok: "太好了！", short: { hearts: "爱心", hearts_full: "爱心罐", tool_hint: "放大镜", tool_skip: "换题券", tool_bomb: "星星炸弹", tool_life: "电池", streak_shield: "护盾", xp_boost: "双倍 XP" } },
     store: {
       title: "商店", wallet: "宝石余额——与 Hugo Studio 共用",
       
@@ -731,7 +732,6 @@ export const EDU_COPY = {
       current: "当前期限：还剩 {n} 天。", expired: "账户已过期。", chain: "续期会接在当前期限之后。",
       fee: "+ {tax} 创作费", exchange: "兑换 宝石",
       verify: "认证",
-      earnTitle: "赚取 宝石", earnFirst: "首次通过一个 step：每答对一道测验题 <b>+{joy} 宝石</b>。", earnReplay: "重学已通过的 step 用于复习——不再加 宝石。",
     },
     profile: {
       title: "个人资料", learner: "成员", steps: "已通过 step", average: "平均分", verified: "已认证", left: "剩余天数",
@@ -791,7 +791,7 @@ export const EDU_COPY = {
     },
     welcome: {
       title: "再一步就开始学习", safe: "无广告 · 无追踪 · 不获取位置",
-      langTitle: "选择语言", 
+      sayLang: "你好，我是双子！我们用哪种语言聊呢？", sayAge: "你多大啦？", sayGuardian: "那请留一个父母或监护人的电话吧。", sayTerms: "快好了！我们来个小约定。", 
       
       
       cookieMore: "查看每一项",
@@ -893,7 +893,6 @@ export const EDU_COPY = {
       imageAlt: "Hugo Lab——和黏土角色一起免费学编程",
       h1: "零基础免费学编程",
       lead: "Hugo Lab 是免费学习网页开发的地方：每课只需几分钟，配有图解和可跟着敲的示例代码，课后测验由服务器即时评分。整门课围绕一个真实产品——亲手搭建小型社交网络 Nhịp，从静态 HTML 页面一直做到在互联网上运行的 PHP + MySQL 版本。主题内容目前为越南语。",
-      learnTitle: "你将学到什么",
       faqTitle: "常见问题",
       faq: [
         ["在 Hugo Lab 学编程要花钱吗？", "不用。所有主题均免费且不收学费；项目仅接受自愿捐助。前六个 step 无需账户即可试学；登录即可保存进度。"],

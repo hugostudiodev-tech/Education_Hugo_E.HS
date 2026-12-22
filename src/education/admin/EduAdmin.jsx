@@ -680,7 +680,7 @@ function Slides() {
 }
 
 // ── Kinh doanh ────────────────────────────────────────────────────────────────
-const KINDS = [["badge", "Huy hiệu"], ["xp_boost", "Tăng XP"], ["streak_shield", "Khiên lửa"]];
+const KINDS = [["badge", "Huy hiệu"], ["xp_boost", "Tăng XP"], ["streak_shield", "Khiên lửa"], ["hearts", "Đầy tim"], ["tool_hint", "Kính soi"], ["tool_skip", "Vé đổi đề"], ["tool_bomb", "Bom sao"], ["tool_life", "Pin dự phòng"]];
 function Store() {
   const list = useList("/admin/products");
   const receipts = useList("/admin/receipts");

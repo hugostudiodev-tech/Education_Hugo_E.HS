@@ -4,6 +4,7 @@ import { notify } from "../lib/notify";
 import { API_BASE } from "../config/apiBase";
 import { AVATAR_COLORS, AVATAR_PARTS, INTRO_MAX, NICKNAME_MAX, PersonaClient, checkIntro, checkNickname, randomAvatar } from "../../packages/persona";
 import { useEduText } from "./eduText";
+import Talk from "./Talk";
 import { playEduSound } from "./eduSound";
 
 export const persona = new PersonaClient({ baseUrl: API_BASE });
@@ -103,8 +104,9 @@ export function PersonaGate({ current, onDone, editOnly = false }) {
   return (
     <div className="persona-gate" role="dialog" aria-modal="true" aria-labelledby="persona-title">
       <div className="persona-card">
-        <h2 id="persona-title">{t(stage === "nickname" ? "persona.stepNick" : "persona.stepAvatar")}</h2>
-        <p>{t(stage === "nickname" ? "persona.nickBody" : "persona.avatarBody")}</p>
+        {stage === "nickname"
+          ? <Talk id="persona-title" say={t("persona.stepNick")}><p>{t("persona.nickBody")}</p></Talk>
+          : <><h2 id="persona-title">{t("persona.stepAvatar")}</h2><p>{t("persona.avatarBody")}</p></>}
         {stage === "nickname"
           ? <NicknameStep initial={nickname} busy={busy} onSave={(value) => save({ nickname: value }, "avatar")} />
           : <AvatarEditor initial={current?.avatar} busy={busy} onSave={(avatar) => save({ avatar })} onClose={editOnly ? () => onDone(null) : null} />}

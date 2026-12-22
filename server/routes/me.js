@@ -78,7 +78,7 @@ router.get('/me/history', handle(async (req, res) => {
   return { feedback, reports, lessons, gems, receipts };
 }));
 
-router.post('/learn/lesson', limit(60), handle((req) => finishLesson(req.email, String(req.body?.lessonId || ''), Number(req.body?.lesson))));
+router.post('/learn/lesson', limit(60), handle((req) => finishLesson(req.email, String(req.body?.lessonId || ''), Number(req.body?.lesson), req.body?.stars)));
 router.post('/learn/quiz', limit(20), handle(async (req, res) => {
   const out = await submitQuiz(req.email, String(req.body?.lessonId || ''), req.body?.answers ?? req.body?.evidence?.answers);
   // Chưa đạt vẫn là kết quả hợp lệ kèm lời giải — client đọc code QUIZ_BELOW_PASS.

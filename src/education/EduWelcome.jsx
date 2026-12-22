@@ -3,9 +3,11 @@ import { changeAppLanguage } from "../i18n/config";
 import { EDU_LANGS } from "./eduCopy";
 import { useEduText } from "./eduText";
 import { playEduSound } from "./eduSound";
+import { babble } from "../galaxy/voices";
+import Talk from "./Talk";
 
 /**
- * Lần đầu bấm vào học/đăng nhập: MỘT màn gồm ngôn ngữ, cam kết riêng tư, nhóm tuổi và điều khoản (trang công khai không bị chặn).
+ * Lần đầu bấm vào học/đăng nhập: nhân vật hỏi ba câu trong đám mây — ngôn ngữ, nhóm tuổi, điều khoản (trang công khai không bị chặn).
  *
  * Làm theo luật, không theo thói quen "bấm Đồng ý hết":
  *  - Cookie: site chỉ dùng loại THIẾT YẾU (phiên đăng nhập, lưu cài đặt) — không quảng
@@ -30,7 +32,7 @@ export default function EduWelcome({ onDone }) {
   const guardianValid = /^\+?[0-9][0-9 .()-]{7,20}$/.test(guardianPhone.trim());
   const canAccept = terms && (ageGroup === "16+" || (ageGroup === "14-15" && guardianValid && guardianConsent));
 
-  const pickLanguage = (code) => changeAppLanguage(code);
+  const go = (next) => { setStep(next); babble("geminus", 1); };
   const accept = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify({ v: VERSION, at: new Date().toISOString(), lang, terms: true, age: true, ageGroup, guardianPhone: ageGroup === "14-15" ? guardianPhone.trim() : undefined, guardianConsent: ageGroup === "14-15" || undefined, cookies: "essential" }));
@@ -39,58 +41,31 @@ export default function EduWelcome({ onDone }) {
     onDone();
   };
 
-  // Một màn duy nhất (bớt thao tác trước bài đầu): ngôn ngữ dạng chip, cam kết an toàn, nhóm tuổi, điều khoản.
-  // "cookies" là màn phụ xem từng mục, bấm Quay lại về màn chính.
-  const cookies = step === "cookies";
+  const say = { 0: "sayLang", age: ageGroup === "under14" ? "under14Blocked" : ageGroup === "14-15" ? "sayGuardian" : "sayAge", terms: "sayTerms", cookies: "cookieMore" }[step];
+  const pickAge = (group) => { setAgeGroup(group); if (group === "16+") go("terms"); };
   return (
-    <div className="edu-welcome" role="dialog" aria-modal="true" aria-labelledby="edu-welcome-title">
-      <div className="edu-welcome-card is-small">
-        <img src="/edu/buddy-learn.webp" alt="" className="edu-welcome-buddy" />
-        <h2 id="edu-welcome-title">{cookies ? t("welcome.cookieMore") : t("welcome.title")}</h2>
-        <div className="edu-welcome-body" key={String(step)}>
-          {cookies ? (
-            /* Danh sách đúng những gì site đặt — thêm cookie/khoá lưu mới thì phải thêm vào welcome.cookieList. */
-            <dl className="edu-welcome-list">
-              {t("welcome.cookieList").map(([name, kind, why]) => (
-                <div key={name}><dt>{name} <small>· {kind}</small></dt><dd>{why}</dd></div>
-              ))}
-            </dl>
-          ) : <>
-            <div className="edu-welcome-chips" role="group" aria-label={t("welcome.langTitle")}>
-              {EDU_LANGS.map(({ code, label }) => (
-                <button key={code} type="button" lang={code} aria-pressed={code === lang} className={`edu-welcome-chip${code === lang ? " is-on" : ""}`} onClick={() => pickLanguage(code)}>{label}</button>
-              ))}
-            </div>
-            <button type="button" className="edu-welcome-more" onClick={() => setStep("cookies")}>
-              <span><span className="material-symbols-outlined" aria-hidden="true">verified_user</span> {t("welcome.safe")}</span>
-              <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-            </button>
+    <div className="edu-welcome is-talk" role="dialog" aria-modal="true" aria-labelledby="edu-welcome-title">
+      <div className="edu-welcome-talk">
+        <Talk id="edu-welcome-title" say={t(`welcome.${say}`)}>{step === "terms" && <p>{t("welcome.safe")}</p>}</Talk>
+        <div className="talk-picks" key={`${step}${ageGroup}`}>
+          {step === 0 && EDU_LANGS.map(({ code, label }) => (
+            <button key={code} type="button" lang={code} aria-pressed={code === lang} className={`talk-pick${code === lang ? " is-on" : ""}`} onClick={() => { changeAppLanguage(code); go("age"); }}>{label}</button>
+          ))}
+          {step === "age" && ageGroup !== "14-15" && [["16+", "age16"], ["14-15", "age1415"], ["under14", "ageUnder14"]].map(([group, key]) => (
+            <button key={group} type="button" aria-pressed={ageGroup === group} className={`talk-pick${ageGroup === group ? " is-on" : ""}`} onClick={() => pickAge(group)}>{t(`welcome.${key}`)}</button>
+          ))}
+          {step === "age" && ageGroup === "14-15" && <>
             <label className="edu-welcome-field">
-              <span>{t("welcome.ageLabel")}</span>
-              <select value={ageGroup} onChange={(event) => setAgeGroup(event.target.value)}>
-                <option value="">{t("welcome.agePick")}</option>
-                <option value="16+">{t("welcome.age16")}</option>
-                <option value="14-15">{t("welcome.age1415")}</option>
-                <option value="under14">{t("welcome.ageUnder14")}</option>
-              </select>
+              <span>{t("welcome.guardianPhone")}</span>
+              <input type="tel" inputMode="tel" autoComplete="tel" value={guardianPhone} onChange={(event) => setGuardianPhone(event.target.value)} placeholder={t("welcome.guardianPhoneHint")} />
             </label>
-            {ageGroup === "14-15" && <>
-              <label className="edu-welcome-field">
-                <span>{t("welcome.guardianPhone")}</span>
-                <input type="tel" inputMode="tel" autoComplete="tel" value={guardianPhone} onChange={(event) => setGuardianPhone(event.target.value)} placeholder={t("welcome.guardianPhoneHint")} />
-              </label>
-              <label className="edu-welcome-check">
-                <input type="checkbox" checked={guardianConsent} onChange={(event) => setGuardianConsent(event.target.checked)} />
-                <span>{t("welcome.guardianConsent")}</span>
-              </label>
-            </>}
-            {ageGroup === "under14" && <small className="edu-welcome-warning">{t("welcome.under14Blocked")}</small>}
+            <label className="edu-welcome-check">
+              <input type="checkbox" checked={guardianConsent} onChange={(event) => setGuardianConsent(event.target.checked)} />
+              <span>{t("welcome.guardianConsent")}</span>
+            </label>
+            <button type="button" className="edu-btn edu-btn--wide" disabled={!guardianValid || !guardianConsent} onClick={() => go("terms")}>{t("welcome.next")}</button>
           </>}
-        </div>
-        <div className="edu-welcome-foot">
-          {cookies ? (
-            <button type="button" className="edu-btn edu-btn--ghost edu-btn--wide" onClick={() => setStep(0)}>{t("welcome.prev")}</button>
-          ) : <>
+          {step === "terms" && <>
             <label className="edu-welcome-check">
               <input type="checkbox" checked={terms} onChange={(event) => setTerms(event.target.checked)} />
               <span>
@@ -99,7 +74,19 @@ export default function EduWelcome({ onDone }) {
               </span>
             </label>
             <button type="button" className="edu-btn edu-btn--wide" disabled={!canAccept} onClick={accept}>{t("welcome.accept")}</button>
+            <button type="button" className="talk-link" onClick={() => setStep("cookies")}>{t("welcome.cookieMore")}</button>
           </>}
+          {/* Danh sách đúng những gì site đặt — thêm cookie/khoá lưu mới thì phải thêm vào welcome.cookieList. */}
+          {step === "cookies" && (
+            <dl className="edu-welcome-list">
+              {t("welcome.cookieList").map(([name, kind, why]) => (
+                <div key={name}><dt>{name} <small>· {kind}</small></dt><dd>{why}</dd></div>
+              ))}
+            </dl>
+          )}
+          {step !== 0 && (
+            <button type="button" className="talk-link" onClick={() => { if (step === "age") { if (ageGroup === "14-15") setAgeGroup(""); else setStep(0); } else setStep(step === "cookies" ? "terms" : "age"); }}>{t("welcome.prev")}</button>
+          )}
         </div>
       </div>
     </div>

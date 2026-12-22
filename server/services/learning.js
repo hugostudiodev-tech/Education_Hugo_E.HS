@@ -14,6 +14,7 @@ async function todayOf(email) {
   return clockIn(new Date(), zoneOf(doc)).day;
 }
 import { THAW_PRICE, addDays, nextMilestone, streakView, studyToday, thawDay } from '../../packages/shared/eduStreak.js';
+import { heroView } from '../../packages/shared/heroes.js';
 import { findStep } from '../../packages/courses/index.js';
 import { stepLessons } from '../../packages/courses/coding/lessons.js';
 import { STAGE_REWARDS } from '../../packages/courses/coding/index.js';
@@ -52,6 +53,7 @@ export async function snapshot(email, user) {
       completedLessons: doc.completed || [],
       scores: doc.scores || {},
       gems: doc.gems || 0,
+      hero: heroView(doc.hero, doc.completed?.length || 0),
       consentV: doc.consent?.v || 0,
       communityJoined: Boolean(doc.communityRewardAt),
     },
@@ -131,14 +133,14 @@ export async function savePrefs(email, input) {
   return prefs;
 }
 
-async function noteStepDone(email) {
+export async function noteStepDone(email) {
   const day = await todayOf(email);
   const reset = await Learner.updateOne({ email, day: { $ne: day } }, { $set: { day, dayDone: 1 } });
   if (!reset.matchedCount) await Learner.updateOne({ email }, { $inc: { dayDone: 1 } });
 }
 
 /** Xong một bài nhỏ trong step (bài cuối là trắc nghiệm, nộp qua submitQuiz). */
-export async function finishLesson(email, lessonId, lesson) {
+export async function finishLesson(email, lessonId, lesson, stars) {
   const step = findStep(lessonId)?.step;
   if (!step || step.draft) throw fail(400, 'BAD_STEP', 'Step không hợp lệ.');
   const total = stepLessons(step.slides).length;
@@ -154,7 +156,10 @@ export async function finishLesson(email, lessonId, lesson) {
   Learner.updateOne({ email }, { $set: { lastStep: lessonId } }).catch(() => {}); // riêng: giữ modifiedCount ở trên chỉ đo bài mới
   const eduStreak = await noteStudy(email, fresh ? {} : { reviewOf: `${lessonId}_l${lesson}` }).catch(() => null);
   if (fresh) addXp(email, XP_PER_LESSON).catch(() => {});
-  return { success: true, lessons: [...new Set([...have, lesson])].sort((a, b) => a - b), eduStreak, balance: eduStreak?.milestone?.balance };
+  // Mỗi bài nhỏ thưởng một lần: 3 Ngọc, thêm 1–2 theo số sao. Sao do trình duyệt đếm nên phần chênh giữ nhỏ.
+  const gems = fresh ? 2 + Math.min(3, Math.max(1, Math.trunc(Number(stars)) || 1)) : 0;
+  const paid = gems ? await addGems(email, gems, 'lesson', { note: `Xong bài ${lesson + 1} · ${lessonId}`, refId: `lesson-${lessonId}-${lesson}` }) : null;
+  return { success: true, gems, lessons: [...new Set([...have, lesson])].sort((a, b) => a - b), eduStreak, balance: paid?.balance ?? eduStreak?.milestone?.balance };
 }
 
 /** Sổ câu sai: giữ các câu sai ở lần làm gần nhất (chỉ số câu trong đề; xáo chỉ đổi thứ tự phương án). */

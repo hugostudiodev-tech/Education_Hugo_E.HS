@@ -96,8 +96,7 @@ const BUILD = {
   },
   libra() {
     const s = shape({}), p = [paint(s.lathe(), "#55c91a")], gold = "#ffc21a";
-    p.push(paint(ball(0.13, 0, 1.14, 0, 1.2, 0.4, 1), gold), paint(tube([V(0, 1.14), V(0, 1.3), V(0, 1.5)], 0.024), gold), paint(ball(0.055, 0, 1.52, 0), gold), paint(tube([V(-0.42, 1.4), V(0, 1.5), V(0.42, 1.56)], 0.024), gold));
-    [[-0.42, 1.4], [0.42, 1.56]].forEach(([x, y]) => { for (const k of [-1, 1]) p.push(paint(tube([V(x, y), V(x + k * 0.07, y - 0.13), V(x + k * 0.14, y - 0.26)], 0.008), "#c9931a")); p.push(paint(new THREE.SphereGeometry(0.16, 22, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1, 0.55, 1).translate(x, y - 0.26, 0), gold), paint(new THREE.CircleGeometry(0.158, 22).rotateX(-Math.PI / 2).translate(x, y - 0.262, 0), "#ffe08a")); });
+    p.push(paint(ball(0.13, 0, 1.14, 0, 1.2, 0.4, 1), gold), paint(tube([V(0, 1.14), V(0, 1.3), V(0, 1.5)], 0.024), gold), paint(ball(0.055, 0, 1.52, 0), gold));   // the beam and its pans swing: see RIG
     return [p, face(s, p)];
   },
   scorpius() {
@@ -125,18 +124,64 @@ const BUILD = {
     const s = shape({ w: 0.56, h: 0.96, egg: 1, lift: 0.06, deep: 0.88 }), c = "#3d9be9", p = [paint(s.lathe(), c)];
     p.push(paint(new THREE.CylinderGeometry(0.3, 0.24, 0.09, 30).translate(0, 0.05, 0), "#2f83cc"), paint(new THREE.CylinderGeometry(0.2, 0.26, 0.24, 30, 1, true).translate(0, 1.08, 0), c), paint(new THREE.TorusGeometry(0.21, 0.038, 12, 30).rotateX(Math.PI / 2).translate(0, 1.2, 0), "#56aef5"), paint(new THREE.CircleGeometry(0.2, 26).rotateX(-Math.PI / 2).translate(0, 1.19, 0), "#8fe3ff"));
     p.push(paint(tube([V(0.36, 0.92), V(0.6, 1.02), V(0.72, 0.8), V(0.62, 0.52), V(0.48, 0.42)], 0.05), "#2f83cc"), paint(horn([V(-0.3, 0.9), V(-0.46, 1.06), V(-0.56, 1.24)], 0.1, 0.05), c));
-    [[-0.62, 1.3, 0.042], [-0.7, 1.22, 0.036], [-0.75, 1.1, 0.03], [-0.78, 0.96, 0.024]].forEach(([x, y, r]) => p.push(paint(ball(r, x, y, 0, 1, 1.25, 1, 12), "#8fe3ff")));
     return [p, face(s, p, { y: 0.66, mouthY: 0.42, cheekY: 0.42 })];
   },
   pisces() {
     const s = shape({ w: 0.6, h: 0.94, egg: 1, lift: 0.05, deep: 0.72 }), c = "#9d7cf2", fin = "#7f5fe0", p = [paint(s.lathe(), c)];
     const flat = (points, z = 0) => { const sh = new THREE.Shape(new THREE.CatmullRomCurve3(points.map(([x, y]) => V(x, y)), true, "catmullrom", 0.45).getPoints(30).map((v) => new THREE.Vector2(v.x, v.y))); return new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2, steps: 1 }).translate(0, 0, z - 0.025); };
     p.push(paint(flat([[0.44, 0.52], [0.68, 0.76], [0.92, 0.9], [0.8, 0.52], [0.92, 0.14], [0.68, 0.28]]), fin), paint(flat([[-0.2, 0.88], [-0.06, 1.12], [0.14, 1.22], [0.34, 1.16], [0.24, 0.98], [0.22, 0.82]]), fin), paint(ball(0.13, 0.28, 0.22, 0.36, 1.3, 0.55, 0.4).rotateZ(-0.2), fin));
-    [[-0.66, 1.12, 0.05], [-0.56, 1.3, 0.036], [-0.72, 1.34, 0.026]].forEach(([x, y, r]) => p.push(paint(ball(r, x, y, 0.1, 1, 1, 1, 14), "#d9ccff")));
     return [p, face(s, p, { x: -0.1, y: 0.66, mouthY: 0.42, cheekY: 0.42, wide: 0.36 })];
   },
 };
 
+/** Water: a glossy band whose swells travel along it. Thickness and light both run with `time`. */
+function waterSkin() {
+  const m = new THREE.MeshStandardMaterial({ color: "#5cc6ff", roughness: 0.08, metalness: 0.05, transparent: true, opacity: 0.86, depthWrite: false }), u = { time: { value: 0 } };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.time = u.time;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nuniform float time;varying vec2 vRun;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvRun=uv;float run=uv.x*46.-time*9.;float swell=.5+.5*sin(run)+.35*sin(uv.x*83.-time*13.+uv.y*6.283)+.3*sin(uv.x*19.-time*5.);float ends=smoothstep(0.,.05,uv.x)*(1.-smoothstep(.93,1.,uv.x));transformed+=normal*(.034*swell*ends-.03*(1.-ends));transformed.y+=.02*sin(uv.x*30.-time*6.);");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform float time;varying vec2 vRun;").replace("#include <opaque_fragment>", "float glint=pow(.5+.5*sin(vRun.x*62.-time*12.+sin(vRun.y*6.283)*1.7),7.);float edge=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.);outgoingLight=mix(outgoingLight*mix(vec3(.5,.75,1.),vec3(1.15),.5+.5*sin(vRun.x*46.-time*9.)),vec3(.93,1.,1.),clamp(glint*.75+edge*.55,0.,.92));diffuseColor.a*=mix(.62,1.,clamp(edge+glint,0.,1.));\n#include <opaque_fragment>");
+  };
+  m.customProgramCacheKey = () => "water-run"; m.userData = u;
+  return m;
+}
+
+/** Parts that move by themselves. Each returns its own per-frame step. */
+const RIG = {
+  // The scales hang from a pivot: the beam tips with every step, the pans swing below it and stay level.
+  libra(torso, skin) {
+    const gold = "#ffc21a", beam = new THREE.Group(), pans = [], o = { tip: 0.16, tipV: 0, swing: 0, swingV: 0 }; beam.position.set(0, 1.5, 0); torso.add(beam);
+    beam.add(new THREE.Mesh(paint(tube([V(-0.42, 0), V(0, 0.045), V(0.42, 0)], 0.026), gold), skin));
+    for (const k of [-1, 1]) {
+      const pan = new THREE.Group(), g = [paint(ball(0.036, 0, 0, 0), gold), paint(new THREE.SphereGeometry(0.17, 22, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1, 0.55, 1).translate(0, -0.28, 0), gold), paint(new THREE.CircleGeometry(0.168, 22).rotateX(-Math.PI / 2).translate(0, -0.282, 0), "#ffe08a")];
+      for (let i = 0; i < 3; i += 1) { const a = i * 2.094 + 0.5; g.push(paint(tube([V(0, 0), V(Math.cos(a) * 0.08, -0.14, Math.sin(a) * 0.08), V(Math.cos(a) * 0.16, -0.28, Math.sin(a) * 0.16)], 0.008), "#c9931a")); }
+      pan.position.x = k * 0.42; pan.add(new THREE.Mesh(mergeGeometries(g), skin)); beam.add(pan); pans.push(pan);
+    }
+    return (t, dt, u) => {
+      o.tipV += ((-u.leanV * 0.16 + Math.sin(t * 1.3 + u.seed) * 0.1 - o.tip) * 34 - o.tipV * 2.6) * dt; o.tip = Math.max(-0.5, Math.min(0.5, o.tip + o.tipV * dt));
+      o.swingV += ((u.sway.x * 2.6 - u.lean * 0.6 - o.swing) * 42 - o.swingV * 2.2) * dt; o.swing = Math.max(-0.9, Math.min(0.9, o.swing + o.swingV * dt));
+      beam.rotation.z = o.tip; pans.forEach((pan, i) => { pan.rotation.z = -o.tip - u.lean + o.swing * (i ? 1 : 0.86); pan.rotation.x = u.sway.z * 1.4 + Math.sin(t * 2.2 + i) * 0.04; });
+    };
+  },
+  // Water leaves the spout, curls once around the jug and runs back in at the top.
+  aquarius(torso) {
+    const path = new THREE.CatmullRomCurve3([V(-0.55, 1.2, 0), V(-0.68, 1.36, 0.05), V(-0.86, 1.2, 0.14), V(-0.93, 0.74, 0.3), V(-0.7, 0.24, 0.66), V(0, 0.1, 0.86), V(0.74, 0.3, 0.6), V(0.98, 0.74, 0), V(0.62, 1.08, -0.56), V(0, 1.36, -0.6), V(-0.16, 1.56, -0.24), V(-0.04, 1.5, 0), V(0, 1.2, 0)], false, "centripetal");
+    const skin = waterSkin(), stream = new THREE.Mesh(new THREE.TubeGeometry(path, 150, 0.036, 9), skin), N = 22, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: "#9fe4ff", roughness: 0.05, transparent: true, opacity: 0.9 }), N);
+    stream.renderOrder = 2; drops.frustumCulled = false; torso.add(stream, drops); const at = V(0, 0), way = V(0, 0), up = V(0, 1), turn = new THREE.Quaternion(), size = V(1, 1, 1), mat = new THREE.Matrix4();
+    return (t) => {
+      skin.userData.time.value = t;
+      for (let i = 0; i < N; i += 1) { const a = (i * 0.618) % 1, life = (t * (0.55 + a * 0.4) + i * 0.37) % 1, u = 0.03 + ((i / N + t * 0.055) % 1) * 0.9; path.getPointAt(u, at); path.getTangentAt(u, way); const side = Math.sin(i * 12.9) > 0 ? 1 : -1; at.addScaledVector(way, life * 0.16); at.x += side * life * 0.1 * Math.cos(i); at.z += life * 0.09 * Math.sin(i * 3); at.y += 0.17 * life - 0.42 * life * life; way.y += 0.3 - life * 1.2; turn.setFromUnitVectors(up, way.normalize()); const r = (0.013 + a * 0.017) * Math.sin(Math.min(1, life * 1.15) * Math.PI) ** 0.5; mat.compose(at, turn, size.set(r, r * 1.65, r)); drops.setMatrixAt(i, mat); }
+      drops.instanceMatrix.needsUpdate = true;
+    };
+  },
+  // Bubbles leave the mouth, wobble up and pop.
+  pisces(torso) {
+    const N = 6, balls = Array.from({ length: N }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshStandardMaterial({ color: "#d9ccff", roughness: 0.05, transparent: true, opacity: 0.55 })); torso.add(m); return m; });
+    return (t) => balls.forEach((m, i) => { const k = (t * 0.32 + i / N) % 1, r = (0.022 + (i % 3) * 0.014) * Math.min(1, k * 5) * (k > 0.94 ? 1.35 : 1); m.position.set(-0.6 - 0.12 * Math.sin(k * 7 + i), 0.5 + k * 1.05, 0.22 + 0.06 * Math.cos(k * 9 + i)); m.scale.set(r * (1 + 0.1 * Math.sin(t * 9 + i)), r, r); m.material.opacity = k > 0.94 ? (1 - k) * 9 : 0.55; });
+  },
+};
+
+export { paint, ball, tube, cone, V };
 export const ZODIAC = Object.keys(BUILD);
 export const COLORS = { aries: "#ffd9a0", taurus: "#f3b32a", geminus: "#8f7bf0", cancer: "#ff6a4d", leo: "#ff9a2e", virgo: "#b684ff", libra: "#7be04a", scorpius: "#ffcf3a", sagittarius: "#e09a5e", capricornus: "#ff80b0", aquarius: "#4fb4ff", pisces: "#a98bff" };
 
@@ -181,7 +226,7 @@ export function buildMascot(id) {
     sad: mouth(curve(1)), smile: mouth(curve(-1)), wow: mouth([paint(s.lay(disc(0.1, 0.125, f.x, f.mouthY - 0.05), 0.012), DARK), paint(s.lay(disc(0.06, 0.05, f.x, f.mouthY - 0.11), 0.017), "#d9705c")]),
   };
   const lift = feet.length ? 0.07 : id === "pisces" ? 0.1 : 0; torso.position.y = lift;
-  root.userData = { id, f, torso, skin, eyes, brows, hands, feet, mouths, lift, wide: s.R(0.4) / 0.5, seed: ZODIAC.indexOf(id) * 1.7, squash: 0, squashV: 0, lean: 0, leanV: 0, pitch: 0, lid: 1, tilt: 0, open: 0, was: V(0, 0), sway: V(0, 0), swayV: V(0, 0), hop: 0, hopH: 0 };
+  root.userData = { id, f, torso, skin, eyes, brows, hands, feet, mouths, lift, wide: s.R(0.4) / 0.5, seed: ZODIAC.indexOf(id) * 1.7, squash: 0, squashV: 0, lean: 0, leanV: 0, pitch: 0, lid: 1, tilt: 0, open: 0, was: V(0, 0), sway: V(0, 0), swayV: V(0, 0), hop: 0, hopH: 0, rig: RIG[id]?.(torso, hard) };
   return root;
 }
 
@@ -216,6 +261,7 @@ export function perform(m, t, dt, { gesture = "rest", mood = "happy", talk = fal
   u.brows.forEach((b, i) => { b.position.y = u.f.y + 0.2 + up * 1.2; b.rotation.z = (i ? -1 : 1) * (u.tilt + 0.2); });
   const say = talk ? 0.25 + Math.abs(s1(t * 17) * s1(t * 7.3 + 1)) * 0.95 : shape === "open" ? 0.86 : 1; u.open += (say - u.open) * ease(30); const show = talk ? (shape === "open" || shape === "smile" ? "open" : "wow") : shape;
   for (const k in u.mouths) { const o = u.mouths[k]; o.visible = k === show; o.scale.set(talk ? 1.08 - u.open * 0.14 : 1, k === "open" || k === "wow" ? Math.max(0.16, u.open) : 1, 1); }
+  u.rig?.(t, dt, u);
 }
 /** A jump of its own accord, `h` high. */
 export const jump = (m, h = 0.6) => { const u = m.userData; u.hop = 0.001; u.hopH = h; u.squashV = 3.4; };

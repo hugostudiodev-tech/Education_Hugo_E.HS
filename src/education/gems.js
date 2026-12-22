@@ -1,4 +1,3 @@
-import { createElement } from "react";
 import i18n from "../i18n/config";
 import { eduLang } from "./eduText";
 import { partner } from "../config/partner";
@@ -13,7 +12,4 @@ export function gemText(n, { unit = true } = {}) {
   return unit ? `${value} ${UNIT[lang]}` : value;
 }
 
-/** Viên ngọc vẽ bằng CSS (không ảnh, không emoji). */
-export function GemIcon({ size = 26 }) {
-  return createElement("span", { className: "edu-gem", style: { "--gem": `${size}px` }, "aria-hidden": "true" });
-}
+export { GemIcon } from "./GemIcon";

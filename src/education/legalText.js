@@ -43,7 +43,7 @@ const EN = {
       {
         h: "5. The item shop",
         p: [
-          "You may exchange gems for items in the Store. Each item takes effect as soon as the purchase succeeds: a badge is worn on your member card and public profile; Double XP doubles league XP for the stated number of hours, and further purchases add to the remaining time; a Streak Shield automatically thaws a day you missed at 8 a.m. the following morning, up to five shields at a time. Prices, stock and descriptions are shown before you confirm.",
+          "You may exchange gems for items in the Store. Each item takes effect as soon as the purchase succeeds: a badge is worn on your member card and public profile; Double XP doubles league XP for the stated number of hours, and further purchases add to the remaining time; a Streak Shield automatically thaws a day you missed at 8 a.m. the following morning, up to five shields at a time; hearts are added to your heart bar; game tools (magnifier, swap ticket, star bomb, battery) are kept until you use them in the game corner and cannot be used in friend challenges. Each game costs one heart, one heart returns free of charge every ten minutes up to five, and lessons never cost hearts. Prices, stock and descriptions are shown before you confirm.",
           "Items are personal and cannot be transferred, resold or exchanged for money. A completed purchase is final; if an item cannot be applied for a technical reason, the purchase is cancelled and the gems are returned automatically. We may adjust prices, withdraw items or change stock at any time without affecting items you already hold.",
         ],
       },
@@ -109,8 +109,8 @@ const EN = {
           "Private profile — your date of birth and province/city (required), and your interests and gender (optional, you may skip). We use them to verify your age and protect learners under 16, to suggest friends of a similar age, nearby or with shared interests (gender is never used for friend suggestions). If you choose Lesbian, Gay, Bisexual or Transgender, this is sensitive personal data: we record it only with your separate explicit consent, never use it for suggestions or statistics shown to anyone, and you can change or delete it anytime, to suggest suitable projects and events, and for aggregate statistics. They stay private by default; in Settings you can switch each item to public so it appears on your profile (a public date of birth shows only the day and month). We never ask for your street address.",
           "Profile identity (Persona) — nickname, pixel-art character and short introduction. These are used within your own account; your real name, email and photograph are not displayed on the Ads page.",
           "Learning data — completed steps and lessons, quiz answers, scores and number of attempts, a learning activity log (each lesson finished and quiz attempt, with its time), your mistake book (which quiz questions you last answered wrong), daily quest progress, last active time, streak calendar, XP, daily goals and personal settings. SQL exercises run entirely inside your browser; what you type there is kept only on your device as a draft and is never sent to us.",
-          "Friend challenges — who challenged whom, the step quiz and each side's score. Only the two friends in a challenge see it: your opponent sees your nickname, character and score, and sees your score only after finishing their own attempt.",
-          "Store data — items you have bought, the badge you wear, remaining Streak Shields and Double XP time, together with the gem transactions that paid for them.",
+          "Friend challenges — who challenged whom, the step the games are built from, and each side's score per round and playing time. Your crew — the character you travel with, its level, clothes and opened chests — and your fly-ahead results are stored with your progress. Only the two friends in a challenge see it: your opponent sees your nickname, character and score, and sees your score only after finishing their own attempt.",
+          "Store data — items you have bought, the badge you wear, remaining Streak Shields, Double XP time, hearts and game tools, together with the gem transactions that paid for them.",
           "Feedback — your ratings and comments in the Hugo Lab survey, and the reports and support requests you send; you can review all of them under Profile › Feedback history.",
           "Interaction data — likes you add to administrator notices. For learners aged 14–15, we also store the parent or guardian phone number and the learner's confirmation of permission.",
           "Device and notification data — push subscriptions with the device language, notifications delivered to your inbox, and technical security records such as IP address and user agent, used to detect abuse.",
@@ -247,7 +247,7 @@ const VI = {
         "Mọi hành vi kiếm Ngọc, XP hoặc tiến độ bằng tự động hoá, nộp bài bằng script, khai thác lỗi hay thông đồng đều bị cấm. Chúng tôi có thể thu hồi số dư có được trái phép và tạm khoá các tài khoản liên quan.",
       ] },
       { h: "5. Cửa hàng vật phẩm", p: [
-        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; Khiên lửa tự phá băng ngày bạn lỡ hẹn vào 8 giờ sáng hôm sau, giữ tối đa năm khiên. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
+        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; Khiên lửa tự phá băng ngày bạn lỡ hẹn vào 8 giờ sáng hôm sau, giữ tối đa năm khiên; tim được cộng vào thanh tim; đồ nghề chơi game (kính soi, vé đổi đề, bom sao, pin) được giữ tới khi bạn dùng trong Góc trò chơi và không dùng được khi thách đấu bạn bè. Mỗi lượt chơi tốn một tim, cứ mười phút tự hồi một tim miễn phí, tối đa năm tim; xem bài không tốn tim. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
         "Vật phẩm thuộc về cá nhân bạn, không chuyển nhượng, bán lại hay đổi thành tiền. Giao dịch đã hoàn tất là cuối cùng; nếu vì lý do kỹ thuật mà vật phẩm không áp dụng được, giao dịch bị huỷ và Ngọc được hoàn tự động. Chúng tôi có thể đổi giá, ngừng bán hoặc thay đổi số lượng bất cứ lúc nào mà không ảnh hưởng tới vật phẩm bạn đang có.",
       ] },
       { h: "6. Nội dung hành trình và sở hữu trí tuệ", p: [
@@ -288,8 +288,8 @@ const VI = {
         "Hồ sơ riêng tư — ngày sinh và tỉnh/thành phố (bắt buộc), sở thích và giới tính (không bắt buộc, có thể bỏ qua). Dùng để xác minh tuổi và bảo vệ người dùng dưới 16 tuổi, gợi ý bạn bè cùng độ tuổi, cùng khu vực hoặc cùng sở thích (giới tính không dùng để gợi ý bạn bè). Nếu bạn chọn Lesbian, Gay, Bisexual hoặc Transgender, đây là dữ liệu cá nhân nhạy cảm: chỉ được ghi khi bạn đồng ý riêng và rõ ràng, không dùng để gợi ý hay thống kê hiển thị cho bất kỳ ai, và bạn sửa hoặc xoá được bất cứ lúc nào, gợi ý dự án và sự kiện phù hợp, và thống kê tổng hợp. Mặc định riêng tư; trong Cài đặt bạn có thể bật công khai từng mục để hiện trên hồ sơ (ngày sinh công khai chỉ hiện ngày và tháng). Chúng tôi không hỏi số nhà hay địa chỉ đường.",
         "Danh tính hồ sơ (Persona) — biệt danh, nhân vật pixel và lời giới thiệu ngắn. Các thông tin này được dùng trong tài khoản của bạn; tên thật, email và ảnh của bạn không hiển thị trên trang Ads.",
         "Dữ liệu tiến độ — step và bài đã xem, câu trả lời, điểm và số lần làm trắc nghiệm, nhật ký hoạt động (mỗi bài chia sẻ xong và mỗi lần làm trắc nghiệm, kèm thời điểm), sổ câu sai (các câu trắc nghiệm bạn làm sai ở lần gần nhất), tiến độ nhiệm vụ ngày, thời điểm hoạt động gần nhất, lịch chuỗi lửa, XP, mục tiêu ngày và cài đặt cá nhân. Bài tập SQL chạy hoàn toàn trong trình duyệt; những gì bạn gõ ở đó chỉ lưu nháp trên thiết bị của bạn và không bao giờ gửi về chúng tôi.",
-        "Thách đấu bạn bè — ai thách ai, step được chọn và điểm của mỗi bên. Chỉ hai người trong thách đấu thấy: đối thủ thấy biệt danh, nhân vật và điểm của bạn, và chỉ thấy điểm sau khi tự làm xong bài.",
-        "Dữ liệu Cửa hàng — vật phẩm đã mua, huy hiệu đang đeo, số Khiên lửa và thời gian Nhân đôi XP còn lại, cùng các giao dịch Ngọc đã thanh toán.",
+        "Thách đấu bạn bè — ai thách ai, step được chọn để dựng trò chơi, điểm từng ván và thời gian chơi của mỗi bên. Phi hành đoàn của bạn (nhân vật đi cùng, cấp, quần áo, số rương đã mở) và kết quả bay vượt được lưu cùng tiến độ. Chỉ hai người trong thách đấu thấy: đối thủ thấy biệt danh, nhân vật và điểm của bạn, và chỉ thấy điểm sau khi tự làm xong bài.",
+        "Dữ liệu Cửa hàng — vật phẩm đã mua, huy hiệu đang đeo, số Khiên lửa, thời gian Nhân đôi XP, số tim và đồ nghề chơi game còn lại, cùng các giao dịch Ngọc đã thanh toán.",
         "Phản hồi — điểm và góp ý của bạn trong khảo sát Hugo Lab, các báo cáo và yêu cầu hỗ trợ bạn gửi; bạn xem lại được tất cả ở Hồ sơ › Lịch sử phản hồi.",
         "Dữ liệu tương tác — lượt thích bạn đặt trên thông báo của Admin. Với người dùng 14–15 tuổi, chúng tôi còn lưu số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép.",
         "Dữ liệu thiết bị và thông báo — đăng ký nhận thông báo đẩy kèm ngôn ngữ thiết bị, thông báo trong hộp thư, và bản ghi bảo mật kỹ thuật như địa chỉ IP và user agent dùng để phát hiện lạm dụng.",
@@ -383,7 +383,7 @@ const ZH = {
         "禁止通过自动化、脚本提交、利用漏洞或串通等方式获取 宝石、XP 或进度。我们可收回不正当获得的余额并暂停相关账户。",
       ] },
       { h: "5. 道具商店", p: [
-        "你可以在商店用 宝石 兑换道具。道具在购买成功后立即生效：徽章会佩戴在会员卡和公开主页上；双倍 XP 在标明的小时数内使排行 XP 翻倍，再次购买会累加剩余时间；火焰护盾会在你漏学后的次日早上 8 点自动为那一天破冰，最多同时持有五个。确认前会显示价格、库存和说明。",
+        "你可以在商店用 宝石 兑换道具。道具在购买成功后立即生效：徽章会佩戴在会员卡和公开主页上；双倍 XP 在标明的小时数内使排行 XP 翻倍，再次购买会累加剩余时间；火焰护盾会在你漏学后的次日早上 8 点自动为那一天破冰，最多同时持有五个；爱心会加入你的爱心栏；游戏道具（放大镜、换题券、星星炸弹、电池）会保留到你在游戏角使用为止，不能用于好友挑战。每局游戏消耗一颗心，每十分钟免费恢复一颗，最多五颗；浏览课程不消耗爱心。确认前会显示价格、库存和说明。",
         "道具归你个人所有，不得转让、转售或兑换成金钱。已完成的购买为最终交易；若因技术原因道具无法生效，购买将被取消并自动退还 宝石。我们可随时调整价格、下架道具或更改库存，但不影响你已拥有的道具。",
       ] },
       { h: "6. 课程内容与知识产权", p: [
@@ -422,8 +422,8 @@ const ZH = {
         "账户数据——来自 Google 或 Discord 登录的电子邮箱、显示名称和头像；使用通行密钥时，为公钥和设备名称（生物特征本身从不离开你的设备）。",
         "个人资料身份（Persona）——昵称、像素角色和简短介绍。这些信息用于你自己的账户；真实姓名、邮箱和照片不会显示在 Ads 页面。",
         "学习数据——已完成的 step 和课程、测验答案、分数与作答次数、学习活动日志（每节完成的课程和每次测验及其时间）、错题本（你最近一次答错的测验题）、每日任务进度、最近活跃时间、连胜日历、XP、每日目标和个人设置。SQL 练习完全在你的浏览器中运行；你在其中输入的内容仅作为草稿保存在你的设备上，绝不会发送给我们。",
-        "好友挑战——谁向谁发起挑战、所选 step 的测验以及双方的分数。只有挑战中的两位好友可以看到：对手能看到你的昵称、角色和分数，且只有在自己完成答题后才能看到你的分数。",
-        "商店数据——你购买的道具、佩戴的徽章、剩余的火焰护盾和双倍 XP 时间，以及相应的 宝石 交易记录。",
+        "好友挑战——谁向谁发起挑战、用来生成小游戏的 step、双方每局的得分和用时。你的飞船小队（同行角色、等级、衣服和已打开的宝箱数）以及跳级飞行结果与学习进度一起保存。只有挑战中的两位好友可以看到：对手能看到你的昵称、角色和分数，且只有在自己完成答题后才能看到你的分数。",
+        "商店数据——你购买的道具、佩戴的徽章、剩余的火焰护盾、双倍 XP 时间、爱心和游戏道具，以及相应的 宝石 交易记录。",
         "反馈——你在 Hugo Lab 问卷中的评分和意见，以及你提交的举报和支持请求；你可在“个人资料 › 反馈记录”中查看全部内容。",
         "互动数据——你对管理员通知添加的点赞。对于 14–15 岁学员，我们还保存父母或监护人电话号码及学员已获许可的确认。",
         "私密资料——出生日期和省/市（必填），兴趣和性别（选填，可跳过）。用于核实年龄并保护 16 岁以下的学习者、推荐年龄相近、同地区或兴趣相同的好友（性别不用于推荐好友）。如你选择女同性恋、男同性恋、双性恋或跨性别，这属于敏感个人数据：仅在你单独明确同意后记录，不用于推荐或向任何人展示的统计，你可以随时修改或删除、推荐合适的项目和活动，以及汇总统计。默认私密；你可以在设置中逐项开启公开，使其显示在个人资料上（公开的出生日期只显示月和日）。我们不询问门牌或街道地址。",

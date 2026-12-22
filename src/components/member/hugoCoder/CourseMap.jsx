@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { asset } from "../../../config/partner";
-import { BookOpen, Check, Code2, Database, Flag, GraduationCap, Lightbulb, Lock, NotebookPen, PenLine, Rocket, ShieldCheck, Sparkles, Star, Trophy, Users, X } from "lucide-react";
-
-// Biểu tượng học tập xoay vòng trên các nút step (sách, bút, mũ tốt nghiệp…).
-const STEP_ICONS = [BookOpen, PenLine, Lightbulb, NotebookPen, GraduationCap, Star];
+import { BookOpen, Check, Code2, Database, Flag, GraduationCap, Lightbulb, Lock, NotebookPen, PenLine, Rocket, ShieldCheck, Sparkles, Star, Users, X } from "lucide-react";
 import { gradeStage } from "../../../../packages/shared/stageGrading";
 import { CATALOG } from "../../../../packages/courses/catalog";
+import { Art, FinishIsland, HeroLive } from "../../../education/hero";
+import { Cheer, JumpRun, SkyRail } from "../../../education/SkyRail";
+import { useHero } from "../../../education/heroStore";
 import { useEduText } from "../../../education/eduText";
 
 /**
@@ -48,36 +49,30 @@ const toneOf = (stage) => (GROUND[stage?.tone] ? stage.tone : TONES[((stage?.pha
 const offsetOf = (index, flip) => Math.round(Math.sin(index * 0.9) * 70) * (flip ? -1 : 1);
 
 
-/** Khoảng cách giữa hai hành tinh liền nhau (nút 66px + khe 30px trong cosmos.css) — để vẽ dây chòm sao. */
-const PITCH = 96;
-const ROOM = 48; // step đang xem đứng cách xa hơn, chừa chỗ cho nhãn "Bắt đầu" (margin-top trong cosmos.css)
-const linkTo = (dx, dy) => ({ "--d": `${Math.hypot(dx, dy)}px`, "--a": `${Math.atan2(dy, dx)}rad` });
-
 /** Sao lấp lánh và một hành tinh xa ở mép — trang trí, không bấm được. */
 function Scenery({ flip }) {
   const items = [["planet", 4, 19, 50], ["star", 88, 27, 20], ["star", 10, 34, 14], ["star", 92, 44, 12], ["star", 6, 62, 18], ["star", 86, 76, 14], ["planet", 88, 90, 40]];
   return (
     <div className="cmap-scenery" aria-hidden="true">
-      {items.map(([kind, x, top, w], i) => (
+      {items.map(([kind, x, top, w], i) => kind === "planet" ? <Art key={i} name={`planet-${(i + (flip ? 1 : 0)) % 3 + 1}`} className="cmap-deco is-planet" loading="lazy" style={{ [flip ? "right" : "left"]: `${x}%`, top: `${top}%`, "--w": `${w}px`, "--i": i }} /> : (
         <svg key={i} className={`cmap-deco is-${kind}`} style={{ [flip ? "right" : "left"]: `${x}%`, top: `${top}%`, "--w": `${w}px`, "--i": i }} viewBox="0 0 40 40">
-          {kind === "star"
-            ? <path d="M20 1c2 12 7 17 19 19-12 2-17 7-19 19-2-12-7-17-19-19 12-2 17-7 19-19Z" fill="#fff" opacity=".85" />
-            : ( // Vòng chia hai: nửa sau vẽ trước quả cầu nên bị che, nửa trước vẽ sau cùng.
-              <g transform="rotate(-18 20 20)" fill="none" strokeWidth="2.6">
-                <defs>
-                  <radialGradient id="cmap-lit" cx=".34" cy=".26" r=".85"><stop offset="0" stopColor="#fff" stopOpacity=".6" /><stop offset=".32" stopColor="#fff" stopOpacity="0" /><stop offset=".62" stopColor="#0c0528" stopOpacity="0" /><stop offset="1" stopColor="#0c0528" stopOpacity=".72" /></radialGradient>
-                </defs>
-                <path d="M2 20a18 5 0 0 1 36 0" stroke="#b98f5c" />
-                <circle cx="20" cy="20" r="11.5" fill="var(--banner)" />
-                <circle cx="20" cy="20" r="11.5" fill="url(#cmap-lit)" />
-                <path d="M8.6 21.6a18 5 0 0 0 22.8 0" stroke="#0c0528" strokeOpacity=".35" strokeWidth="1.6" />
-                <path d="M2 20a18 5 0 0 0 36 0" stroke="#ffe3a6" />
-              </g>
-            )}
+          {<path d="M20 1c2 12 7 17 19 19-12 2-17 7-19 19-2-12-7-17-19-19 12-2 17-7 19-19Z" fill="#fff" opacity=".85" />}
         </svg>
       ))}
     </div>
   );
+}
+
+/** Nhân vật đang đi cùng đứng ở step hiện tại; vừa bay tới thì nhảy mừng. */
+function Walker({ landed }) {
+  const hero = useHero();
+  const live = useRef(null);
+  useEffect(() => {
+    if (!landed) return undefined;
+    const there = setTimeout(() => { live.current?.hop(0.6); live.current?.act({ gesture: "cheer", mood: "joy" }, 1500); }, 350);
+    return () => clearTimeout(there);
+  }, [landed]);
+  return <span className="cmap-hero" aria-hidden="true"><HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} /></span>;
 }
 
 /** Bảng chi tiết chặng — mở từ nút tròn "!". */
@@ -118,7 +113,7 @@ function StageSheet({ unit, assessment, onClose }) {
   );
 }
 
-function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId, focusRef, examScores, serverCompleted, lessonsDone, flip, prevTone }) {
+function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId, focusRef, examScores, serverCompleted, lessonsDone, flip, prevTone, flying, landed, signedIn, onJump }) {
   const { t } = useEduText();
   const [sheetOpen, setSheetOpen] = useState(false);
   // Thẻ "Bắt đầu" bật ra dưới nút step khi bấm (kiểu Duolingo); bấm ra ngoài thì đóng.
@@ -168,9 +163,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
           const current = globalIndex === currentIndex;
           const locked = !done && globalIndex > currentIndex;
           const last = index === lessons.length - 1;
-          const Icon = locked ? Lock : done ? Check : last ? Flag : index === 0 ? look.icon : STEP_ICONS[(globalIndex + index) % STEP_ICONS.length];
           const offset = offsetOf(index, flip);
-          const next = last ? null : offsetOf(index + 1, flip) - offset;
           const name = course.title.replace(/^\d+\.\s*/, "");
           // Step đang học: vòng tiến độ theo bài nhỏ đã xong (kiểu Duolingo).
           const partsDone = current && course.lessons ? Math.min(lessonsDone[course.id]?.length || 0, course.lessons - 1) : 0;
@@ -181,19 +174,27 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
               className={`cmap-node ${done ? "is-done" : current ? "is-current" : locked ? "is-locked" : "is-open"}${popId === course.id ? " is-pop" : ""}`}
               style={{ "--x": `${offset}px`, ...(partsDone ? { "--lp": `${(partsDone / course.lessons) * 360}deg` } : {}) }}
             >
-              {next !== null && <i className={`cmap-link${globalIndex + 1 === currentIndex ? " to-current" : ""}`} style={linkTo(next, PITCH + (globalIndex + 1 === currentIndex ? ROOM : 0))} aria-hidden="true" />}
               {current && <span className="cmap-bubble">{course.draft ? t("map.soon") : t("map.start")} · {course.lessons ? t("player.lessonOf", { n: partsDone + 1, total: course.lessons }) : `Step ${globalIndex + 1}`}</span>}
               <button
                 type="button"
                 className="cmap-hex"
-                onClick={() => !locked && setPopId(popId === course.id ? null : course.id)}
-                disabled={locked}
+                onClick={() => setPopId(popId === course.id ? null : course.id)}
                 aria-label={`Step ${globalIndex + 1}: ${name}${done ? t("map.done") : locked ? t("map.locked") : ""}`}
                 title={name}
               >
-                <span className="cmap-hex-face"><Icon aria-hidden="true" /></span>
+                <Art name={`pad-${done ? "done" : locked ? "lock" : "now"}`} className="cmap-pad" />
+                <b className="cmap-num" aria-hidden="true">{globalIndex + 1}</b>
               </button>
-              {popId === course.id && (
+              {current && course.lessons > 1 && <span className="cmap-parts" aria-hidden="true">{Array.from({ length: course.lessons }, (_, i) => <i key={i} className={i < partsDone ? "is-on" : ""} />)}</span>}
+              {current && !flying && <Walker landed={landed} />}
+              {popId === course.id && locked && (
+                <div className={`cmap-pop is-jump${last ? " is-up" : ""}`} role="dialog" aria-label={name}>
+                  <b>{t("play.jump.ask")}</b>
+                  <span>{name}</span>
+                  {signedIn ? <button type="button" disabled={course.draft} onClick={() => { setPopId(null); onJump({ to: course.id, number: globalIndex + 1 }); }}><Rocket aria-hidden="true" />{course.draft ? t("map.soon") : t("play.jump.go")}</button> : <Link to="/login">{t("play.jump.login")}</Link>}
+                </div>
+              )}
+              {popId === course.id && !locked && (
                 <div className={`cmap-pop${last ? " is-up" : ""}`} role="dialog" aria-label={name}>
                   <b>{name}</b>
                   {course.lessons && !done && <span>{t("player.lessonOf", { n: partsDone + 1, total: course.lessons })}</span>}
@@ -210,7 +211,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
                   )}
                 </div>
               )}
-              {index === mascotAt && (
+              {index === mascotAt && here < 0 && (
                 <img
                   className="cmap-mascot"
                   src={asset(look.mascot)}
@@ -232,7 +233,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
   );
 }
 
-export default function CourseMap({ courses, stages, completedSet, currentIndex, focusId, onOpenLesson, examScores = {}, serverCompleted = [], lessonsDone = {} }) {
+export default function CourseMap({ courses, stages, completedSet, currentIndex, focusId, onOpenLesson, examScores = {}, serverCompleted = [], lessonsDone = {}, signedIn = false, ready = true, onJumped }) {
   const { t } = useEduText();
   const focusRef = useRef(null);
   const units = useMemo(
@@ -244,6 +245,29 @@ export default function CourseMap({ courses, stages, completedSet, currentIndex,
   );
   const allDone = courses.length > 0 && courses.every((course) => completedSet.has(course.id));
 
+  // Từ lần xem trước đã qua thêm step (hoặc vừa bay vượt): nhân vật bay trong ống từ bệ cũ tới bệ mới rồi mới chúc mừng.
+  const box = useRef(null);
+  const stageAt = (i) => stages.findIndex((s) => i >= s.from && i < s.to);
+  const [trip, setTrip] = useState(null);
+  const [landed, setLanded] = useState(0);
+  const [jump, setJump] = useState(null);
+  const [cheer, setCheer] = useState(null);
+  const jumped = useRef(0);
+  const spot = `edu.heroAt.${courses[0]?.id}`;
+  useEffect(() => {
+    if (!ready) return; // tiến độ chưa tải về: đừng tưởng đang ở step 1
+    let was = null;
+    try { was = localStorage.getItem(spot); localStorage.setItem(spot, String(currentIndex)); } catch { /* không nhớ được thì đứng sẵn ở bệ mới */ }
+    if (was !== null && Number(was) < currentIndex) setTrip({ from: Number(was), to: currentIndex, big: stageAt(currentIndex) !== stageAt(Number(was)) });
+  }, [spot, currentIndex, ready]); // eslint-disable-line react-hooks/exhaustive-deps -- chặng không đổi trong một khoá
+  const arrive = () => {
+    const crossed = stageAt(trip.to) > stageAt(trip.from) ? stages[stageAt(trip.to) - 1] : null;
+    if (jumped.current) setCheer({ title: t("play.jump.done"), note: t("play.jump.doneNote", { n: jumped.current }) });
+    else if (crossed) setCheer({ title: t("play.jump.stage", { n: crossed.phaseNumber }), note: crossed.title.replace(/^CODE \d+ · /, "") });
+    jumped.current = 0;
+    setTrip(null); setLanded((n) => n + 1);
+  };
+
   // Mở bản đồ là thấy ngay step đang học, không phải cuộn đi tìm.
   useEffect(() => {
     const node = focusRef.current;
@@ -253,7 +277,8 @@ export default function CourseMap({ courses, stages, completedSet, currentIndex,
   }, [focusId]);
 
   return (
-    <div className="cmap">
+    <div className="cmap" ref={box}>
+      <SkyRail box={box} at={currentIndex} trip={trip} onArrive={arrive} />
       {units.map(({ stage, lessons }, index) => (
         <Unit
           key={stage.id}
@@ -268,6 +293,10 @@ export default function CourseMap({ courses, stages, completedSet, currentIndex,
           serverCompleted={serverCompleted}
           lessonsDone={lessonsDone}
           flip={index % 2 === 1}
+          flying={Boolean(trip)}
+          landed={landed}
+          signedIn={signedIn}
+          onJump={setJump}
           prevTone={index ? toneOf(units[index - 1].stage) : undefined}
         />
       ))}
@@ -276,10 +305,11 @@ export default function CourseMap({ courses, stages, completedSet, currentIndex,
         className={`cmap-finish${allDone ? " is-done" : ""}${units.length && NIGHT_TONES.has(toneOf(units.at(-1).stage)) ? " is-night" : ""}`}
         style={units.length ? { "--end-sky": SKY[toneOf(units.at(-1).stage)] } : undefined}
       >
-        <span className="cmap-trophy-wrap"><span className="cmap-trophy"><Trophy aria-hidden="true" /></span></span>
+        <FinishIsland />
         <strong>{allDone ? t("map.finishDone") : t("map.finishGoal")}</strong>
-        <small>{t("map.exclusive")}</small>
       </footer>
+      {jump && <JumpRun {...jump} titleOf={(id) => courses.find((c) => c.id === id)?.title || id} onClose={() => setJump(null)} onPassed={(r) => { jumped.current = r.steps; setJump(null); onJumped?.(r); }} />}
+      {cheer && <Cheer {...cheer} onClose={() => setCheer(null)} />}
     </div>
   );
 }

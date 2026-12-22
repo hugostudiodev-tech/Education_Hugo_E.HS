@@ -176,10 +176,6 @@ html, body { background: var(--edu-page-bg) !important; overscroll-behavior-y: n
 @media (min-width: 768px) { .edu-page { padding: 0; } }
 .edu-page-title { margin: 0; font-size: 26px; font-weight: 800; }
 .edu-subhead { margin: 8px 0 0; font-size: 19px; font-weight: 800; }
-.edu-wallet, .edu-offer, .edu-profile { display: flex; align-items: center; gap: 16px; border: 2px solid var(--edu-line); border-radius: 16px; padding: 16px; }
-.edu-wallet .material-symbols-outlined { font-size: 40px; font-variation-settings: "FILL" 1; }
-.edu-wallet b, .edu-profile b { display: block; font-size: 20px; font-weight: 800; }
-.edu-wallet small, .edu-profile small { color: var(--edu-muted); font-size: 14px; }
 .edu-offer { flex-wrap: wrap; }
 .edu-offer > div { flex: 1 1 220px; }
 .edu-offer h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
@@ -188,9 +184,6 @@ html, body { background: var(--edu-page-bg) !important; overscroll-behavior-y: n
 .edu-offer-icon { font-size: 48px !important; color: var(--edu-blue); }
 .edu-price { margin-top: 6px !important; color: var(--edu-ink) !important; font-weight: 800; font-size: 18px !important; }
 .edu-price small { color: var(--edu-muted); font-weight: 700; font-size: 13px; }
-.edu-earn { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.edu-earn li { display: flex; gap: 12px; align-items: center; font-size: 15px; }
-.edu-earn .material-symbols-outlined { color: var(--edu-green); }
 .edu-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--edu-blue); color: #fff; font-size: 26px; font-weight: 800; }
 .edu-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 15px; line-height: 1.5; }
 .edu-facts dt { font-weight: 800; }
@@ -600,15 +593,8 @@ html, body { background: var(--edu-page-bg) !important; overscroll-behavior-y: n
 
 /* ── Chào lần đầu: chọn ngôn ngữ → quyền riêng tư & điều khoản ─────────── */
 .edu-welcome { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .5); }
-.edu-welcome-card {
-  /* Khung cố định mọi bước: đầu + chân đứng yên, chỉ thân cuộn khi màn thấp — không còn hộp dài lê thê. */
-  position: relative; width: min(440px, 100%); max-height: calc(100dvh - 32px);
-  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 14px; justify-items: center; padding: 24px 22px 18px; border-radius: 28px;
-  background: var(--edu-card); color: var(--edu-ink); text-align: center; animation: edu-welcome-in .45s cubic-bezier(.2, 1.4, .4, 1);
-}
 .edu-welcome-body { width: 100%; min-height: 0; overflow-y: auto; display: grid; align-content: start; gap: 14px; animation: edu-fade .2s; }
 .edu-welcome-foot { width: 100%; display: grid; gap: 10px; justify-items: center; }
-.edu-welcome-card.is-small .edu-welcome-buddy { width: 76px; }
 @keyframes edu-welcome-in { from { transform: translateY(40px) scale(.94); opacity: 0; } }
 .edu-welcome-buddy { width: 110px; margin-top: -4px; animation: edu-bob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
 .edu-welcome h2 { margin: 0; font-size: 24px; font-weight: 800; }
@@ -636,7 +622,7 @@ html, body { background: var(--edu-page-bg) !important; overscroll-behavior-y: n
 .edu-welcome-list dd { margin: 0; color: var(--edu-muted); line-height: 1.4; }
 .edu-welcome-dots { display: flex; gap: 6px; } .edu-welcome-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--edu-line); }
 .edu-welcome-dots i.is-on { width: 22px; border-radius: 99px; background: var(--edu-primary-strong); }
-@media (prefers-reduced-motion: reduce) { .edu-welcome-card, .edu-welcome-buddy { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .edu-welcome-buddy { animation: none; } }
 
 /* ── Bản đồ: thẻ chặng dính không đè bong bóng "Bắt đầu · Step 1" ───────── */
 .edu .cmap .cmap-path { padding-top: 56px; }
@@ -1131,33 +1117,8 @@ button:active .edu-note-cast { transform: scale(.9, 1.08); }
 @keyframes edu-qr-pop { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
 button.edu-pop-course { width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 button.edu-pop-course:disabled { cursor: default; }
-.edu-shop { display: grid; gap: 14px; }
-.edu-shop-item { display: flex; align-items: flex-start; gap: 18px; padding: 18px 20px; border: 2px solid var(--edu-line); border-radius: 18px; }
-.edu-shop-item img { flex: none; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1); }
-.edu-shop-item:hover img { transform: translateY(-4px) rotate(-4deg); }
-.edu-shop-item > div { display: grid; gap: 4px; min-width: 0; }
-.edu-shop-item > div > b { font-size: 18px; font-weight: 800; }
-.edu-shop-item p { margin: 0; color: var(--edu-muted); font-size: 15px; line-height: 1.5; }
-.edu-shop-price { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 4px 0; border: 0; background: none; color: var(--edu-blue); font: inherit; font-size: 17px; font-weight: 900; letter-spacing: .02em; cursor: pointer; }
-.edu-shop-price:disabled { opacity: .45; cursor: default; }
-.edu-shop-price.is-owned { text-transform: uppercase; opacity: 1; cursor: default; }
-.edu-shop-left { color: var(--edu-orange, #ff9600); font-size: 13px; font-weight: 800; }
-.edu-bag { display: flex; flex-wrap: wrap; gap: 10px; }
-.edu-bag img { padding: 6px; border-radius: 16px; background: color-mix(in srgb, var(--edu-blue) 10%, transparent); }
 .edu-bell { position: relative; }
 .edu-bell-count { position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border: 2px solid var(--edu-bg, #131f24); border-radius: 999px; background: var(--edu-red); color: #fff; font-size: 11px; font-weight: 900; line-height: 16px; text-align: center; animation: edu-qr-pop .35s cubic-bezier(.2, 1.4, .4, 1); }
-.edu-shop-status { color: var(--edu-green, #58cc02); font-size: 13px; font-weight: 800; }
-.edu-bag button { padding: 6px; border: 2px solid transparent; border-radius: 16px; background: color-mix(in srgb, var(--edu-blue) 10%, transparent); }
-.edu-bag button.is-on { border-color: var(--edu-blue); }
-.edu-bag img { padding: 0; background: none; }
-.edu-receipt-wrap { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 16px; background: rgb(0 0 0 / .55); animation: edu-fade .2s ease-out; }
-.edu-receipt { display: grid; justify-items: center; gap: 10px; width: min(100%, 400px); max-height: 90vh; overflow-y: auto; padding: 24px 20px; border-radius: 24px; background: var(--edu-card, #fff); color: var(--edu-ink); animation: edu-qr-pop .4s cubic-bezier(.2, 1.4, .4, 1); }
-.edu-receipt h2 { margin: 0; font-size: 22px; font-weight: 900; }
-.edu-receipt-amount { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--edu-red-ink); font-size: 30px; font-weight: 900; }
-.edu-receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; width: 100%; margin: 6px 0 0; padding: 14px; border: 2px dashed var(--edu-line); border-radius: 16px; }
-.edu-receipt dt { color: var(--edu-muted); font-size: 14px; }
-.edu-receipt dd { margin: 0; text-align: right; font-size: 14px; font-weight: 800; overflow-wrap: anywhere; }
-.edu-receipt small { color: var(--edu-muted); text-align: center; }
 @keyframes edu-fade { from { opacity: 0; } }
 /* Trang giới thiệu khoá học (/courses/:id) — hai cột trên máy tính, một cột trên điện thoại. */
 .cintro-hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 28px; border: 2px solid var(--edu-line); border-bottom-width: 5px; border-radius: 28px; }
@@ -1247,11 +1208,9 @@ button.edu-pop-course:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .edu .dev-locked-veil .material-symbols-outlined { animation: none; } }
 
 /* Viên ngọc (Ngọc — điểm của Hugo Lab): hình thoi cắt mặt, chỉ CSS. */
-.edu-gem { position: relative; display: inline-block; flex: none; width: var(--gem); height: var(--gem); }
-.edu-gem::before { content: ""; position: absolute; inset: 8% 14%; clip-path: polygon(50% 100%, 0 38%, 22% 0, 78% 0, 100% 38%); background: linear-gradient(160deg, #b8f3ff 0%, #29cdff 38%, #0a92c2 70%, #076e93 100%); filter: drop-shadow(0 calc(var(--gem) * .06) 0 #06617f); }
-.edu-gem::after { content: ""; position: absolute; inset: 8% 14%; clip-path: polygon(50% 100%, 22% 38%, 36% 0, 64% 0, 78% 38%); background: linear-gradient(180deg, rgb(255 255 255 / .7), rgb(255 255 255 / .05) 70%); animation: gem-shine 3.2s ease-in-out infinite; }
-@keyframes gem-shine { 0%, 70%, 100% { opacity: .55; } 80% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .edu-gem::after { animation: none; } }
+.edu-gem { display: inline-block; flex: none; width: calc(var(--gem) * 1.3); height: calc(var(--gem) * .9); background: url(/edu/world/gem.webp) center / 100% 100% no-repeat; vertical-align: middle; }
+.edu-gem.is-spin { background: url(/edu/world/gem-spin.webp) 0 0 / 2000% 100% no-repeat; animation: gem-spin 1.9s steps(20, jump-none) infinite; filter: drop-shadow(0 0 14px rgb(120 220 255 / .55)); } @keyframes gem-spin { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .edu-gem.is-spin { animation: none; } }
 
 /* Hồ sơ dạng trang: thông tin người học ở giữa, bánh răng góc phải mở /settings (X để đóng). */
 .edu-me-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

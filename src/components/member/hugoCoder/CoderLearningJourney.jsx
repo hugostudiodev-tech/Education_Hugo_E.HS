@@ -26,6 +26,7 @@ export default function CoderLearningJourney({
   stages,
   loading,
   onOpenLesson,
+  onJumped,
   includeLocalProgress = true,
 }) {
   const { t } = useTranslation();
@@ -81,6 +82,9 @@ export default function CoderLearningJourney({
         serverCompleted={bio?.completedLessons || []}
         lessonsDone={bio?.email ? bio?.edu?.lessons || {} : readGuestLessons()}
         onOpenLesson={onOpenLesson}
+        signedIn={Boolean(bio?.email)}
+        ready={!bio?.email || Array.isArray(bio.completedLessons)}
+        onJumped={onJumped}
       />
     </main>
   );

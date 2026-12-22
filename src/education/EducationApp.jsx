@@ -10,6 +10,7 @@ import { useEduHead } from "./eduHead";
 import { needsWelcome, readConsent, rememberAccount, takePendingGoal } from "./eduAccounts";
 import { detectInstallTarget } from "../config/platform";
 import { useStandalone } from "../hooks/usePWA";
+import { setHero } from "./heroStore";
 import { useEduPrefs } from "./useEduPrefs";
 import { useEduText } from "./eduText";
 import { changeAppLanguage } from "../i18n/config";
@@ -36,6 +37,7 @@ const PAGES = {
   developers: () => import("./EduDevelopers.jsx"),
   devTeam: () => import("./EduDeveloperTeam.jsx"),
   practice: () => import("./EduPractice.jsx"),
+  crew: () => import("./EduCrew.jsx"),
 };
 const EduLanding = lazy(PAGES.landing);
 // Vỏ app (thanh điều hướng, cửa hàng, cài đặt…) + màn mừng chuỗi lửa chỉ tải khi cần: khách ở trang chủ không phải tải chúng.
@@ -44,7 +46,7 @@ const EduShell = shellPart("default");
 const EduInstallGate = shellPart("EduInstallGate");
 const EduProfile = shellPart("EduProfile");
 const EduSettingsPage = shellPart("EduSettingsPage");
-const EduStore = shellPart("EduStore");
+const EduStore = lazy(() => import("./EduStore").then((m) => ({ default: m.EduStore })));
 const StreakCelebration = lazy(() => PAGES.streak().then((m) => ({ default: m.StreakCelebration })));
 
 /** Nghe sự kiện mốc chuỗi lửa (EduStreak phát) — giữ ở đây để không kéo cả EduStreak vào gói đầu. */
@@ -74,6 +76,7 @@ const EduLegal = lazy(PAGES.legal);
 const EduDevelopers = lazy(PAGES.developers);
 const EduDeveloperTeam = lazy(PAGES.devTeam);
 const EduPractice = lazy(PAGES.practice);
+const EduCrew = lazy(PAGES.crew);
 
 const hasSavedAccounts = () => { try { return JSON.parse(localStorage.getItem("edu.accounts") || "[]").length > 0; } catch { return false; } };
 /** Sau đăng nhập: về ?next= nếu là đường dẫn nội bộ, không thì /learn. */
@@ -85,7 +88,7 @@ const Loading = () => <EduStatus kind="loading" />;
 
 // Khung chính (thanh trên, menu, cột phải, hộp thông báo) dựng MỘT lần cho mọi trang trong nó;
 // chuyển trang chỉ đổi phần nội dung, chờ tải thì quay nhỏ ngay trong vùng nội dung.
-const VIEW_OF = [[/^\/(learn|courses)/, "learn"], [/^\/practice/, "practice"], [/^\/(terms|privacy|guidelines)/, "legal"], [/^\/(feedback|profile|developer-team|friends|u\/)/, "profile"],
+const VIEW_OF = [[/^\/(learn|courses)/, "learn"], [/^\/(practice|crew)/, "practice"], [/^\/(terms|privacy|guidelines)/, "legal"], [/^\/(feedback|profile|developer-team|friends|u\/)/, "profile"],
   [/^\/(ads|community)/, "community"], [/^\/store/, "store"]];
 function ShellLayout({ learner, signedIn }) {
   const { pathname } = useLocation();
@@ -192,6 +195,7 @@ export default function EducationApp() {
     setLearner(null);
   };
 
+  useEffect(() => setHero(learner?.hero), [learner?.hero]);
   const me = learner || (signedIn ? { email: session.email, displayName: session.displayName, avatarUrl: session.avatarUrl } : null);
   const textSize = useEduPrefs(signedIn ? learner?.edu?.prefs : null);
   // Lần đầu vào: chọn ngôn ngữ → đồng ý điều khoản (xem EduWelcome). Âm thanh chạm cho cả site.
@@ -286,6 +290,7 @@ export default function EducationApp() {
           <Route path="/feedback" element={signedIn ? <EduFeedback /> : needsLogin} />
           <Route path="/ads" element={signedIn ? <EduCommunity /> : needsLogin} />
           <Route path="/community/*" element={<Navigate to="/ads" replace />} />
+          <Route path="/crew" element={signedIn ? <EduCrew onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/practice" element={signedIn ? <EduPractice learner={me} onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/store" element={signedIn ? <EduStore learner={me} onLearnerUpdate={mergeLearner} /> : needsLogin} />
           <Route path="/friends" element={signedIn ? <EduFriends /> : needsLogin} />

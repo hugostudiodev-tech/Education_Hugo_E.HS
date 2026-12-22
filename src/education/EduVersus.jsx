@@ -3,6 +3,8 @@ import { quizKind } from "../../packages/shared/quizKinds";
 import QuizQuestion from "../components/member/hugoCoder/QuizQuestion";
 import { PersonaAvatar } from "./EduPersona";
 import { playEduSound, startEduBeat } from "./eduSound";
+import { RoundView } from "./CodeArena";
+import { notify } from "../lib/notify";
 import { useEduText } from "./eduText";
 
 const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -21,12 +23,15 @@ function Side({ who, tone, label }) {
 
 /**
  * Trận thách đấu toàn màn hình: màn VS (hai nhân vật hai bên, chữ VS đập xuống) → từng câu một
- * với nhịp trống nền → bảng kết quả. Chạm màn VS để vào ngay. `submit(answers)` → { mine, theirs, reward, review, summary }.
+ * (trò chơi code: `rounds`, máy chủ chấm từng ván qua `play`; trận cũ: `questions`) với nhịp trống nền → bảng kết quả. Chạm màn VS để vào ngay. `submit(answers)` → { mine, theirs, reward, review, summary }.
  */
-export default function EduVersus({ me, opponent, title, questions, submit, onClose }) {
+export default function EduVersus({ me, opponent, title, questions, rounds, marks: before = [], play, submit, onClose }) {
   const { t } = useEduText();
   const [phase, setPhase] = useState("intro");
-  const [k, setK] = useState(0);
+  const [k, setK] = useState(before.length); // vào lại giữa trận thì chơi tiếp ván dở
+  const [marks, setMarks] = useState(before);
+  const [shown, setShown] = useState(null);
+  const total = (rounds || questions).length;
   const [answers, setAnswers] = useState([]);
   const [result, setResult] = useState(null);
   const [showReview, setShowReview] = useState(false);
@@ -65,6 +70,18 @@ export default function EduVersus({ me, opponent, title, questions, submit, onCl
       setPhase("quiz");
     }
   };
+  const outcomeOf = (r) => (r.theirs == null ? "wait" : (r.won ?? Math.sign(r.mine - r.theirs)) > 0 ? "win" : (r.won ?? Math.sign(r.mine - r.theirs)) < 0 ? "lose" : "tie");
+  // Một ván trò chơi: máy chủ chấm ngay, cho xem lời giải một nhịp rồi sang ván kế.
+  const answerRound = async (answer) => {
+    try {
+      const r = await play(k, answer);
+      setShown(r); setMarks((m) => [...m, r.mark]); playEduSound(r.mark >= 0.99 ? "right" : "wrong");
+      if (k + 2 === total) beat.current?.faster();
+      auto.current = setTimeout(() => {
+        if (r.mine !== undefined) { beat.current?.stop(); setResult(r); setPhase("result"); playEduSound({ win: "win", lose: "lose" }[outcomeOf(r)] || "success"); } else { setShown(null); setK(k + 1); playEduSound("whoosh"); }
+      }, r.mark >= 0.99 ? 1300 : 2600);
+    } catch (error) { notify.error(error.message || t("practice.failed")); onClose(); }
+  };
   const next = (all = answers) => {
     if (k + 1 >= questions.length) return send(all);
     setK(k + 1);
@@ -95,7 +112,7 @@ export default function EduVersus({ me, opponent, title, questions, submit, onCl
   }
 
   if (phase === "result" && result) {
-    const outcome = result.theirs == null ? "wait" : result.mine > result.theirs ? "win" : result.mine < result.theirs ? "lose" : "tie";
+    const outcome = outcomeOf(result);
     return (
       <div className={`vs-screen is-result is-${outcome}`} role="dialog" aria-label={t(`practice.vs.${outcome}`)}>
         <Side who={me} tone="blue" label={`${result.mine}%`} />
@@ -118,6 +135,21 @@ export default function EduVersus({ me, opponent, title, questions, submit, onCl
             <button type="button" className="edu-btn" onClick={onClose}>{t("practice.vsDone")}</button>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (rounds) {
+    return (
+      <div className="vs-screen is-quiz is-games" role="dialog" aria-label={title}>
+        <header className="vs-bar">
+          <button type="button" className="vs-x" onClick={onClose} aria-label={t("practice.close")}><span className="material-symbols-outlined" aria-hidden="true">close</span></button>
+          <span className="vs-mini is-blue"><PersonaAvatar avatar={me.avatar} name={me.name} size={36} /></span>
+          <span className="vs-dots" role="progressbar" aria-valuenow={marks.length} aria-valuemin={0} aria-valuemax={total}>{rounds.map((_, i) => <i key={i} className={i < marks.length ? (marks[i] >= 0.99 ? "is-ok" : marks[i] > 0 ? "is-half" : "is-bad") : i === k ? "is-now" : ""} />)}</span>
+          <span className="vs-mini is-red"><PersonaAvatar avatar={opponent.avatar} name={opponent.name} size={36} /></span>
+        </header>
+        <p className="vs-count">{t("play.round", { n: k + 1, total })}</p>
+        <div key={k} className="vs-game"><RoundView round={rounds[k]} shown={shown} onAnswer={answerRound} /></div>
       </div>
     );
   }
