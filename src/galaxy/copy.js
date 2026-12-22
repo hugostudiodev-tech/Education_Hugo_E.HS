@@ -11,9 +11,9 @@ const vi = {
     { name: "Có bạn thì vui hơn", line: "Kết bạn bằng mã QR, giữ lửa cùng nhau, xem tuần này ai chạy hăng nhất." },
   ], again: "Diễn lại",
   film: "Xem lại phim", skip: "Bỏ qua", drop: "Chạm vào giọt nước", up: "Vuốt lên",
-  endTitle: ["Cổng mở rồi.", "Cả nhóm đang đợi."], enter: "Tạo tài khoản miễn phí", peek: "Xem trước", tryFirst: "Xem trước, chưa cần tài khoản", one: "Một tài khoản Hugo Studio cho mọi ứng dụng.",
+  endTitle: ["Cổng mở rồi.", "Cả nhóm đang đợi."], enter: "Tạo tài khoản miễn phí", peek: "Xem trước", tryFirst: "Xem trước, chưa cần tài khoản", one: "Vào bằng Google, không cần nhớ mật khẩu.",
   note: "Hugo Lab là dự án cá nhân, phi lợi nhuận, chia sẻ ghi chép và trải nghiệm tự tìm hiểu. Đây không phải cơ sở đào tạo, không cấp văn bằng hay chứng chỉ.",
-  loginTitle: "Lên tàu thôi", loginBody: "Dùng tài khoản Hugo Studio. Chưa có thì tạo ngay ở bước sau.", loginGo: "Tiếp tục với Hugo Studio", loginMore: "Cách khác",
+  loginTitle: "Lên tàu thôi", loginBody: "Một chạm với Google là xong. Lần đầu vào là có tài khoản ngay.", loginGo: "Tiếp tục với Google",
 };
 const en = {
   tag: "Part of the Hugo Studio ecosystem", login: "Sign in", soundOn: "Sound on", soundOff: "Sound off",
@@ -27,9 +27,9 @@ const en = {
     { name: "Better with friends", line: "Add friends by QR code, keep the fire going together and follow the weekly board." },
   ], again: "Play it again",
   film: "Replay the film", skip: "Skip", drop: "Touch the drop", up: "Swipe up",
-  endTitle: ["The gate is open.", "The crew is waiting."], enter: "Create a free account", peek: "Look around", tryFirst: "Look around first, no account", one: "One Hugo Studio account for every app.",
+  endTitle: ["The gate is open.", "The crew is waiting."], enter: "Create a free account", peek: "Look around", tryFirst: "Look around first, no account", one: "Sign in with Google, no password to remember.",
   note: "Hugo Lab is a personal, non-profit project that shares notes and self-study experience. It is not a training institution and issues no degrees or certificates.",
-  loginTitle: "All aboard", loginBody: "Use your Hugo Studio account. No account yet? Make one on the next screen.", loginGo: "Continue with Hugo Studio", loginMore: "Other ways",
+  loginTitle: "All aboard", loginBody: "One tap with Google. Your account is ready the first time.", loginGo: "Continue with Google",
 };
 const zh = {
   tag: "Hugo Studio 生态的一部分", login: "登录", soundOn: "开启声音", soundOff: "关闭声音",
@@ -43,8 +43,8 @@ const zh = {
     { name: "有朋友更有趣", line: "扫码加好友，一起守住火苗，看看本周谁最有劲。" },
   ], again: "再演一次",
   film: "重看影片", skip: "跳过", drop: "点一下水滴", up: "向上滑",
-  endTitle: ["大门已开。", "大家都在等你。"], enter: "免费创建账户", peek: "先看看", tryFirst: "先看看，不用账户", one: "一个 Hugo Studio 账户，通用于所有应用。",
+  endTitle: ["大门已开。", "大家都在等你。"], enter: "免费创建账户", peek: "先看看", tryFirst: "先看看，不用账户", one: "用 Google 登录，无需记密码。",
   note: "Hugo Lab 是个人的非营利项目，分享笔记与自学经验。它不是培训机构，也不颁发任何学位或证书。",
-  loginTitle: "一起出发", loginBody: "使用 Hugo Studio 账户。还没有？下一步即可创建。", loginGo: "使用 Hugo Studio 继续", loginMore: "其他方式",
+  loginTitle: "一起出发", loginBody: "用 Google 一键进入，首次登录即自动创建账户。", loginGo: "使用 Google 继续",
 };
 export const VOYAGE = { vi, en, zh };

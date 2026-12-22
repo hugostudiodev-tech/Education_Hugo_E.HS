@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { loginMemberWithGoogle, loginMemberWithPasskey, loginMemberWithRedirect } from "../services/api/core/authSession";
 import { loadGoogleIdentity } from "../utils/loadGoogleIdentity";
-import HugoLogo from "../components/HugoLogo";
 import { VOYAGE } from "../galaxy/copy";
 import { babble } from "../galaxy/voices";
 import "../galaxy/galaxy.css";
@@ -45,16 +44,18 @@ export function SignInPanel({ onSignedIn, hint = "" }) {
       return undefined;
     }
     let cancelled = false;
+    let measure;
     loadGoogleIdentity()
       .then((googleId) => {
         if (cancelled || !buttonRef.current) return;
         googleId.initialize({ client_id: clientId, ...(hint ? { login_hint: hint } : {}), callback: (response) => handlerRef.current(response), use_fedcm_for_prompt: false });
         buttonRef.current.innerHTML = "";
-        googleId.renderButton(buttonRef.current, { theme: "outline", size: "large", shape: "pill", width: 200, text: "signin_with" });
+        googleId.renderButton(buttonRef.current, { theme: "outline", size: "large", shape: "pill", width: 280, text: "continue_with", locale: lang === "zh" ? "zh_CN" : lang });
+        measure = setTimeout(() => setBlocked((buttonRef.current?.offsetHeight || 0) < 20), 3000);
       })
       .catch(() => !cancelled && setBlocked(true));
-    return () => { cancelled = true; };
-  }, [hint]);
+    return () => { cancelled = true; clearTimeout(measure); };
+  }, [hint, lang]);
 
   const passkey = async () => {
     setBusy(true);
@@ -75,24 +76,20 @@ export function SignInPanel({ onSignedIn, hint = "" }) {
 
   return (
     <>
-      {/* Một tài khoản cho cả hệ sinh thái: Hugo Studio là lối chính, các lối cũ vẫn dùng được cho ai đã quen. */}
-      <button type="button" className="edu-btn edu-btn--wide edu-hugo" onClick={() => redirect("hugo-studio")} disabled={busy}>
-        <HugoLogo className="h-5 w-5" aria-hidden="true" /> {w.loginGo}
-      </button>
-      <details className="edu-signin-more" onToggle={(event) => { if (event.currentTarget.open) setTimeout(() => setBlocked((buttonRef.current?.offsetHeight || 0) < 20), 2500); }}>
-        <summary>{w.loginMore}</summary>
-        <div className="edu-signin-row">
-        <div ref={buttonRef} className="edu-google" aria-busy={busy} />
+      <div ref={buttonRef} className="edu-google" aria-busy={busy} hidden={blocked} />
+      {/* Nút của Google không hiện (trình chặn quảng cáo…): đi đường chuyển trang. */}
+      {blocked && (
+        <button type="button" className="edu-btn edu-btn--wide edu-hugo" onClick={() => redirect("google")} disabled={busy}>{w.loginGo}</button>
+      )}
+      <div className="edu-signin-row">
         <button type="button" className="edu-btn edu-btn--ghost edu-faceid" onClick={passkey} disabled={busy} aria-label={t("login.passkey")}>
           <span className="material-symbols-outlined" aria-hidden="true">face</span> Face ID
         </button>
-          <button type="button" className="edu-btn edu-btn--ghost edu-faceid" onClick={() => redirect("discord")} disabled={busy}>
-            <img src="/edu/logo-discord.svg" alt="" width="20" height="20" /> Discord
-          </button>
-          {/* ponytail: Facebook ẩn tới khi Meta xác minh doanh nghiệp — server đã sẵn (FACEBOOK_CLIENT_ID) */}
-        </div>
-        {blocked && <p className="edu-note">{t("login.blocked", { origin: window.location.origin })}</p>}
-      </details>
+        <button type="button" className="edu-btn edu-btn--ghost edu-faceid" onClick={() => redirect("discord")} disabled={busy}>
+          <img src="/edu/logo-discord.svg" alt="" width="20" height="20" /> Discord
+        </button>
+        {/* ponytail: Facebook ẩn tới khi Meta xác minh doanh nghiệp — server đã sẵn (FACEBOOK_CLIENT_ID) */}
+      </div>
       {busy && <p className="edu-note">{t("login.verifying")}</p>}
       {error && <p className="edu-alert" role="alert">{error}</p>}
     </>
