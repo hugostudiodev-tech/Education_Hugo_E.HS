@@ -3,10 +3,10 @@ import { Learner, Product } from '../models.js';
 import { fail } from '../lib/limits.js';
 import { vnClock } from '../../packages/shared/eduPrefs.js';
 import { addGems } from './gems.js';
-import { AD_DAILY, AD_GEMS, AD_SECONDS, MAX_HEARTS, TOOLS, heartsNow } from '../../packages/shared/gamePlay.js';
+import { AD_DAILY, AD_GEMS, AD_SECONDS, MAX_HEARTS, TOOLS, WIN_DAILY, WIN_SECONDS, heartsNow } from '../../packages/shared/gamePlay.js';
 
 const toolsOf = (raw) => Object.fromEntries(TOOLS.map((k) => [k, raw?.tools?.[k] || 0]));
-const view = (raw, now = Date.now()) => ({ ...heartsNow(raw, now), max: MAX_HEARTS, tools: toolsOf(raw), ad: raw?.ad });
+const view = (raw, now = Date.now()) => ({ ...heartsNow(raw, now), max: MAX_HEARTS, tools: toolsOf(raw), ad: raw?.ad, run: raw?.run, wins: raw?.wins });
 const adsSeen = (ad) => (ad?.day === vnClock().day ? ad.n : 0);
 const gemSeen = (ad) => ad?.day === vnClock().day && Boolean(ad.gem);
 const shown = ({ hearts, wait, max, tools, ad }) => ({ hearts, wait, max, tools, ads: AD_DAILY - adsSeen(ad), gemAd: !gemSeen(ad) });
@@ -23,16 +23,35 @@ async function change(email, edit) {
     const now = view(doc.play);
     const next = edit({ ...now, tools: { ...now.tools } });
     const rev = doc.play?.rev || 0;
-    const saved = await Learner.updateOne({ email, 'play.rev': rev || null }, { $set: { play: { hearts: next.hearts, at: next.at, tools: next.tools, ...(next.ad ? { ad: next.ad } : {}), rev: rev + 1 } } });
+    const saved = await Learner.updateOne({ email, 'play.rev': rev || null }, { $set: { play: { hearts: next.hearts, at: next.at, tools: next.tools, ...(next.ad ? { ad: next.ad } : {}), ...(next.run ? { run: next.run } : {}), ...(next.wins ? { wins: next.wins } : {}), rev: rev + 1 } } });
     if (saved.modifiedCount) return shown(view(next));
   }
   throw fail(409, 'BUSY', 'Bạn thao tác nhanh quá, thử lại nhé.');
 }
 
-export const spendHeart = (email) => change(email, (p) => {
+export const spendHeart = (email, game) => change(email, (p) => {
   if (p.hearts < 1) throw fail(409, 'NO_HEART', 'Hết tim rồi. Cứ 10 phút hồi 1 tim nhé!');
-  return { ...p, hearts: p.hearts - 1 };
+  return { ...p, hearts: p.hearts - 1, ...(game ? { run: { game, at: Date.now() } } : {}) };
 });
+/**
+ * Thắng ván vừa vào: 1–3 Ngọc theo số pin còn lại. Mỗi lượt vào (1 tim) chỉ nhận một lần.
+ * ponytail: máy chủ không chấm lại từng câu, chỉ tin kết quả máy khách trong khung: đã trả tim, đủ thời gian, tối đa WIN_DAILY ván/ngày.
+ * Muốn chặt hơn thì gửi đáp án về chấm bằng markRound.
+ */
+export async function winGame(email, game, stars) {
+  let gems = 0, left = 0;
+  const play = await change(email, (p) => {
+    if (!p.run?.at || p.run.game !== game) throw fail(409, 'NO_RUN', 'Ván này đã nhận thưởng rồi.');
+    if (Date.now() - p.run.at < WIN_SECONDS * 1000) throw fail(409, 'TOO_SOON', 'Ván này kết thúc hơi nhanh nên chưa có thưởng.');
+    const { day } = vnClock(), n = p.wins?.day === day ? p.wins.n : 0;
+    gems = n < WIN_DAILY ? Math.min(3, Math.max(1, Math.floor(Number(stars)) || 1)) : 0;
+    left = Math.max(0, WIN_DAILY - n - 1);
+    return { ...p, run: { game, at: 0 }, wins: { day, n: n + 1 } };
+  });
+  if (!gems) return { ...play, gems, left };
+  const { balance } = await addGems(email, gems, 'game', { note: 'Thắng trò chơi', refId: game });
+  return { ...play, gems, left, balance };
+}
 export const giveHeart = (email) => change(email, (p) => ({ ...p, hearts: Math.min(MAX_HEARTS, p.hearts + 1) }));
 export async function needHeart(email) {
   if ((await playState(email)).hearts < 1) throw fail(409, 'NO_HEART', 'Hết tim rồi. Cứ 10 phút hồi 1 tim nhé!');

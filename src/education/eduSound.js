@@ -87,6 +87,18 @@ export function startEduBeat() {
   return { stop: () => clearTimeout(timer), faster: () => { ms = 320; } };
 }
 
+/** Đồng hồ gây áp lực, gọi mỗi 1/4 giây với số giây còn lại: tích tắc thưa → dày, cao dần; cuối giờ thêm nhịp tim. */
+export function playClock(left, total) {
+  const n = Math.round(left * 4), p = Math.min(1, left / total), every = left <= 4 ? 1 : p < 0.4 ? 2 : 4;
+  if (!enabled() || n % every) return;
+  try {
+    const ac = audio(false);
+    if (!ac) return;
+    tone(ac, { freq: (620 + (1 - p) * 520) * ((n / every) % 2 ? 0.8 : 1), type: "triangle", dur: 0.05, vol: 0.035 + (1 - p) * 0.06 });
+    if (p < 0.4 && n % 4 === 0) tone(ac, { freq: 95, to: 55, type: "sine", dur: 0.16, vol: 0.16 });
+  } catch { /* im lặng */ }
+}
+
 /** `unlock`: gọi từ một lần chạm của người dùng (được phép mở âm thanh). */
 export function playEduSound(name, { unlock = false } = {}) {
   if (!enabled()) return;

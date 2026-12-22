@@ -230,12 +230,12 @@ export async function startGame(email, game, lang) {
   if (game !== 'blast' && !ARCADE.includes(game)) throw fail(404, 'NOT_FOUND', 'Không có trò này.');
   await needHeart(email);
   const { rounds } = game === 'blast' || game === 'pilot' ? {} : await arcade(email, game, lang);
-  const play = await spendHeart(email);
+  const play = await spendHeart(email, game);
   await Promise.all([Activity.create({ email, kind: 'game', game }), Learner.updateOne({ email }, { $inc: { gamesPlayed: 1 } })]).catch((error) => console.error('[lượt chơi]', error.message));
   return { rounds, play };
 }
 
-/** Góc trò chơi: đề lấy từ các step đã qua (chưa qua step nào thì lấy step mở đầu). Chơi vui, không cộng Ngọc nên gửi kèm lời giải. */
+/** Góc trò chơi: đề lấy từ các step đã qua (chưa qua step nào thì lấy step mở đầu). Gửi kèm lời giải để chơi mượt; thưởng có hạn mức ngày (winGame). */
 async function arcade(email, game, lang) {
   const doc = await Learner.findOne({ email }).select('completed').lean();
   const passed = (doc?.completed || []).map(playable).filter(Boolean);

@@ -6,7 +6,7 @@ import {
   challengeQuiz, createChallenge, gradeMistakes, mistakeRound, playChallenge, playRound, practiceView, startGame,
 } from '../services/practice.js';
 import { finishJump, startJump } from '../services/jump.js';
-import { finishAd, playView, startAd, stopAd, useTool } from '../services/play.js';
+import { finishAd, playView, startAd, stopAd, useTool, winGame } from '../services/play.js';
 import { claimQuest, questView } from '../services/quests.js';
 import { dressHero, heroes, openChest } from '../services/heroes.js';
 
@@ -29,6 +29,7 @@ router.post('/heroes/chest', limit(30), handle((req) => openChest(req.email)));
 router.post('/heroes/dress', limit(60), handle((req) => dressHero(req.email, String(req.body?.id || ''), req.body?.item === undefined ? undefined : String(req.body.item))));
 router.get('/play', limit(60), handle((req) => playView(req.email)));
 router.post('/play', limit(20), handle((req) => startGame(req.email, String(req.body?.game || ''), langOf(req.body?.lang))));
+router.post('/play/win', limit(20), handle((req) => winGame(req.email, String(req.body?.game || ''), req.body?.stars)));
 router.post('/tool', limit(60), handle((req) => useTool(req.email, String(req.body?.tool || ''))));
 router.post('/ad', limit(20), handle((req) => (req.body?.done ? finishAd(req.email) : req.body?.stop ? stopAd(req.email) : startAd(req.email, req.body?.gem === true))));
 router.post('/challenges/:id', limit(20), handle((req) => playChallenge(req.email, req.params.id, req.body?.answers)));

@@ -37,6 +37,8 @@ export async function startGame(game, lang) {
     return null;
   }
 }
+/** Báo thắng ván vừa chơi; máy chủ quyết định thưởng mấy Ngọc. */
+export async function winGame(game, stars) { const d = await call("/practice/play/win", { game, stars }); setPlay(d); return d; }
 /** Mua ở cửa hàng; `onGems(số dư)` để cập nhật ví. */
 export async function buyItem(id, onGems) {
   const d = await call(`/store/${id}/buy`, {});

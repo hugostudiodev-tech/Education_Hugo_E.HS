@@ -6,16 +6,15 @@ import { babble, chime, fill, join, playTune, setSound, soundOn, volume, wake } 
 import { Art, HeroLive } from "./hero";
 import { useHero } from "./heroStore";
 import { AgainButton, ToolButton, startGame } from "./playStore";
-import { Bug } from "./BattleLane";
+import GameEnd, { bestOf, keepBest } from "./gameEnd";
+import { playClock } from "./eduSound";
 import Talk from "./Talk";
 import { useEduText } from "./eduText";
 import "./game.css";
 
 const GOAL = 12; // đủ chừng này câu lệnh là thắng, sau đó muốn chơi tiếp tính kỷ lục cũng được
+const BANK = 60; // bình thời gian (giây): mỗi câu lệnh nổ được cộng thêm, cấp càng cao cộng càng ít; cạn là thua
 const LANGS = [["py", "Python"], ["web", "Web"], ["sql", "SQL"]];
-const bestOf = (key) => { try { return Number(localStorage.getItem(`edu.best.${key}`)) || 0; } catch { return 0; } };
-export const keepBest = (key, n) => { const had = bestOf(key); if (n > had) try { localStorage.setItem(`edu.best.${key}`, String(n)); } catch { /* chỉ mất kỷ lục */ } return n > had; };
-export { bestOf };
 
 /** Màu theo vai trò của mảnh, giống trình soạn code: từ khoá tím, tên xanh, số cam, chuỗi xanh lá, dấu bạc, thẻ hồng. */
 const toneOf = (t) => (t === JOKER ? "joker" : /^"|^Xin|^Mèo/.test(t) ? "text" : /^\d/.test(t) ? "num" : /^</.test(t) ? "tag" : /^[A-Z]{2}|^(print|if|for|in|while|let|color|alert)$/.test(t) ? "key" : /^[a-z]/.test(t) ? "name" : "sign");
@@ -58,10 +57,11 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
   const level0 = hero.level[hero.active] || 1;
   const need = 15 - level0 * 2; // cấp càng cao, tuyệt chiêu nạp càng nhanh
   const g = useRef(null);
-  g.current ||= { grid: emptyGrid(), piece: null, queue: [], level: 1, lines: 0, score: 0, energy: 3, charge: 0, chain: 0, phase: "fall", boom: new Set(), next: 0, slow: 0, tips: 0 };
+  g.current ||= { grid: emptyGrid(), piece: null, queue: [], level: 1, lines: 0, score: 0, energy: 3, charge: 0, chain: 0, phase: "fall", left: BANK, boom: new Set(), next: 0, slow: 0, tips: 0 };
   const live = useRef(null);
   const field = useRef(null);
   const sky = useRef(null);
+  const clock = useRef(null);
   const timers = useRef([]);
   const [say, setSay] = useState(() => ({ n: 1, text: bestOf(`blast.${lang}`) ? t("play.tips")[1] : t("play.tips").join(" ") }));
   const [over, setOver] = useState(null);
@@ -100,20 +100,27 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
   function overflow() {
     const s = g.current;
     s.piece = null; s.energy -= 1; chime("thud"); babble(hero.active, 2); live.current?.knock(-6); live.current?.act({ gesture: "flail", mood: "wow" }, 1200); navigator.vibrate?.(120);
-    if (s.energy <= 0) { s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); later(() => { setOver({ fresh, win: s.won }); chime(s.won ? "right" : "warp"); }, 700); paint(); return; }
+    if (s.energy <= 0) { s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); later(() => { setOver({ fresh, after: s.won }); chime("warp"); }, 700); paint(); return; }
     setSay({ n: Date.now(), text: t("play.heart") });
     explode(Array.from({ length: 5 }, (_, r) => Array.from({ length: COLS }, (_, c) => [r, c])).flat(), resolve);
+  }
+
+  /** Cạn bình thời gian. Chỉ gọi khi mảnh đang rơi để không cắt ngang lúc đang nổ. */
+  function timeUp() {
+    const s = g.current;
+    s.phase = "over"; live.current?.knock(-6); live.current?.act({ gesture: "flail", mood: "wow" }, 1200); navigator.vibrate?.(120);
+    setOver({ fresh: keepBest(`blast.${lang}`, s.score), late: true, after: s.won }); chime("warp"); paint();
   }
 
   /** Đủ GOAL câu lệnh: thắng. Bấm chơi tiếp thì ván này chạy vô tận để lập kỷ lục. */
   function win() {
     const s = g.current;
-    s.won = true; s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); setOver({ fresh, win: true, more: true }); paint();
+    s.won = true; s.phase = "over"; const fresh = keepBest(`blast.${lang}`, s.score); setOver({ fresh, win: true }); paint();
     chime("right"); babble(hero.active, 2); live.current?.hop(0.9); live.current?.act({ gesture: "cheer", mood: "joy" }, 4000);
   }
 
   /** Pin dự phòng: ván vừa hết năng lượng bay tiếp với một vạch, năm hàng trên được dọn. */
-  const revive = () => { const s = g.current; s.energy = 1; setOver(null); explode(Array.from({ length: 5 }, (_, r) => Array.from({ length: COLS }, (_, c) => [r, c])).flat(), resolve); };
+  const revive = () => { const s = g.current; s.energy = Math.max(1, s.energy); s.left = Math.max(30, s.left); setOver(null); explode(Array.from({ length: 5 }, (_, r) => Array.from({ length: COLS }, (_, c) => [r, c])).flat(), resolve); };
   /** Bom sao: nổ ba hàng dưới cùng. Mua xong mà mảnh đang đáp thì chờ đáp xong. */
   const bomb = () => {
     const s = g.current; if (s.phase === "over") return; if (s.phase !== "fall") { later(bomb, 120); return; }
@@ -125,7 +132,7 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
     const s = g.current;
     const runs = findRuns(lang, s.grid);
     if (!runs.length) { s.chain = 0; if (s.piece) { s.phase = "fall"; s.next = performance.now() + pace(); paint(); } else spawn(); return; }
-    s.chain += 1; s.lines += runs.length;
+    s.chain += 1; s.lines += runs.length; s.left = Math.min(BANK, s.left + Math.max(7, 14 - s.level) * runs.length);
     const gain = runs.reduce((n, r) => n + r.toks.length * 10 * (r.toks.length >= 5 ? 2 : 1), 0) * s.chain;
     s.score += gain; s.charge = Math.min(need, s.charge + runs.reduce((n, r) => n + r.toks.length, 0));
     const up = 1 + Math.floor(s.lines / 4); if (up > s.level) { s.level = up; fill(up > 4 ? 3 : up > 2 ? 2 : 1); chime("warp"); }
@@ -167,9 +174,15 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
   };
 
   useEffect(() => {
-    let raf = 0;
+    let raf = 0, was = performance.now();
     const tick = (now) => {
       const s = g.current;
+      const gone = Math.min(0.1, (now - was) / 1000); was = now; // rời tab thì đồng hồ đứng
+      if (s.phase !== "over" && !document.hidden && now > s.slow) {
+        const q = Math.ceil(s.left * 4); s.left = Math.max(0, s.left - gone);
+        if (Math.ceil(s.left * 4) !== q) { playClock(q / 4, BANK); const el = clock.current; if (el) { el.lastChild.textContent = Math.ceil(s.left); el.style.setProperty("--p", s.left / BANK); el.classList.toggle("is-hot", s.left <= 15); } }
+        if (!s.left && s.phase === "fall") timeUp();
+      }
       if (s.phase === "fall" && !document.hidden && now > s.next) {
         const down = { ...s.piece, r: s.piece.r + 1 };
         if (now - s.next > 1500) s.next = now + pace(); // vừa quay lại tab
@@ -214,6 +227,7 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
       <button type="button" className={`blast-goal${hide ? " is-hidden" : ""}`} onClick={() => { s.peek = !s.peek; paint(); }}>
         {s.goal && <><small>{t(`play.means.${kind}`, { a: s.goal[0], b: s.goal[1], d: s.goal[3], z: kind === "limit" ? s.goal.at(-3) : s.goal.at(-1) })}</small><code>{hide ? s.goal.map(() => "•").join(" ") : goalText}</code></>}
       </button>
+      <span className="blast-clock" ref={clock} role="timer" aria-label={t("play.clock")}><i aria-hidden="true" /><b>{Math.ceil(s.left)}</b></span>
       <div className="blast-field" ref={field} onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}>
         <i className="blast-frame" aria-hidden="true" />
         {ghost && s.phase === "fall" && cellsOf(ghost).map(([r, c], i) => r >= 0 && <i key={`g${i}`} className="tile-ghost" style={{ "--r": r, "--c": c }} />)}
@@ -221,7 +235,7 @@ function Board({ lang, hero, muted, onMute, onExit, onAgain, onGems }) {
         <div className="blast-sky" ref={sky} aria-hidden="true" />
         {say && <div key={say.n} className={`blast-say${say.code ? "" : " is-note"}`} role="status">{say.chain > 1 && <em>{t("play.chain", { n: say.chain })}</em>}{say.code && <code>{say.code}</code>}<span>{say.text}</span>{say.gain && <i>+{say.gain}</i>}</div>}
         {over && (
-          <div className="blast-over">{!over.win && <Bug boss />}<b>{t(over.win ? "play.won" : "play.lost")}</b>{!over.win && <span>{t("play.short", { n: GOAL - s.lines })}</span>}<strong>{s.score}</strong><small>{over.fresh ? t("play.newBest") : t("play.best", { n: bestOf(`blast.${lang}`) })}</small>{over.more ? <button type="button" className="edu-btn" onClick={() => { setOver(null); resolve(); }}>{t("play.goOn")}</button> : <ToolButton tool="life" wide onUse={revive} onGems={onGems} />}<AgainButton onAgain={onAgain} /><button type="button" className="talk-link" onClick={onExit}>{t("play.exit")}</button></div>
+          <div className="blast-over"><GameEnd game="blast" best={`blast.${lang}`} end={over} stars={s.energy} points={s.score} short={GOAL - s.lines} onNext={() => { s.energy = 3; s.left = BANK; setOver(null); resolve(); }} onRevive={revive} onAgain={onAgain} onClose={onExit} onGems={onGems} /></div>
         )}
       </div>
       <footer className="blast-pad">
