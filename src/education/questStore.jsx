@@ -8,14 +8,15 @@ import { useEduText } from "./eduText";
 import "./game.css";
 
 /* Chuỗi nhiệm vụ ngày + chuỗi thử thách. Máy chủ đếm và trả thưởng; ở đây giữ bản mới nhất cho mọi trang. */
-let state = readCache("quests");
+const whole = (q) => (q?.today?.list && q.today.chest && q.trail ? { today: q.today, trail: q.trail } : null); // gói rỗng (máy chủ đang khởi động lại) mà lưu vào máy thì mở lần nào cũng hỏng
+let state = whole(readCache("quests"));
 const listeners = new Set();
-const setQuests = (next) => { state = next && { today: next.today, trail: next.trail }; writeCache("quests", state); listeners.forEach((fn) => fn()); };
+const setQuests = (next) => { state = whole(next) || state; writeCache("quests", state); listeners.forEach((fn) => fn()); };
 export const useQuests = () => useSyncExternalStore((fn) => { listeners.add(fn); return () => listeners.delete(fn); }, () => state, () => state);
 
 async function call(path, body) {
   const res = await fetch(`${API_BASE}/practice/quests${path}`, { method: body ? "POST" : "GET", credentials: "include", headers: body ? { "Content-Type": "application/json" } : undefined, body: body && JSON.stringify(body) });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json().catch(() => (res.ok ? Promise.reject(new Error("empty")) : {})); // gói rỗng là lỗi mạng, không phải dữ liệu
   if (!res.ok) throw new Error(data.error || res.statusText);
   setQuests(data);
   return data;

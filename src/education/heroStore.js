@@ -11,7 +11,7 @@ export const useHero = () => useSyncExternalStore(subscribe, () => state, () => 
 
 export async function heroApi(path, body) {
   const res = await fetch(`${API_BASE}/practice/heroes${path}`, { method: body ? "POST" : "GET", credentials: "include", headers: body ? { "Content-Type": "application/json" } : undefined, body: body && JSON.stringify(body) });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json().catch(() => (res.ok ? Promise.reject(new Error("empty")) : {})); // gói rỗng là lỗi mạng, không phải dữ liệu
   if (!res.ok) throw new Error(data.error || res.statusText);
   setHero(data.hero || data);
   return data;

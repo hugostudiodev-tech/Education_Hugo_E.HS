@@ -24,7 +24,7 @@ export const openJar = () => { set({ jar: "open" }); loadPlay(); };
 
 async function call(path, body) {
   const res = await fetch(`${API_BASE}${path}`, { method: body ? "POST" : "GET", credentials: "include", headers: body ? { "Content-Type": "application/json" } : undefined, body: body && JSON.stringify(body) });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json().catch(() => (res.ok ? Promise.reject(new Error("empty")) : {})); // gói rỗng là lỗi mạng, không phải dữ liệu
   if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { code: data.code });
   return data;
 }

@@ -27,7 +27,7 @@ async function api(path, body) {
     headers: body ? { "Content-Type": "application/json" } : undefined,
     body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json().catch(() => (res.ok ? Promise.reject(new Error("empty")) : {})); // gói rỗng là lỗi mạng, không phải dữ liệu
   if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { code: data.code });
   return data;
 }
@@ -39,7 +39,7 @@ async function api(path, body) {
 export default function EduPractice({ learner, onLearnerUpdate }) {
   const { t, lang } = useEduText();
   const navigate = useNavigate();
-  const [data, setData] = useState(() => readCache("practice"));
+  const [data, setData] = useState(() => { const had = readCache("practice"); return had?.challenges && had.reviews ? had : null; });
   const [failed, setFailed] = useState(false);
   const [social, setSocial] = useState(() => readCache("social"));
   const all = Array.isArray(social?.friends) ? social.friends : [], friends = all.filter((f) => !f.me), me = all.find((f) => f.me) || null;
