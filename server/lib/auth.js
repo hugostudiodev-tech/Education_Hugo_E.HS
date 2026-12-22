@@ -85,6 +85,9 @@ export function initAuth() {
   auth = betterAuth({
     ...shared,
     appName: 'Hugo Lab',
+    // Web gọi qua proxy Vercel nên nhiều người chung một IP; mức mặc định (3 lượt đăng nhập/10 giây/IP) chặn cả nhóm.
+    // Không có mật khẩu để dò (Google, Discord, passkey tự xác minh) nên nới rộng là an toàn. Admin giữ mức chặt.
+    rateLimit: { ...shared.rateLimit, max: 1200, customRules: { '/sign-in/*': { window: 60, max: 300 }, '/callback/*': { window: 60, max: 300 }, '/oauth2/*': { window: 60, max: 300 }, '/passkey/*': { window: 60, max: 300 } } },
     session: { expiresIn: 30 * DAY, updateAge: DAY, cookieCache: { enabled: true, maxAge: 5 * 60 } },
     advanced: advanced('edu'),
     socialProviders: {
