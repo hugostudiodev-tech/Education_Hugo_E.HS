@@ -1,4 +1,4 @@
-// Key đối tác Education Hugo: admin cấp (32 ký tự ngẫu nhiên, gửi thẳng vào mail đối
+// Key đối tác Hugo Lab: admin cấp (32 ký tự ngẫu nhiên, gửi thẳng vào mail đối
 // tác, có hạn), thư viện education-hugo-react gửi kèm mỗi yêu cầu qua header
 // X-Edu-Partner-Key. Key hợp lệ = mở toàn bộ nội dung bài, không cần tài khoản.
 import crypto from 'crypto';
@@ -44,13 +44,13 @@ export async function issuePartnerKey({ email, days = 30, origins, note = '', ad
   const until = expiresAt.toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const body = [
     'Chào bạn,',
-    `Education Hugo cấp cho bạn một key đối tác để dùng thư viện Education Hugo. Key có hiệu lực ${span} ngày, tới hết ngày ${until}.`,
+    `Hugo Lab cấp cho bạn một key đối tác để dùng thư viện Hugo Lab. Key có hiệu lực ${span} ngày, tới hết ngày ${until}.`,
     `<div style="font:700 18px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:14px 16px;border-radius:12px;background:#f1f5f9;word-break:break-all;">${key}</div>`,
     `Mở ${EDU_ORIGIN}/developers, nhập key ở mục "Nhập key đối tác" để xem lệnh cài đặt và hướng dẫn. Không chia sẻ key này: mỗi lượt dùng đều được ghi nhận, và key có thể bị thu hồi bất cứ lúc nào.`,
     `Key chỉ chạy trên: ${doc.origins.join(', ')}. Quy định đối tác: ${EDU_ORIGIN}/partners`,
   ].filter(Boolean).join('<br><br>');
   // Key chỉ tồn tại trong thư: gửi không được (hoặc chỉ mô phỏng vì thiếu RESEND_API_KEY) thì huỷ key, báo admin.
-  const sent = await sendMail(to, 'Key đối tác Education Hugo', `<div style="font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#3c3c3c;max-width:520px;margin:0 auto;padding:24px"><p style="font-size:22px;font-weight:800;color:#afafaf;margin:0 0 18px">Education Hugo</p>${body}<p style="margin-top:28px;color:#afafaf;font-size:13px">Education Hugo · Hugo Studio</p></div>`).catch(() => null);
+  const sent = await sendMail(to, 'Key đối tác Hugo Lab', `<div style="font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#3c3c3c;max-width:520px;margin:0 auto;padding:24px"><p style="font-size:22px;font-weight:800;color:#afafaf;margin:0 0 18px">Hugo Lab</p>${body}<p style="margin-top:28px;color:#afafaf;font-size:13px">Hugo Lab · Hugo Studio</p></div>`).catch(() => null);
   if (!sent || sent.simulated) {
     await EduPartnerKey.deleteOne({ _id: doc._id });
     throw Object.assign(new Error('Chưa gửi được mail (kiểm RESEND_API_KEY trên Render). Key chưa được cấp.'), { status: 503 });

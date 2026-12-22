@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Câu JOIN tính tiền đơn bạn viết đi viết lại từ chặng 3. **View** lưu nó thành một \"bảng ảo\". **Trigger** cho DBMS tự làm việc khi có ghi — ví dụ ghi nhật ký mỗi lần đổi giá.",
     },
     {

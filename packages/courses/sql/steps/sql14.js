@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Đến giờ bạn chỉ thấy `item_id = 2` — chưa thấy tên món, chưa tính được tiền. Dữ liệu nằm ở **nhiều bảng** (step 2). JOIN ghép chúng lại theo khoá ngoại: dòng đơn + món = tên và giá; nhân số ly là ra **doanh thu**.",
     },
     {

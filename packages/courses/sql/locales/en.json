@@ -5,7 +5,7 @@
     "slides": [
       {
         "title": "Welcome to the SQL course",
-        "body": "In this 40 step, you will build the database for **Hạt**, a café with a menu, regular customers, orders and branches. You'll go from a handwritten notebook to a reporting system that uses **advanced queries**: recursive CTE, window functions, query plans, JSON and full-text search.\n\nEach step follows the same sequence: **introduction → illustration → research → brainstorming → core concepts → applying it to Hạt → quiz**. To pass a step, your final quiz score must be at least **60%**."
+        "body": "In this 40 step, you will build the database for **Hạt**, a café with a menu, regular customers, orders and branches. You'll go from a handwritten notebook to a reporting system that uses **advanced queries**: recursive CTE, window functions, query plans, JSON and full-text search.\n\nEach lesson takes a few minutes: **look → try → play**. A short quiz closes the step; **60%** gets you through."
       },
       {
         "title": "Course map",
@@ -4782,7 +4782,7 @@
       },
       {
         "title": "Congratulations on completing the course",
-        "body": "You have gone from a handwritten notebook to reports built with CTE, window functions, indexes and full-text search, exactly the path a Data Analyst or Backend Developer needs.\n\n**Next steps:**\n- Practice on a free PostgreSQL (Supabase, Neon).\n- Read *Use The Index, Luke* (Winand) to go deeper into performance.\n- Unlock **Web Programming** to connect SQL to a real application.\n\nEducation Hugo will stay with you through every lesson ahead."
+        "body": "You have gone from a handwritten notebook to reports built with CTE, window functions, indexes and full-text search, exactly the path a Data Analyst or Backend Developer needs.\n\n**Next steps:**\n- Practice on a free PostgreSQL (Supabase, Neon).\n- Read *Use The Index, Luke* (Winand) to go deeper into performance.\n- Unlock **Web Programming** to connect SQL to a real application.\n\nHugo Lab will stay with you through every lesson ahead."
       }
     ],
     "quiz": [

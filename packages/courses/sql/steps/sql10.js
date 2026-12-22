@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Nhớ step 2: bảng **không có thứ tự**. Muốn "món đắt nhất", "đơn mới nhất", "trang 2 của thực đơn" — bạn phải nói rõ bằng:
 
 - ORDER BY (tăng/giảm, nhiều cột, NULLS FIRST/LAST).

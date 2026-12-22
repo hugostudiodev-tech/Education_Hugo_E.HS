@@ -16,7 +16,7 @@ Ba tính năng cuối của chặng 5:
 - **Nhắc tên** (\`@lan.code\`) — nối trực tiếp tới một người.
 - **Thông báo** — báo cho người dùng khi có người trả lời, thích, theo dõi, hoặc nhắc tới họ.
 
-Đây cũng là nơi dùng thật sự **giao dịch** (đã học ở step 10–11) và kỹ thuật **biến văn bản thành liên kết an toàn**.`,
+Đây cũng là nơi dùng thật sự **giao dịch** (đã gặp ở step 10–11) và kỹ thuật **biến văn bản thành liên kết an toàn**.`,
     },
     {
       section: "intro",
@@ -431,7 +431,7 @@ require view('header');
     {
       section: "apply",
       title: "Nghiệm thu chặng 5",
-      body: `**Mã nguồn chặng 5 (hoàn thiện):** [tải nhip-chang5-hoan-thien.zip](/downloads/coding/nhip-chang5-hoan-thien.zip) — giải nén để đối chiếu với bài của bạn (code và giáo trình đồng bộ).\n\nNhịp đạt chuẩn "đáng dùng" khi:
+      body: `**Mã nguồn chặng 5 (hoàn thiện):** [tải nhip-chang5-hoan-thien.zip](/downloads/coding/nhip-chang5-hoan-thien.zip) — giải nén để đối chiếu với bài của bạn (code và bài viết đồng bộ).\n\nNhịp đạt chuẩn "đáng dùng" khi:
 
 - [ ] Hashtag lưu nhiều–nhiều; \`/tag/{tag}\` đúng; thẻ có dấu chạy được.
 - [ ] Nhắc tên \`@user\` tạo thông báo cho người có thật.
@@ -447,7 +447,7 @@ require view('header');
     { q: "Hashtag (một bài nhiều thẻ, một thẻ nhiều bài) được lưu thế nào?", o: ["Một cột tags kiểu chuỗi", "Hai bảng tags + post_tags (nhiều–nhiều)", "Một tệp JSON", "Trong cột body"], a: 1, why: "Nhiều–nhiều cần bảng nối, như likes ở step 9." },
     { q: "Thứ tự đúng để biến @user thành liên kết mà không mở lỗ hổng XSS?", o: ["Nối link trước, thoát sau", "Thoát HTML trước, rồi nối link trên chuỗi đã thoát", "Không cần thoát", "Chỉ nối link"], a: 1, why: "Sau khi thoát không còn HTML sống; chỉ thêm đúng các <a> ta kiểm soát." },
     { kind: "truefalse", q: "Nên gửi thông báo khi người dùng tự thích bài của chính mình.", a: false, why: "Kiểm user_id === actor_id thì bỏ qua." },
-    { kind: "output", q: "Body là 'học #PHP và #php nhé'. extract_tags trả về gì?", code: "extract_tags('học #PHP và #php nhé')", o: ["Giữ cả hai: PHP và php", "Chỉ một thẻ: php", "Giữ nguyên chữ hoa: PHP", "Không thẻ nào"], a: 1, why: "Hạ chữ thường rồi array_unique → chỉ còn 'php'." },
+    { kind: "output", q: "Body là 'mê #PHP và #php nhé'. extract_tags trả về gì?", code: "extract_tags('mê #PHP và #php nhé')", o: ["Giữ cả hai: PHP và php", "Chỉ một thẻ: php", "Giữ nguyên chữ hoa: PHP", "Không thẻ nào"], a: 1, why: "Hạ chữ thường rồi array_unique → chỉ còn 'php'." },
     { q: "Vì sao dùng cờ u và \\p{L} trong regex hashtag?", o: ["Cho nhanh", "Để bắt được chữ có dấu như #bảomật (Unicode)", "Bắt buộc của PHP", "Để chống XSS"], a: 1, why: "\\p{L} khớp mọi chữ cái Unicode; cờ u bật chế độ UTF-8." },
     { kind: "multi", q: "Sự kiện nào tạo thông báo trong Nhịp?", o: ["Có người trả lời bài của bạn", "Có người thích bài của bạn", "Có người theo dõi bạn", "Bạn tự xem bài mình"], a: [0, 1, 2], why: "Nhắc tên cũng tạo; tự xem thì không." },
     { q: "Vì sao tạo bài + gắn thẻ + gửi thông báo nên nằm trong một giao dịch?", o: ["Cho nhanh", "Một bước lỗi thì huỷ tất cả, không để lại bài thiếu thẻ/thông báo dở", "MySQL bắt buộc", "Để dùng chỉ mục"], a: 1, why: "Giao dịch bảo đảm trọn vẹn (Atomicity)." },

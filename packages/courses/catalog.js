@@ -16,7 +16,7 @@ export const CATALOG = [
       en: "Build the Nhịp social network yourself: HTML, CSS, JavaScript, PHP, MySQL, security and a real deployment.",
       zh: "亲手打造 Nhịp 社交网络：HTML、CSS、JavaScript、PHP、MySQL、安全与真实部署。",
     },
-    keywords: "học lập trình web miễn phí, học HTML CSS JavaScript, học PHP MySQL, khoá học lập trình cho người mới",
+    keywords: "khám phá lập trình web miễn phí, HTML CSS JavaScript, PHP MySQL, góc chia sẻ lập trình cho người mới",
   },
   {
     id: "sql", cast: 6, hours: 50, stages: sql.STAGES, outline: sql.OUTLINE,
@@ -27,7 +27,7 @@ export const CATALOG = [
       en: "From your first SELECT to CTEs, window functions, indexes and full-text search — real SQL right in your browser.",
       zh: "从第一条 SELECT 到 CTE、窗口函数、索引和全文搜索——直接在浏览器中运行真实 SQL。",
     },
-    keywords: "học SQL miễn phí, học SQL cho người mới, khoá học SQL, học cơ sở dữ liệu, SQLite, window function, CTE, JOIN, GROUP BY, chỉ mục SQL",
+    keywords: "SQL miễn phí, SQL cho người mới, hành trình SQL, cơ sở dữ liệu, SQLite, window function, CTE, JOIN, GROUP BY, chỉ mục SQL",
   },
   {
     id: "python", cast: 5, hours: 40, stages: python.STAGES, outline: python.OUTLINE,
@@ -38,7 +38,7 @@ export const CATALOG = [
       en: "From your first print to classes and algorithms — build a class organiser, running Python right in your browser.",
       zh: "从第一行 print 到类与算法——打造班级小助手，直接在浏览器中运行 Python。",
     },
-    keywords: "học Python miễn phí, Python cơ bản, học lập trình Python, Tin học 10 Python, Tin học 11 Python, ôn thi học sinh giỏi tin học",
+    keywords: "Python miễn phí, Python cơ bản, khám phá lập trình Python, Tin 10 Python, Tin 11 Python, ôn thi sinh giỏi tin học",
   },
   {
     id: "python-advanced", cast: 5, hours: 32, stages: pythonAdvanced.STAGES, outline: pythonAdvanced.OUTLINE,
@@ -52,7 +52,7 @@ export const CATALOG = [
       en: "Build LabLog in 40 hands-on steps: take research data from CSV through SQLite and an API to a reproducible report.",
       zh: "通过 40 个实践步骤构建 LabLog：将研究数据从 CSV 经由 SQLite 和 API 转化为可复现报告。",
     },
-    keywords: "Python nâng cao, Python nghiên cứu dữ liệu, Python SQLite API, khoá học Python cơ sở dữ liệu, FastAPI cho học sinh sinh viên",
+    keywords: "Python nâng cao, Python nghiên cứu dữ liệu, Python SQLite API, hành trình Python cơ sở dữ liệu, FastAPI cho sinh viên",
   },
 ];
 

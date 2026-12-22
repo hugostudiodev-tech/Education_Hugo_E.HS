@@ -11,10 +11,10 @@ import { useEduText } from "../../../education/eduText";
 const MOODS = ["learn", "practice", "exam", "correct", "wrong", "done"];
 
 // Ảnh dựng sẵn bằng DiceBear: scripts/generate-coder-buddy.mjs.
-// Education Hugo dùng bộ nhân vật clay màu tươi; Hugo Studio giữ Hugo avataaars.
+// Hugo Lab dùng bộ nhân vật clay màu tươi; Hugo Studio giữ Hugo avataaars.
 // Cả hai dựng sẵn bằng scripts/generate-mascots.mjs.
 const ART_DIR = "/edu";
-const avatarFor = (mood) => `${ART_DIR}/buddy-${MOODS.includes(mood) ? mood : "learn"}.svg`;
+const avatarFor = (mood) => `${ART_DIR}/buddy-${MOODS.includes(mood) ? mood : "learn"}.webp`;
 
 export default function LessonBuddy({ mood = "learn", size = "sm", seed = 0 }) {
   const { t } = useEduText();

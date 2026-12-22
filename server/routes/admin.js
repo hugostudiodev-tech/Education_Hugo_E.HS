@@ -1,4 +1,4 @@
-// /api/admin — trang quản trị riêng của Education Hugo. Chỉ email trong ADMIN_EMAILS.
+// /api/admin — trang quản trị riêng của Hugo Lab. Chỉ email trong ADMIN_EMAILS.
 // Mọi thao tác ghi đều để lại một dòng AdminLog.
 import express from 'express';
 import mongoose from 'mongoose';
@@ -77,7 +77,7 @@ function progressOf(l) {
   });
 }
 const emailOf = (req) => String(req.params.email).toLowerCase();
-const mustExist = async (email) => { if (!(await Learner.exists({ email }))) throw fail(404, 'NOT_FOUND', 'Không có người học này.'); };
+const mustExist = async (email) => { if (!(await Learner.exists({ email }))) throw fail(404, 'NOT_FOUND', 'Không có người dùng này.'); };
 
 router.get('/learners', handle(async (req) => {
   const q = String(req.query.q || '').trim().slice(0, 80);
@@ -180,7 +180,7 @@ router.get('/duplicates', handle(async () => {
 router.get('/learners/:email', handle(async (req) => {
   const email = emailOf(req);
   const learner = await Learner.findOne({ email }).lean();
-  if (!learner) throw fail(404, 'NOT_FOUND', 'Không có người học này.');
+  if (!learner) throw fail(404, 'NOT_FOUND', 'Không có người dùng này.');
   const { day } = vnClock();
   const [gems, receipts, reports, activity] = await Promise.all([
     GemTxn.find({ email }).sort({ createdAt: -1 }).limit(50).lean(),
@@ -203,7 +203,7 @@ router.get('/learners/:email', handle(async (req) => {
 router.get('/learners/:email/private', fresh, handle(async (req) => {
   const email = emailOf(req);
   const l = await Learner.findOne({ email }).select('profile consent').lean();
-  if (!l) throw fail(404, 'NOT_FOUND', 'Không có người học này.');
+  if (!l) throw fail(404, 'NOT_FOUND', 'Không có người dùng này.');
   await log(req, 'private_view', email);
   return Object.fromEntries(PRIVATE.map(([a, b]) => [b, l[a]?.[b] || null]));
 }));

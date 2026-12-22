@@ -1,4 +1,4 @@
-// Phiên người học Education Hugo. Phiên thật là cookie HttpOnly của Better Auth (máy chủ
+// Phiên người học Hugo Lab. Phiên thật là cookie HttpOnly của Better Auth (máy chủ
 // riêng, server/lib/auth.js); localStorage chỉ giữ tên + email để vẽ giao diện ngay.
 // Cách đăng nhập: Google (ID token), passkey, và OAuth chuyển trang (Discord, Facebook, Hugo Studio).
 import { API_BASE } from "../../../config/apiBase";

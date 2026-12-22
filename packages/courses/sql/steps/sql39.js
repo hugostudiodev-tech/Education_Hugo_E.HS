@@ -8,8 +8,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: "Khoảng 90% những gì bạn học **giống hệt** ở mọi DBMS: SELECT, JOIN, GROUP BY, CTE, window function. 10% còn lại là \"phương ngữ\". Step này là bảng tra để bạn sang PostgreSQL (Supabase, Neon) hay MySQL không bỡ ngỡ.",
+      title: "Trong step này có gì",
+      body: "Khoảng 90% những gì bạn đã gặp **giống hệt** ở mọi DBMS: SELECT, JOIN, GROUP BY, CTE, window function. 10% còn lại là \"phương ngữ\". Step này là bảng tra để bạn sang PostgreSQL (Supabase, Neon) hay MySQL không bỡ ngỡ.",
     },
     {
       section: "visual",
@@ -83,7 +83,7 @@ GROUP BY gio;
   quiz: [
     { kind: "match", q: "Nối việc với cú pháp PostgreSQL.", pairs: [["Gộp thành chuỗi", "string_agg"], ["Không phân biệt hoa thường", "ILIKE"], ["Tham số", "$1"]], why: "Phương ngữ PostgreSQL." },
     { q: "UPSERT trong MySQL viết thế nào?", o: ["ON CONFLICT", "ON DUPLICATE KEY UPDATE", "MERGE ONLY", "UPSERT INTO"], a: 1, why: "MySQL không có ON CONFLICT." },
-    { kind: "truefalse", q: "CTE và window function học ở SQLite dùng gần như nguyên vẹn trên PostgreSQL.", a: true, why: "Đều là chuẩn SQL." },
+    { kind: "truefalse", q: "CTE và window function thử ở SQLite dùng gần như nguyên vẹn trên PostgreSQL.", a: true, why: "Đều là chuẩn SQL." },
     { q: "Kiểu ngày giờ có múi giờ khuyên dùng ở PostgreSQL?", o: ["text", "timestamptz", "date", "integer"], a: 1, why: "Lưu theo UTC, hiển thị theo múi giờ phiên." },
   ],
 };

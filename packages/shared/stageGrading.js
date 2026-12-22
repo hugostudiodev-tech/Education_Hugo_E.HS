@@ -22,7 +22,7 @@ const GRADE_BANDS = Object.freeze([
   { min: 80, id: "great", label: "Giỏi", note: "Vững kiến thức, chỉ còn vài chỗ nhỏ." },
   { min: 70, id: "good", label: "Khá", note: "Đủ dùng, nên ôn lại phần còn yếu." },
   { min: 60, id: "pass", label: "Đạt", note: "Qua chặng, nhưng nền chưa chắc." },
-  { min: 0, id: "none", label: "Chưa đạt", note: "Cần học lại trước khi đi tiếp." },
+  { min: 0, id: "none", label: "Chưa đạt", note: "Cần xem lại trước khi đi tiếp." },
 ]);
 
 const WEIGHTS = Object.freeze({ exam: 0.7, completion: 0.2, persistence: 0.1 });

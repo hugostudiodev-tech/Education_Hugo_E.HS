@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Chọn sai kiểu là lỗi "âm thầm": dữ liệu vẫn lưu được, nhưng phép tính, phép so sánh và sắp xếp ra kết quả sai.
 
 - Năm lớp lưu trữ của SQLite.
@@ -29,7 +29,7 @@ Xong step này là xong **chặng 1**.`,
       title: "Kiểu động của SQLite",
       body: `Khác phần lớn DBMS, SQLite gắn kiểu vào **giá trị**, không phải vào cột: cột khai \`INTEGER\` vẫn có thể chứa chữ. Khai báo kiểu của cột chỉ là **ái lực kiểu** (type affinity) — SQLite cố chuyển giá trị về kiểu đó nếu được.
 
-Từ bản 3.37 (2021), bảng khai \`STRICT\` bắt kiểu chặt như các DBMS khác. Khoá học dùng kiểu khai báo rõ ràng và ràng buộc CHECK để có hành vi giống PostgreSQL.
+Từ bản 3.37 (2021), bảng khai \`STRICT\` bắt kiểu chặt như các DBMS khác. Hành trình dùng kiểu khai báo rõ ràng và ràng buộc CHECK để có hành vi giống PostgreSQL.
 
 > SQLite (2025) *Datatypes In SQLite*. Available at: https://sqlite.org/datatype3.html (public domain).`,
     },
@@ -38,7 +38,7 @@ Từ bản 3.37 (2021), bảng khai \`STRICT\` bắt kiểu chặt như các DBM
       title: "Tiền không bao giờ dùng số thực",
       body: `Số thực (dấu phẩy động theo chuẩn IEEE 754) không biểu diễn chính xác được 0.1. Cộng 0.1 + 0.2 ra 0.30000000000000004. Với tiền, sai một đồng là sai sổ sách.
 
-Hai cách chuẩn: lưu **số nguyên theo đơn vị nhỏ nhất** (đồng, xu) — cách khoá học dùng — hoặc kiểu **DECIMAL/NUMERIC** chính xác ở PostgreSQL.
+Hai cách chuẩn: lưu **số nguyên theo đơn vị nhỏ nhất** (đồng, xu) — cách dùng ở đây — hoặc kiểu **DECIMAL/NUMERIC** chính xác ở PostgreSQL.
 
 > Goldberg, D. (1991) 'What every computer scientist should know about floating-point arithmetic', *ACM Computing Surveys*, 23(1), pp. 5–48.`,
     },

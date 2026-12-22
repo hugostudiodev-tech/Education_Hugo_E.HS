@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Bước cuối chặng 2: biến dữ liệu thô thành thứ người dùng đọc được.
 
 - **CASE**: phân loại "rẻ / vừa / cao".
@@ -73,7 +73,7 @@ Thứ tự WHEN quan trọng: kiểm "dưới 30" trước "dưới 40", nếu k
     {
       section: "core",
       title: "Dự án chặng 2: trang thực đơn",
-      body: `Ghép mọi thứ đã học: lọc theo từ khoá **và** khoảng giá, nhãn bằng CASE, sắp theo loại tự định nghĩa rồi giá, phân trang.
+      body: `Ghép mọi thứ đã gặp: lọc theo từ khoá **và** khoảng giá, nhãn bằng CASE, sắp theo loại tự định nghĩa rồi giá, phân trang.
 
 Đổi \`'%a%'\` và các con số để thấy truy vấn phản ứng thế nào — đây chính là câu SQL đứng sau ô tìm kiếm của một app gọi món.`,
       sql: { query: "SELECT name,\n  printf('%,d đ', price) AS gia,\n  CASE WHEN price < 30000 THEN 'rẻ' WHEN price < 40000 THEN 'vừa' ELSE 'cao' END AS nhan\nFROM menu_items\nWHERE lower(name) LIKE '%a%'\n  AND price BETWEEN 20000 AND 40000\nORDER BY CASE category WHEN 'coffee' THEN 1 WHEN 'tea' THEN 2 ELSE 3 END, price, id\nLIMIT 10 OFFSET 0;" },

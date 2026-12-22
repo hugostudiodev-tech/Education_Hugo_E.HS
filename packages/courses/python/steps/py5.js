@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Lỗi không đáng sợ: đó là Python **chỉ đường** cho bạn.
 - Đọc một thông báo lỗi: **dòng nào, loại gì, vì sao**.
 - Năm lỗi người mới gặp nhiều nhất.

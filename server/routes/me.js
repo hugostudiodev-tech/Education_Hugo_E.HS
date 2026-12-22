@@ -59,7 +59,7 @@ router.post('/me/community/claim', limit(10), handle(async (req) => {
   const { balance } = await addGems(req.email, COMMUNITY_REWARD, 'community_join', { note: 'Tham gia cộng đồng', refId: 'community-join' });
   return { success: true, claimed: true, amount: COMMUNITY_REWARD, balance };
 }));
-// Xoá tài khoản Education Hugo: xoá hết dữ liệu học, không khôi phục được.
+// Xoá tài khoản Hugo Lab: xoá hết dữ liệu học, không khôi phục được.
 router.delete('/me', limit(3), handle(async (req) => {
   if (req.body?.confirm !== 'DELETE') throw fail(400, 'CONFIRM_REQUIRED', 'Thiếu xác nhận xoá.');
   await eraseLearner(req.email);

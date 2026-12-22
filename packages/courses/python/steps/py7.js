@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Thứ tự ưu tiên: \`**\` → \`* / // %\` → \`+ -\`.
 - Dùng **ngoặc tròn** để viết đúng ý.
 - **round()** — làm tròn điểm.

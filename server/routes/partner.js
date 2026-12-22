@@ -8,7 +8,7 @@ import { stampedZodiac } from '../services/zodiac.js';
 
 const router = express.Router();
 router.post('/verify', limit(20, 10 * 60_000), handle(async (req) => {
-  // Trang /developers nằm trên tên miền Education Hugo, không phải tên miền của đối tác: bỏ qua kiểm tên miền ở đây.
+  // Trang /developers nằm trên tên miền Hugo Lab, không phải tên miền của đối tác: bỏ qua kiểm tên miền ở đây.
   // Bài học (routes/lessons.js) vẫn kiểm tên miền như cũ.
   const origin = ORIGINS.includes(req.get('origin')) ? null : req.get('origin');
   const doc = await verifyPartnerKey(partnerKeyOf(req) || req.body?.key, origin);

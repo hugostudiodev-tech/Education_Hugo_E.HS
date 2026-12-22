@@ -3,7 +3,7 @@ import { asset } from "../../../config/partner";
 import { createPortal } from "react-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCopy, GraduationCap, Image, Library, Lightbulb, MessageSquareWarning, RotateCcw, Sparkles, Target, Volume2, VolumeX, Wrench, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCopy, GraduationCap, Image, Library, Lightbulb, Gamepad2, MessageSquareWarning, RotateCcw, Sparkles, Star, Target, Volume2, VolumeX, Wrench, X, ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { notify } from "../../../lib/notify";
 import { useArcadeSound } from "../../../hooks/useArcadeSound";
@@ -13,6 +13,9 @@ import CodingVisual from "./CodingVisual";
 // SQLite wasm chỉ tải khi slide có ô SQL.
 const SqlPlayground = lazy(() => import("./SqlPlayground"));
 const PyPlayground = lazy(() => import("./PyPlayground"));
+import { BugGame, GapCode, LiveLab, OrderGame, PairsGame, PeekGame, GapGame } from "./LessonGames";
+import { bonusGame, gapOf, splitBites } from "../../../../packages/shared/lessonPlay.js";
+import { playEduSound } from "../../../education/eduSound";
 import "../../../styles/hugoCoderLearning.css";
 import { CODER_STORAGE_KEYS } from "./workspaceUtils";
 import { useEduText } from "../../../education/eduText";
@@ -42,10 +45,14 @@ function readStep(lessonId) {
 }
 
 // `part` = một bài nhỏ của step (packages/courses/coding/lessons.js): phần slide HOẶC trắc nghiệm.
-function buildSteps(course, t, part) {
+function buildSteps(course, t, plan, lesson) {
+  const part = plan?.[lesson] || null;
   if (course.draft) return [];
   const slides = part?.quiz ? [] : part ? part.slides.map((i) => course.slides[i]) : course.slides || [];
   const steps = slides.map((slide) => ({ kind: slide.section, ...slide }));
+  // Mỗi bài nhỏ khép lại bằng một trò chơi dựng từ chính các slide vừa xem.
+  const game = part && !part.quiz && bonusGame(course.slides, plan, lesson, `${course.id}${lesson}`);
+  if (game) steps.push({ kind: "game", title: t("games.title"), game });
   if (part && !part.quiz) return steps;
   (course.quiz || []).forEach((question, index) => {
     steps.push({ kind: "check", index, title: t("player.question", { n: index + 1, total: course.quiz.length }), question });
@@ -69,9 +76,19 @@ const KIND = {
   ideate: { icon: Lightbulb, tone: "#f76b15" },
   core: { icon: BookOpen, tone: "#0a7ea4" },
   apply: { icon: Wrench, tone: "#12a594" },
+  game: { icon: Gamepad2, tone: "#d6409f" },
   check: { icon: Target, tone: "#8e4ec6" },
   result: { icon: GraduationCap, tone: "#c2410c" },
 };
+
+/** Thay khối mã của trò "Lắp mảnh" bằng null, giữ chữ trước và sau. Miếng không chứa khối đó thì để nguyên. */
+const splitGap = (md, gap) => {
+  const block = gap && `~~~${gap.lang}\n${gap.code}\n~~~`;
+  const at = block ? md.indexOf(block) : -1;
+  return at < 0 ? [md] : [md.slice(0, at), null, md.slice(at + block.length)].filter((p) => p === null || p.trim());
+};
+/** Chú thích canh cột bằng dải cách dài thì tràn khỏi màn điện thoại: rút còn hai dấu cách. */
+const tight = (md) => md.replace(/ {3,}(?=\/\/|<!--|\/\*|-- |# )/g, "  ");
 
 /** Ô góp ý — mở từ icon ở góc, gửi thẳng về Telegram của người vận hành. */
 function FeedbackSheet({ course, step, stepIndex, onClose }) {
@@ -167,7 +184,7 @@ function CodeCard({ code, file }) {
  * ngang nhau vì cả hai đều hợp lệ — học tiếp hay dừng ở đây là quyền người học,
  * không phải thứ giao diện nên hối thúc.
  */
-function LessonDone({ course, stepCount, onExit, onNext, lessonLabel, nextLabel }) {
+function LessonDone({ course, stepCount, play, onExit, onNext, lessonLabel, nextLabel }) {
   const { t } = useEduText();
   return (
     <div className="lesson-done">
@@ -181,7 +198,9 @@ function LessonDone({ course, stepCount, onExit, onNext, lessonLabel, nextLabel 
             {Array.from({ length: lessonLabel.total }, (_, i) => <li key={i} className={i < lessonLabel.n ? "is-on" : ""} />)}
           </ol>
         )}
-        <span className="lesson-done-count">{t("player.doneCount", { n: stepCount })}</span>
+        {play?.got.length > 0
+          ? <span className="lesson-done-count is-stars"><Star aria-hidden="true" />{t("games.stars", { n: play.got.length })}{play.best > 1 ? ` · ${t("games.combo", { n: play.best })}` : ""}</span>
+          : <span className="lesson-done-count">{t("player.doneCount", { n: stepCount })}</span>}
       </div>
 
       <div className="lesson-done-actions">
@@ -310,7 +329,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   const slidePart = Boolean(part && !part.quiz);
   const lessonLabel = plan ? { n: lesson + 1, total: plan.length } : null;
   const trackId = plan ? `${course.id}@${lesson}` : course.id;
-  const steps = useMemo(() => buildSteps(course, t, part), [course, lang, part]); // eslint-disable-line react-hooks/exhaustive-deps -- t đổi theo lang
+  const steps = useMemo(() => buildSteps(course, t, plan, lesson), [course, lang, plan, lesson]); // eslint-disable-line react-hooks/exhaustive-deps -- t đổi theo lang
   const [zoomOpen, setZoomOpen] = useState(false);
   const firstCheck = steps.findIndex((step) => step.kind === "check");
   // Câu trả lời không lưu qua lần tải lại, nên quay về giữa bài trắc nghiệm thì
@@ -325,6 +344,10 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   const [done, setDone] = useState(false);
   const [result, setResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  // Sao và chuỗi đúng của lượt chơi này. Mỗi trò tính sao một lần; quay lại chơi nữa không cộng thêm.
+  const [play, setPlay] = useState({ got: [], combo: 0, best: 0 });
+  const [open, setOpen] = useState(1); // số miếng chữ đang hiện
+  const [won, setWon] = useState(false); // trò kết bài đã xong
   // Dùng lại bộ âm của Arcade: tổng hợp bằng Web Audio, không tải tệp nào.
   // Âm thanh tắt được và nhớ lựa chọn trên máy — học ở thư viện, lớp học thì cần im.
   const sound = useArcadeSound();
@@ -342,8 +365,11 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
     setAnswers({});
     setDone(false);
     setResult(null);
+    setPlay({ got: [], combo: 0, best: 0 });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ đặt lại khi đổi step/bài
   }, [trackId]);
+
+  useEffect(() => { setOpen(1); setWon(false); }, [trackId, index]);
 
   // Ghi lại chỗ đang đứng, và step này là step mở gần nhất (bản đồ đọc `lastLesson`).
   useEffect(() => {
@@ -374,6 +400,22 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
   if (!step) return null;
   const last = index >= steps.length - 1;
   const percent = steps.length ? Math.round(((index + 1) / steps.length) * 100) : 0;
+
+  const { bites, sources } = splitBites(step.body || "");
+  const more = open < bites.length;
+  const gap = step.py || step.sql || step.live || step.code ? null : gapOf(step);
+  const score = (right, name) => {
+    if (!muted) playEduSound(right ? "right" : "wrong");
+    const id = `${index}.${name}`;
+    setPlay((p) => {
+      if (!right) return { ...p, combo: 0 };
+      if (p.got.includes(id)) return p;
+      return { got: [...p.got, id], combo: p.combo + 1, best: Math.max(p.best, p.combo + 1) };
+    });
+  };
+  // Có thứ để chạm vào thì nhân vật nhường chỗ.
+  const busy = Boolean(gap || step.kind === "game" || (!more && (step.py || step.sql || step.live)));
+  const cellId = `${course.id}-${step.title}`;
 
   const submitQuiz = async () => {
     setSubmitting(true);
@@ -410,6 +452,11 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
 
   const next = () => {
     sfx("playBeep");
+    if (more) {
+      setOpen(open + 1);
+      requestAnimationFrame(() => [...document.querySelectorAll(".lesson-bite")].at(-1)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+      return;
+    }
     if (slidePart && last) { finishPart(); return; }
     if (step.kind === "result") {
       if (result?.passed) setDone(true);
@@ -447,6 +494,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
         <LessonDone
           course={course}
           stepCount={steps.length}
+          play={slidePart ? play : null}
           onExit={onExit}
           onNext={slidePart ? onNextPart : onNextLesson}
           lessonLabel={lessonLabel}
@@ -479,6 +527,9 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
         <div className="lesson-player-head">
           <span className="lesson-player-badge" aria-hidden="true"><KindIcon /></span>
           <span className="lesson-player-kind">{t(`player.kinds.${KIND[step.kind] ? step.kind : "core"}`)}</span>
+          {slidePart && play.got.length > 0 && (
+            <span key={play.got.length} className="lesson-stars" aria-label={t("games.stars", { n: play.got.length })}><Star aria-hidden="true" />{play.got.length}{play.combo > 1 && <em>x{play.combo}</em>}</span>
+          )}
           {step.title && <h2 className="lesson-player-title">{step.title}</h2>}
         </div>
 
@@ -497,14 +548,29 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
 
           {step.body && (
             <div className="lesson-player-prose">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{step.body}</ReactMarkdown>
+              {bites.slice(0, open).map((bite, i) => (
+                <div key={i} className="lesson-bite">
+                  {splitGap(bite, gap).map((piece, k) => (piece === null
+                    ? <GapCode key="gap" gap={gap} onScore={score} />
+                    : <ReactMarkdown key={k} remarkPlugins={[remarkGfm]}>{tight(piece)}</ReactMarkdown>))}
+                </div>
+              ))}
+              {sources && !more && (
+                <details className="lesson-source"><summary>{t("player.source")}</summary><ReactMarkdown remarkPlugins={[remarkGfm]}>{sources}</ReactMarkdown></details>
+              )}
             </div>
           )}
 
-          {step.code && <CodeCard code={step.code.content} file={step.code.file} />}
+          {!more && step.code && <CodeCard code={step.code.content} file={step.code.file} />}
 
-          {step.sql && <Suspense fallback={null}><SqlPlayground key={`${course.id}-${step.title}`} id={`${course.id}-${step.title}`} {...step.sql} /></Suspense>}
-          {step.py && <Suspense fallback={null}><PyPlayground key={`${course.id}-${step.title}`} id={`${course.id}-${step.title}`} {...step.py} /></Suspense>}
+          {!more && step.sql && <Suspense fallback={null}><SqlPlayground key={cellId} id={cellId} {...step.sql} onScore={score} /></Suspense>}
+          {!more && step.py && <Suspense fallback={null}><PyPlayground key={cellId} id={cellId} {...step.py} onScore={score} /></Suspense>}
+          {!more && step.live && <LiveLab key={cellId} id={cellId} live={step.live} onScore={score} />}
+
+          {step.kind === "game" && (() => {
+            const Game = { order: OrderGame, bug: BugGame, pairs: PairsGame, peek: PeekGame, gap: GapGame }[step.game.game];
+            return <Game key={trackId} game={step.game} seed={trackId} onScore={score} onDone={() => { setWon(true); if (!muted) playEduSound("success"); }} />;
+          })()}
 
           {step.kind === "check" && (
             <QuizQuestion
@@ -526,7 +592,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
           )}
         </div>
 
-        <LessonBuddy mood={STEP_MOOD[step.kind] || "learn"} seed={index} />
+        {!busy && <LessonBuddy mood={STEP_MOOD[step.kind] || "learn"} seed={index} />}
       </main>
 
       {!(step.kind === "result" && result && !result.passed) && (
@@ -540,7 +606,7 @@ export default function LessonPlayer({ course, onExit, onSubmitQuiz, onNextLesso
           <button type="button" onClick={next} disabled={!ready}>
             {step.kind === "result"
               ? (result?.passed ? t("player.finish") : t("player.resubmit"))
-              : steps[index + 1]?.kind === "result" ? t("player.submit") : step.kind === "check" ? t("player.nextQuestion") : slidePart && last ? t("player.finishPart") : t("player.continue")}
+              : steps[index + 1]?.kind === "result" ? t("player.submit") : step.kind === "check" ? t("player.nextQuestion") : more ? t("player.more") : step.kind === "game" && !won ? t("games.skip") : slidePart && last ? t("player.finishPart") : t("player.continue")}
             {step.kind === "check" ? <Check aria-hidden="true" /> : <ArrowRight aria-hidden="true" />}
           </button>
         </footer>

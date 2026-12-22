@@ -34,7 +34,7 @@ Dùng lại mọi thứ của chặng: toán tử, ngoặc, round(), f-string.`,
 
 x̄ = (w₁x₁ + w₂x₂ + … + wₙxₙ) / (w₁ + w₂ + … + wₙ)
 
-Khi mọi trọng số bằng nhau, hai cách cho cùng kết quả. Cách tính này dùng cả trong điểm GPA đại học (trọng số = số tín chỉ). Ví dụ trong khóa là **quy ước giả định để học công thức**, không phải quy chế điểm áp dụng cho mọi trường.
+Khi mọi trọng số bằng nhau, hai cách cho cùng kết quả. Cách tính này dùng cả trong điểm GPA đại học (trọng số = số tín chỉ). Ví dụ trong khóa là **quy ước giả định để thử công thức**, không phải quy chế điểm áp dụng cho mọi trường.
 
 > OpenStax (2023) *Introductory Statistics 2e: Measures of the Center of the Data*. Available at: https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data`,
     },
@@ -105,7 +105,7 @@ Gợi ý toán: 8.0 × 7 = tx1 + tx2 + gk×2 + ck×3 → giải ra ck. Với 8, 
     { kind: "bug", q: "Dòng nào sai?", lines: ["tu = tx * 1 + gk * 2 + ck * 3", "mau = 1 + 2 + 3", "tb = tu / mau", "tb = tu + mau / 2"], a: 3, why: "Công thức thừa, sai ưu tiên và sai ý." },
     { q: "57 / 7 làm tròn 1 chữ số là?", o: ["8.1", "8.2", "8.0", "8.14"], a: 0, why: "8.142… → 8.1." },
     { kind: "order", q: "Xếp các bước làm dự án.", items: ["Tính tay một ví dụ", "Viết code", "Chạy và so với ví dụ", "Sửa nếu lệch"], a: [0, 1, 2, 3], why: "Có đáp án trước để kiểm tra." },
-    { q: "GPA đại học thường dùng trọng số là gì?", o: ["Số tín chỉ", "Số buổi học", "Tuổi giảng viên", "Số trang giáo trình"], a: 0, why: "Môn nhiều tín chỉ nặng hơn." },
+    { q: "GPA đại học thường dùng trọng số là gì?", o: ["Số tín chỉ", "Số buổi học", "Tuổi giảng viên", "Số trang sách"], a: 0, why: "Môn nhiều tín chỉ nặng hơn." },
     { kind: "multi", q: "Kiến thức nào của chặng 2 dùng trong dự án?", o: ["Toán tử và ngoặc", "round / định dạng :.1f", "f-string", "Vòng lặp for"], a: [0, 1, 2], why: "Vòng lặp là chặng 4." },
     { q: "Muốn ĐTB ≥ 8 với tổng hệ số 7, tổng (điểm × hệ số) phải ít nhất?", o: ["8", "56", "7", "64"], a: 1, why: "8 × 7 = 56." },
     { kind: "truefalse", q: "Chương trình chạy không lỗi nghĩa là công thức đúng.", a: false, why: "Lỗi logic chỉ lộ khi so với ví dụ tính tay." },

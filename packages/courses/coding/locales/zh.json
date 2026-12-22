@@ -5,7 +5,7 @@
     "slides": [
       {
         "title": "欢迎来到 Coding",
-        "body": "在这 26 个步骤中，你将亲手打造 **Nhịp** ——一个可以发布短文并拥有个人主页的社交网络——从一个空白的 HTML 文件开始，一路做到可以在互联网上真正运行的 PHP + MySQL 产品。\n\n每个步骤都遵循同一流程：**导入 → 演示 → 学习理论 → 构思 → 核心知识 → 应用到 Nhịp → 测验**。要通过本步骤，最后的测验须达到 **60% 及以上**。"
+        "body": "在这 26 个步骤中，你将亲手打造 **Nhịp** ——一个可以发布短文并拥有个人主页的社交网络——从一个空白的 HTML 文件开始，一路做到可以在互联网上真正运行的 PHP + MySQL 产品。\n\n每课只要几分钟：**看 → 试 → 玩**。每个步骤最后有几道小题，答对 **60%** 就能过关。"
       },
       {
         "title": "本步骤讲什么",
@@ -65,7 +65,7 @@
       },
       {
         "title": "循环：重复执行多次",
-        "body": "信息流有 3 条帖子，就要打印 3 次。不要手写 3 行——用循环：\n\n~~~js\nconst posts = [\"Chào cả nhà\", \"Hôm nay học HTML\", \"Ai học Coding không?\"];\nfor (const post of posts) {\n  console.log(post);\n}\n~~~\n\n`for...of` 会逐个遍历列表中的**每个元素**。无论 3 条还是 3.000 条帖子，代码始终只有三行。"
+        "body": "信息流有 3 条帖子，就要打印 3 次。不要手写 3 行——用循环：\n\n~~~js\nconst posts = [\"Chào cả nhà\", \"Hôm nay mò HTML\", \"Ai viết code không?\"];\nfor (const post of posts) {\n  console.log(post);\n}\n~~~\n\n`for...of` 会逐个遍历列表中的**每个元素**。无论 3 条还是 3.000 条帖子，代码始终只有三行。"
       },
       {
         "title": "函数：为一件事命名",
@@ -801,7 +801,7 @@
       },
       {
         "title": "字符串与模板字面量",
-        "body": "~~~js\nconst name = \"Lan\";\nconst text = \"  Học Coding vui lắm  \";\n\ntext.trim()                 // \"Học Coding vui lắm\"\ntext.includes(\"Coding\")     // true\ntext.trim().slice(0, 7)     // \"Học Cod\"\ntext.toUpperCase()          // \"  HỌC CODING VUI LẮM  \"\n`Xin chào ${name}!`        // \"Xin chào Lan!\"\n~~~\n\n模板字符串（反引号）可以用 `${...}` 嵌入表达式，并且能够跨多行书写，比使用 `+` 拼接字符串更简洁。"
+        "body": "~~~js\nconst name = \"Lan\";\nconst text = \"  Vọc Coding vui lắm  \";\n\ntext.trim()                 // \"Vọc Coding vui lắm\"\ntext.includes(\"Coding\")     // true\ntext.trim().slice(0, 7)     // \"Vọc Cod\"\ntext.toUpperCase()          // \"  VỌC CODING VUI LẮM  \"\n`Xin chào ${name}!`        // \"Xin chào Lan!\"\n~~~\n\n模板字符串（反引号）可以用 `${...}` 嵌入表达式，并且能够跨多行书写，比使用 `+` 拼接字符串更简洁。"
       },
       {
         "title": "数组：增、删、查",

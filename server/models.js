@@ -1,4 +1,4 @@
-// Mọi collection của Education Hugo. Một file vì mỗi model chỉ vài dòng.
+// Mọi collection của Hugo Lab. Một file vì mỗi model chỉ vài dòng.
 import mongoose from 'mongoose';
 import { EDU_DEFAULT_PREFS } from '../packages/shared/eduPrefs.js';
 
@@ -18,7 +18,7 @@ const learnerSchema = new Schema({
   scores: { type: Mixed, default: () => ({}) },
   lessonsDone: { type: Mixed, default: () => ({}) },
   reviewedOn: { type: Mixed, default: () => ({}) },
-  lastStep: String, // step học bài nhỏ gần nhất (admin xem "đang học")
+  lastStep: String, // step xem bài nhỏ gần nhất (admin xem "đang xem")
   mistakes: { type: Mixed, default: undefined }, // sổ câu sai: { stepId: [chỉ số câu sai ở lần làm gần nhất] }
   questDay: String, // ngày đã nhận thưởng nhiệm vụ (chặn nhận đôi)
   // Ngọc — điểm tiêu được của Edu (thay JOY). Chỉ đổi qua services/gems.js.
@@ -50,7 +50,7 @@ const learnerSchema = new Schema({
  // MXH công khai, tuỳ chọn (packages/persona/links.js)
   // Bạn bè + thi đua tuần
   friendCode: String,
-  // Tài khoản chính thức Education Hugo (tick vàng): theo dõi là thành bạn ngay, nhận thông báo admin gửi.
+  // Tài khoản chính thức Hugo Lab (tick vàng): theo dõi là thành bạn ngay, nhận thông báo admin gửi.
   official: Boolean,
   // Thưởng một lần khi bấm tham gia cộng đồng (WhatsApp/Discord). Không kiểm chứng được việc tham gia thật.
   communityRewardAt: Date,

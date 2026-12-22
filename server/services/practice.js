@@ -136,7 +136,7 @@ export async function createChallenge(email, rawCode) {
   if (!friend) throw fail(404, 'NOT_FRIEND', 'Chỉ thách đấu được bạn bè.');
   const theirs = new Set(friend.completed || []);
   const common = (me.completed || []).filter((id) => theirs.has(id) && playable(id));
-  if (!common.length) throw fail(409, 'NO_COMMON_STEP', 'Hai bạn chưa cùng qua step nào. Học thêm rồi thách đấu nhé!');
+  if (!common.length) throw fail(409, 'NO_COMMON_STEP', 'Hai bạn chưa cùng qua step nào. Đi thêm vài step rồi thách đấu nhé!');
   const { day } = vnClock();
   if (await Challenge.countDocuments({ from: email, createdAt: { $gte: dayStart(day) } }) >= CHALLENGES_PER_DAY) {
     throw fail(429, 'CHALLENGE_LIMIT', `Mỗi ngày tạo tối đa ${CHALLENGES_PER_DAY} thách đấu.`);

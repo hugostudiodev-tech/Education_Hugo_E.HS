@@ -12,7 +12,7 @@ import { supportMailUrl } from "./eduSupport";
 import { PublicAbout } from "./EduProfileGate";
 import { leagueTimeLeft } from "../../packages/shared/eduStreak";
 
-// Tài khoản chính thức Education Hugo: nút theo dõi mạng xã hội. href rỗng = ẩn nút (điền sau).
+// Tài khoản chính thức Hugo Lab: nút theo dõi mạng xã hội. href rỗng = ẩn nút (điền sau).
 const OFFICIAL_LINKS = [
   { key: "facebook", label: "Facebook", color: "#0866ff", href: "https://www.facebook.com/share/19wAV6tJAi/?mibextid=wwXIfr" },
   { key: "instagram", label: "Instagram", color: "#e4405f", href: "https://www.instagram.com/hugostudio.vn" },
@@ -20,7 +20,7 @@ const OFFICIAL_LINKS = [
   { key: "discord", label: "Discord", color: "#5865f2", href: "https://discord.gg/mAMtkmKnt" },
   { key: "whatsapp", label: "WhatsApp", color: "#25d366", href: "https://whatsapp.com/channel/0029Vb8rLtrBlHpeCjY4LH3n" },
 ];
-const FEATURE_ART = ["/edu/mail/hero-code.png", "/edu/mail/quick-minutes.png", "/edu/mail/buddy-cozy.png", "/edu/cast-5.svg", "/edu/buddy-practice.svg", "/edu/buddy-done.svg"];
+const FEATURE_ART = ["/edu/mail/hero-code.png", "/edu/mail/quick-minutes.png", "/edu/mail/buddy-cozy.png", "/edu/cast-5.webp", "/edu/buddy-practice.webp", "/edu/buddy-done.webp"];
 
 const MEMBER_LINKS = [
   { key: "facebook", label: "Facebook", color: "#0866ff" },
@@ -104,7 +104,7 @@ export function CommunityInvite({ onLearnerUpdate, onClose }) {
   return (
     <div className="fr-sheet-backdrop" role="presentation" onClick={onClose}>
       <div className="fr-sheet fr-invite" role="dialog" aria-modal="true" aria-labelledby="fr-invite-title" onClick={(e) => e.stopPropagation()}>
-        <img src="/edu/zodiac/geminus.svg" alt="" width="120" height="120" />
+        <img src="/edu/zodiac/3d/geminus.webp" alt="" width="120" height="120" />
         <h2 id="fr-invite-title">{t("friends.community.title")}</h2>
         <p>{t("friends.community.body")}</p>
         <b className="fr-invite-reward"><GemDot />{t("friends.community.reward", { n: COMMUNITY_REWARD })}</b>
@@ -194,7 +194,7 @@ export function useSocial() {
 async function shareLink(code, t) {
   const url = PROFILE_URL(code);
   try {
-    if (navigator.share) await navigator.share({ title: "Education Hugo", url });
+    if (navigator.share) await navigator.share({ title: "Hugo Lab", url });
     else { await navigator.clipboard.writeText(url); notify.success(t("friends.copied")); }
   } catch { /* người dùng huỷ */ }
 }
@@ -210,7 +210,7 @@ export function QrSheet({ name, code, onClose }) {
         <b className="nick-font">{name}</b>
         <small translate="no">@{code}</small>
         <QRCodeSVG value={PROFILE_URL(code)} size={220} level="H" bgColor="transparent" fgColor="#3c3c3c"
-          imageSettings={{ src: "/edu/buddy-learn.svg", height: 52, width: 52, excavate: true }} />
+          imageSettings={{ src: "/edu/buddy-learn.webp", height: 52, width: 52, excavate: true }} />
         <span className="fr-qr-brand">education hugo</span>
         <div className="fr-qr-actions">
           <button type="button" onClick={() => shareLink(code, t)}><span className="material-symbols-outlined" aria-hidden="true">ios_share</span>{t("friends.shareShort")}</button>
@@ -221,12 +221,12 @@ export function QrSheet({ name, code, onClose }) {
   );
 }
 
-// Thành tích: cấp = số mốc đã vượt. Ảnh là nhân vật của Education Hugo.
+// Thành tích: cấp = số mốc đã vượt. Ảnh là nhân vật của Hugo Lab.
 const ACHIEVEMENTS = [
-  { key: "streak", art: "/edu/cast-3.svg", goals: [3, 7, 14, 30, 60, 100, 365] },
-  { key: "steps", art: "/edu/buddy-practice.svg", goals: [1, 5, 10, 20, 40, 80] },
-  { key: "friends", art: "/edu/cast-5.svg", goals: [1, 3, 5, 10, 25, 50] },
-  { key: "gems", art: "/edu/cast-7.svg", goals: [100, 500, 1000, 2000, 5000, 10000] },
+  { key: "streak", art: "/edu/cast-3.webp", goals: [3, 7, 14, 30, 60, 100, 365] },
+  { key: "steps", art: "/edu/buddy-practice.webp", goals: [1, 5, 10, 20, 40, 80] },
+  { key: "friends", art: "/edu/cast-5.webp", goals: [1, 3, 5, 10, 25, 50] },
+  { key: "gems", art: "/edu/cast-7.webp", goals: [100, 500, 1000, 2000, 5000, 10000] },
 ];
 
 export function Achievements({ values }) {

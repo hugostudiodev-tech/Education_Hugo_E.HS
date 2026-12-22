@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Kết quả SELECT là một bảng (step 3) — nên đặt được nó **bên trong** câu khác. \"Món đắt hơn giá trung bình\" cần biết trung bình trước: đó là truy vấn con.",
     },
     {
@@ -85,7 +85,7 @@ Viết bước 1 riêng, chạy thử, rồi bọc ngoặc đặt vào bước 2
       section: "apply",
       title: "Bài tập 3: đơn lớn hơn trung bình",
       body: "Hiện `order_id` các đơn có **tổng tiền lớn hơn trung bình của mọi đơn** (dữ liệu tháng).",
-      sql: { setup: M, query: "", solution: "SELECT order_id FROM (SELECT oi.order_id, SUM(oi.qty * m.price) AS tien FROM order_items oi JOIN menu_items m ON m.id = oi.item_id GROUP BY oi.order_id) t WHERE tien > (SELECT AVG(tien) FROM (SELECT SUM(oi.qty * m.price) AS tien FROM order_items oi JOIN menu_items m ON m.id = oi.item_id GROUP BY oi.order_id));", hints: ["Bước 1: bảng tạm tổng tiền mỗi đơn.", "Bước 2: so với AVG của chính bảng tạm đó (step 28 dạy CTE để khỏi viết lặp)."] },
+      sql: { setup: M, query: "", solution: "SELECT order_id FROM (SELECT oi.order_id, SUM(oi.qty * m.price) AS tien FROM order_items oi JOIN menu_items m ON m.id = oi.item_id GROUP BY oi.order_id) t WHERE tien > (SELECT AVG(tien) FROM (SELECT SUM(oi.qty * m.price) AS tien FROM order_items oi JOIN menu_items m ON m.id = oi.item_id GROUP BY oi.order_id));", hints: ["Bước 1: bảng tạm tổng tiền mỗi đơn.", "Bước 2: so với AVG của chính bảng tạm đó (step 28 có CTE để khỏi viết lặp)."] },
     },
   ],
   quiz: [

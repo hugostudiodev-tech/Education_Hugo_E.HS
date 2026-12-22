@@ -57,7 +57,7 @@ Lỗ hổng gần như luôn nằm **ngay tại ranh giới**: chỗ dữ liệu
     {
       section: "research",
       title: "Nguyên tắc của Saltzer và Schroeder",
-      body: `Năm 1975, Saltzer và Schroeder (MIT) công bố tám nguyên tắc thiết kế hệ thống bảo vệ thông tin — đến nay vẫn là nền của mọi giáo trình bảo mật. Năm nguyên tắc Nhịp dùng trực tiếp:
+      body: `Năm 1975, Saltzer và Schroeder (MIT) công bố tám nguyên tắc thiết kế hệ thống bảo vệ thông tin — đến nay vẫn là nền của nhiều tài liệu bảo mật. Năm nguyên tắc Nhịp dùng trực tiếp:
 
 - **Economy of mechanism** — cơ chế càng đơn giản càng dễ kiểm chứng: một hàm \`e()\`, một hàm \`require_login()\`.
 - **Fail-safe defaults** — mặc định là **từ chối**: \`$tab\` không hợp lệ thì về "Mới nhất"; \`action\` lạ thì không làm gì nguy hiểm.

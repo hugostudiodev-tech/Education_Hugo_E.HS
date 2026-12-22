@@ -24,7 +24,7 @@ export default function EduCourseIntro() {
   return (
     <article className="edu-page cintro">
       <header className="cintro-hero">
-        <img className="cintro-mascot" src={`/edu/cast-${course.cast}.svg`} alt="" width="150" height="150" />
+        <img className="cintro-mascot" src={`/edu/cast-${course.cast}.webp`} alt="" width="150" height="150" />
         <div>
           <p className="cintro-kicker">{t("courses.kicker")}</p>
           <h1>{course.title[lang] || course.title.vi}</h1>
@@ -43,7 +43,7 @@ export default function EduCourseIntro() {
       <ol className="cintro-stages">
         {stages.map((stage, si) => (
           <li key={stage.id} style={{ "--i": si }}>
-            <img src={`/edu/cast-${course.stageCast[stage.id] || course.cast}.svg`} alt="" width="72" height="72" />
+            <img src={`/edu/cast-${course.stageCast[stage.id] || course.cast}.webp`} alt="" width="72" height="72" />
             <div>
               <small>{stage.code}</small>
               <h3>{stage.title.replace(/^[A-Z]+ \d+ · /, "")}</h3>
@@ -66,7 +66,7 @@ export default function EduCourseIntro() {
         <button type="button" className="edu-btn edu-btn--wide edu-ob-go" onClick={start}>{t("courses.start")}</button>
         {other.map((c) => (
           <a key={c.id} className="cintro-other" href={`/courses/${c.id}`}>
-            <img src={`/edu/cast-${c.cast}.svg`} alt="" width="48" height="48" />
+            <img src={`/edu/cast-${c.cast}.webp`} alt="" width="48" height="48" />
             <span><small>{t("courses.also")}</small><b>{c.title[lang] || c.title.vi}</b></span>
           </a>
         ))}

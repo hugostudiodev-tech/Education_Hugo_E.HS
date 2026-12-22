@@ -1,5 +1,5 @@
 /**
- * Đăng nhập Education Hugo (Better Auth, collection user/session/account/passkey):
+ * Đăng nhập Hugo Lab (Better Auth, collection user/session/account/passkey):
  *   - Google: nút Google Identity gửi ID token (sign-in/social + idToken)
  *   - Hugo Studio: OAuth 2 + PKCE với máy chủ Hugo Studio (www.hugowishpax.studio)
  *   - Discord, Facebook: OAuth chuyển trang (chỉ bật khi có DISCORD_CLIENT_ID / FACEBOOK_CLIENT_ID trong env)
@@ -49,7 +49,7 @@ export function initAuth() {
 
   adminAuth = betterAuth({
     ...shared,
-    appName: 'Education Hugo Admin',
+    appName: 'Hugo Lab Admin',
     basePath: '/api/admin-auth',
     advanced: advanced('edu-admin'),
     // Phiên admin ngắn: 12 giờ không dùng là hết (mỗi giờ dùng tự gia hạn). Không đệm phiên trong cookie —
@@ -62,7 +62,7 @@ export function initAuth() {
       // Passkey admin (Face ID / vân tay): đăng nhập không tốn thư. Bảng riêng admin_passkey — tách khỏi passkey người học.
       passkey({
         rpID: process.env.PASSKEY_RP_ID || (isProd ? 'hugowishpax.studio' : 'localhost'),
-        rpName: 'Education Hugo Admin',
+        rpName: 'Hugo Lab Admin',
         origin: isProd ? ORIGINS : null,
         authenticatorSelection: { userVerification: 'required' },
         schema: { passkey: { modelName: 'admin_passkey' } },
@@ -74,7 +74,7 @@ export function initAuth() {
         if (!ADMIN_EMAILS.has(email.toLowerCase())) return;
         // Better Auth gửi thư ở chế độ nền: lỗi ở đây không tới được trình duyệt. Thiếu cấu hình mail
         // thì đã chặn trước ở server/index.js; Resend lỗi lúc gửi thì ghi log.
-        await sendMail(email, `Mã đăng nhập quản trị: ${otp}`, `<p>Mã đăng nhập trang quản trị Education Hugo:</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${otp}</p><p>Mã hết hạn sau 5 phút. Không phải bạn yêu cầu thì bỏ qua thư này.</p>`).catch((error) => console.error('[admin OTP] gửi thư lỗi:', error.message));
+        await sendMail(email, `Mã đăng nhập quản trị: ${otp}`, `<p>Mã đăng nhập trang quản trị Hugo Lab:</p><p style="font-size:28px;font-weight:700;letter-spacing:6px">${otp}</p><p>Mã hết hạn sau 5 phút. Không phải bạn yêu cầu thì bỏ qua thư này.</p>`).catch((error) => console.error('[admin OTP] gửi thư lỗi:', error.message));
       },
     })],
     databaseHooks: { user: { create: { before: async (user) => {
@@ -84,7 +84,7 @@ export function initAuth() {
 
   auth = betterAuth({
     ...shared,
-    appName: 'Education Hugo',
+    appName: 'Hugo Lab',
     session: { expiresIn: 30 * DAY, updateAge: DAY, cookieCache: { enabled: true, maxAge: 5 * 60 } },
     advanced: advanced('edu'),
     socialProviders: {
@@ -97,7 +97,7 @@ export function initAuth() {
     plugins: [
       passkey({
         rpID: process.env.PASSKEY_RP_ID || (isProd ? 'hugowishpax.studio' : 'localhost'),
-        rpName: 'Education Hugo',
+        rpName: 'Hugo Lab',
         origin: isProd ? ORIGINS : null,
         authenticatorSelection: { userVerification: 'required' },
       }),
@@ -118,7 +118,7 @@ export function initAuth() {
     databaseHooks: {
       user: { create: { after: async (user) => {
         await Learner.updateOne({ email: user.email.toLowerCase() }, { $setOnInsert: { email: user.email.toLowerCase(), name: user.name || '', image: user.image || '' } }, { upsert: true })
-          .catch((error) => console.error('[auth] tạo người học:', error.message));
+          .catch((error) => console.error('[auth] tạo người dùng:', error.message));
       } } },
       session: { create: { before: async (session, ctx) => {
         const user = await ctx?.context?.internalAdapter?.findUserById(session.userId);

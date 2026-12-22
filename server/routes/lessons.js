@@ -60,7 +60,7 @@ router.get('/:id', limit(90), optionalUser, handle(async (req, res) => {
     if (!(await partnerOk(req))) throw fail(401, 'PARTNER_KEY_INVALID', 'Key đối tác không hợp lệ hoặc đã hết hạn.');
     return { lesson: present(found.step, lang) };
   }
-  if (!req.email) throw fail(401, 'LOGIN_REQUIRED', 'Đăng nhập để học bài này.');
+  if (!req.email) throw fail(401, 'LOGIN_REQUIRED', 'Đăng nhập để thử bài này.');
   return { lesson: present(found.step, lang) };
 }));
 
@@ -69,7 +69,7 @@ router.post('/:id/grade', limit(20), handle(async (req) => {
   const found = findStep(req.params.id);
   if (!found) throw fail(404, 'NOT_FOUND', 'Không có step này.');
   if (found.key === 'python-advanced') {
-    throw fail(403, 'COURSE_ACCESS_REQUIRED', 'Bài kiểm tra và tiến độ khoá này cần đăng nhập; hãy nộp bài trong trình học.');
+    throw fail(403, 'COURSE_ACCESS_REQUIRED', 'Bài kiểm tra và tiến độ khoá này cần đăng nhập; hãy nộp bài trong trình xem bài.');
   }
   if (found.index >= found.course.preview && !(await partnerOk(req))) throw fail(403, 'COURSE_ACCESS_REQUIRED', 'Step này cần đăng nhập.');
   const graded = gradeStepQuiz(found.step.id, req.body?.answers);

@@ -8,8 +8,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: `\`SELECT *\` tiện khi khám phá, nhưng trong ứng dụng thật bạn hầu như **không bao giờ** dùng nó. Step này dạy:
+      title: "Trong step này có gì",
+      body: `\`SELECT *\` tiện khi mò dữ liệu, nhưng trong ứng dụng thật bạn hầu như **không bao giờ** dùng nó. Trong step này có:
 
 - Chọn **đúng cột** cần.
 - Đặt **bí danh** (AS) cho cột dễ đọc.

@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **and**: cả hai đều đúng.
 - **or**: ít nhất một cái đúng.
 - **not**: đảo đúng thành sai.

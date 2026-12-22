@@ -1,8 +1,8 @@
-// Cấu hình thư viện đối tác (education-hugo-react). App Education Hugo không đặt gì
+// Cấu hình thư viện đối tác (education-hugo-react). App Hugo Lab không đặt gì
 // ở đây; thư viện gọi configurePartner() để trỏ API và gắn key do admin cấp.
 export const partner = { apiBase: null, key: null, lang: null, assetBase: "" };
 
-/** Ảnh, mascot, wasm của khoá học: trên site đối tác phải lấy từ tên miền Education Hugo. */
+/** Ảnh, mascot, wasm của khoá học: trên site đối tác phải lấy từ tên miền Hugo Lab. */
 export const asset = (path) => (partner.assetBase && typeof path === "string" && path.startsWith("/") ? partner.assetBase + path : path);
 
 export function configurePartner({ apiBase, key, lang, assetBase } = {}) {

@@ -256,7 +256,7 @@ $posts = mark_liked($posts, $me);
       title: "Sửa a11y cho Lighthouse 100",
       body: "Meta description trong header, và nút tim dùng nhãn ẩn khớp văn bản. `app.js` cập nhật nhãn ẩn thay vì `aria-label`.",
       code: { file: "nhip/src/views/post.php", lang: "php", content: `<!-- header.php: trong <head> -->
-<meta name="description" content="Nhịp — mạng xã hội chia sẻ bài viết ngắn. Dự án học tập của khoá Coding.">
+<meta name="description" content="Nhịp — mạng xã hội chia sẻ bài viết ngắn. Dự án chia sẻ của khoá Coding.">
 
       <form method="post" action="<?= url('like') ?>" class="inline like-form">
         <?= csrf_field() ?>

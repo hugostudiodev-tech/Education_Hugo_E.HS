@@ -10,7 +10,7 @@ export default createStep(36, {
     wrongOutput: "CORS thay thế xác thực, phân quyền và kiểm tra dữ liệu.",
     verify: "Thử payload lạ, chuỗi dài và trường không được phép.",
     debug: "Thu nhỏ quyền, giới hạn kích thước và kiểm tra log có chứa bí mật không.",
-    limit: "Một prototype học tập chưa được đánh giá bảo mật không nên chứa dữ liệu nhạy cảm thật.",
+    limit: "Một prototype để thử chưa được đánh giá bảo mật không nên chứa dữ liệu nhạy cảm thật.",
     test: "Thử order_by hợp lệ và chuỗi SQL lạ; chỉ allowlist được chấp nhận.",
     demo1: "allowed = {'created_at', 'focus_score'}\nrequested = 'focus_score'\nprint(requested in allowed)",
     demo2: "page_size = 100\nsafe_size = min(max(page_size, 1), 50)\nprint(safe_size)",

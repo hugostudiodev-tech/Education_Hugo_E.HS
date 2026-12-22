@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Báo cáo doanh thu theo ngày **thiếu** ngày không có đơn — biểu đồ bị hở. Danh mục món có nhiều cấp (Đồ uống → Cà phê → Cà phê phin). Cả hai cần truy vấn **gọi lại chính nó**: CTE đệ quy.",
     },
     {

@@ -10,8 +10,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: "Có chỉ mục chưa chắc **được dùng**. Viết `WHERE date(ordered_at) = …` là chỉ mục trên `ordered_at` vô dụng. Step này dạy đọc `EXPLAIN QUERY PLAN` và sửa các mẫu \"giết chỉ mục\".",
+      title: "Trong step này có gì",
+      body: "Có chỉ mục chưa chắc **được dùng**. Viết `WHERE date(ordered_at) = …` là chỉ mục trên `ordered_at` vô dụng. Trong step này có đọc `EXPLAIN QUERY PLAN` và sửa các mẫu \"giết chỉ mục\".",
     },
     {
       section: "visual",

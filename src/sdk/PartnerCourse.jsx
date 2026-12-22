@@ -20,9 +20,9 @@ const readProgress = (course) => {
 };
 const writeProgress = (course, value) => { try { localStorage.setItem(store(course), JSON.stringify(value)); } catch { /* hết quota */ } };
 
-const LOADING = { vi: "Đang tải khoá học…", en: "Loading the course…", zh: "正在加载课程…" };
+const LOADING = { vi: "Đang tải hành trình…", en: "Loading the course…", zh: "正在加载课程…" };
 const CHECKING = { vi: "Đang kiểm tra key đối tác…", en: "Checking partner key…", zh: "正在验证合作伙伴密钥…" };
-const CREDIT = { vi: "Bài học bởi", en: "Lessons by", zh: "课程来自" };
+const CREDIT = { vi: "Bài chia sẻ bởi", en: "Lessons by", zh: "课程来自" };
 
 /** Dòng trạng thái có vòng quay nhỏ (aria-live để trình đọc màn hình đọc). */
 function Note({ alert, children }) {
@@ -48,7 +48,7 @@ function Course({ course, lang, onProgress }) {
   useEffect(() => setPicked(null), [openId]);
 
   // Key hết hạn / bị thu hồi giữa chừng: dừng hẳn, báo trong khung (kể cả khi bản đồ đã tải).
-  if (error && (!courses.length || error.status === 401)) return <Note alert>Education Hugo: {error.message}</Note>;
+  if (error && (!courses.length || error.status === 401)) return <Note alert>Hugo Lab: {error.message}</Note>;
   if (loading && !courses.length) return <Note>{LOADING[lang] || LOADING.vi}</Note>;
 
   if (current && detailReady) {
@@ -91,7 +91,7 @@ function Course({ course, lang, onProgress }) {
 }
 
 /**
- * Khoá học Education Hugo hoàn chỉnh (bản đồ chặng + trình học + chấm bài), giao diện
+ * Khoá học Hugo Lab hoàn chỉnh (bản đồ chặng + trình học + chấm bài), giao diện
  * y hệt education.hugowishpax.studio. Cần key đối tác do admin Hugo Studio cấp.
  */
 export function EducationHugo({ apiKey, course = "coding", lang = "vi", theme, apiBase = DEFAULT_API, assetBase = ASSET_ORIGIN, onProgress, className = "" }) {
@@ -113,7 +113,7 @@ export function EducationHugo({ apiKey, course = "coding", lang = "vi", theme, a
   return (
     <div className={`edu edu-partner ${className}`.trim()} style={themeVars(theme)} lang={lang}>
       {state.status === "checking" && <Note>{CHECKING[lang] || CHECKING.vi}</Note>}
-      {state.status === "invalid" && <Note alert>Education Hugo: {state.message}</Note>}
+      {state.status === "invalid" && <Note alert>Hugo Lab: {state.message}</Note>}
       {state.status === "ok" && (
         <QueryClientProvider client={client}>
           <Course course={course} lang={lang} onProgress={onProgress} />
@@ -122,7 +122,7 @@ export function EducationHugo({ apiKey, course = "coding", lang = "vi", theme, a
       <Toaster position="top-center" />
       {/* Ghi công bắt buộc (Quy định đối tác mục 4) — không có prop hay token nào tắt được. */}
       <p className="edu-partner-credit" style={{ display: "block", visibility: "visible", opacity: 1 }}>
-        {CREDIT[lang] || CREDIT.vi} <a href={`${ASSET_ORIGIN}/?source=partner`} target="_blank" rel="noopener">Education Hugo</a> · Hugo Studio
+        {CREDIT[lang] || CREDIT.vi} <a href={`${ASSET_ORIGIN}/?source=partner`} target="_blank" rel="noopener">Hugo Lab</a> · Hugo Studio
       </p>
     </div>
   );

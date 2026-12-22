@@ -5,7 +5,7 @@
     "slides": [
       {
         "title": "Welcome to Coding",
-        "body": "In 26 steps, you will hand-build **Nhịp** — a social network for sharing short posts with a posting page and a profile page — from an empty HTML file to a PHP + MySQL product running live on the Internet.\n\nEach step follows the same sequence: **introduction → illustration → academic → ideation → key knowledge → application to Nhịp → quiz**. To pass a step, the final quiz must achieve **at least 60%**."
+        "body": "In 26 steps, you will hand-build **Nhịp** — a social network for sharing short posts with a posting page and a profile page — from an empty HTML file to a PHP + MySQL product running live on the Internet.\n\nEach lesson takes a few minutes: **look → try → play**. A short quiz closes the step; **60%** gets you through."
       },
       {
         "title": "What this step teaches",
@@ -65,7 +65,7 @@
       },
       {
         "title": "Loops: repeating multiple times",
-        "body": "If there are 3 posts, print 3 times. Don't manually write 3 lines — use a loop:\n\n~~~js\nconst posts = [\"Chào cả nhà\", \"Hôm nay học HTML\", \"Ai học Coding không?\"];\nfor (const post of posts) {\n  console.log(post);\n}\n~~~\n\n`for...of` iterates through **each element** of the list. Whether 3 posts or 3.000 posts, the code remains just three lines."
+        "body": "If there are 3 posts, print 3 times. Don't manually write 3 lines — use a loop:\n\n~~~js\nconst posts = [\"Chào cả nhà\", \"Hôm nay mò HTML\", \"Ai viết code không?\"];\nfor (const post of posts) {\n  console.log(post);\n}\n~~~\n\n`for...of` iterates through **each element** of the list. Whether 3 posts or 3.000 posts, the code remains just three lines."
       },
       {
         "title": "Functions: naming a task",
@@ -801,7 +801,7 @@
       },
       {
         "title": "Strings and template literals",
-        "body": "~~~js\nconst name = \"Lan\";\nconst text = \"  Học Coding vui lắm  \";\n\ntext.trim()                 // \"Học Coding vui lắm\"\ntext.includes(\"Coding\")     // true\ntext.trim().slice(0, 7)     // \"Học Cod\"\ntext.toUpperCase()          // \"  HỌC CODING VUI LẮM  \"\n`Xin chào ${name}!`        // \"Xin chào Lan!\"\n~~~\n\nA template literal (backtick) embeds expressions with `${...}` and can span multiple lines. It is more concise than concatenating strings with `+`."
+        "body": "~~~js\nconst name = \"Lan\";\nconst text = \"  Vọc Coding vui lắm  \";\n\ntext.trim()                 // \"Vọc Coding vui lắm\"\ntext.includes(\"Coding\")     // true\ntext.trim().slice(0, 7)     // \"Vọc Cod\"\ntext.toUpperCase()          // \"  VỌC CODING VUI LẮM  \"\n`Xin chào ${name}!`        // \"Xin chào Lan!\"\n~~~\n\nA template literal (backtick) embeds expressions with `${...}` and can span multiple lines. It is more concise than concatenating strings with `+`."
       },
       {
         "title": "Arrays: add, remove, find",

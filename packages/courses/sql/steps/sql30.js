@@ -17,7 +17,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "GROUP BY gộp dòng **mất** chi tiết. Window function tính trên một nhóm dòng nhưng **giữ nguyên** từng dòng: xếp hạng món trong từng loại, số thứ tự đơn của mỗi khách. Bài toán \"top 2 mỗi loại\" — câu phỏng vấn kinh điển — chỉ cần vài dòng.",
     },
     {

@@ -16,7 +16,7 @@ const STAGE_DEFS = [
     title: "PY 101 · Làm quen với Python",
     intro: {
       tagline: "Dòng code đầu tiên chạy ngay trên điện thoại của bạn.",
-      learn: ["Python là gì, vì sao được dạy ở trường", "print() và chạy chương trình", "Biến và phép gán", "Kiểu dữ liệu và input()"],
+      learn: ["Python là gì, vì sao có mặt ở nhiều trường", "print() và chạy chương trình", "Biến và phép gán", "Kiểu dữ liệu và input()"],
       challenge: "Không cài gì: Python chạy ngay trong trình duyệt.",
       promise: "Kết chặng: thẻ giới thiệu bản thân — trang đầu của Sổ Lớp.",
       reading: [PYDOCS],
@@ -50,7 +50,7 @@ const STAGE_DEFS = [
     intro: {
       tagline: "Việc lặp lại 1000 lần chỉ cần viết một lần.",
       learn: ["for và range()", "while", "break, continue", "Vòng lặp lồng nhau và mẫu tích luỹ"],
-      challenge: "Vòng lặp không có điểm dừng sẽ chạy mãi — học cách tránh nó.",
+      challenge: "Vòng lặp không có điểm dừng sẽ chạy mãi — mình chỉ bạn cách tránh.",
       promise: "Kết chặng: bảng cửu chương, đếm ngược ngày thi và sổ tiết kiệm.",
       reading: [{ title: "for Statements", author: "Python Software Foundation", url: "https://docs.python.org/3/tutorial/controlflow.html#for-statements" }],
     },

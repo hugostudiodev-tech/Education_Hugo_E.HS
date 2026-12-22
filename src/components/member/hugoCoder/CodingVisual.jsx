@@ -230,7 +230,7 @@ const VISUALS = {
       <circle cx="56" cy="56" r="14" fill={ACCENT} fillOpacity="0.5" />
       <Label x={78} y={60} anchor="start" bold>lan.code</Label>
       <Label x={270} y={60} anchor="end" muted size={9}>9:30</Label>
-      <Label x={78} y={86} anchor="start" size={10}>Hôm nay mình bắt đầu học Coding!</Label>
+      <Label x={78} y={86} anchor="start" size={10}>Hôm nay mình bắt đầu Coding!</Label>
       <Label x={78} y={120} anchor="start" size={10}>Thích 3 · Trả lời 1</Label>
       {[[56, 22, "ảnh + tên"], [270, 22, "time"], [170, 156, "nội dung"], [96, 156, "hành động"]].map(([x, y, name]) => (
         <Label key={name} x={x} y={y} size={9} bold>{name}</Label>
@@ -948,7 +948,7 @@ const VISUALS = {
     <>
       <line x1="160" y1="20" x2="160" y2="156" stroke="currentColor" strokeOpacity="0.25" />
       <line x1="24" y1="88" x2="296" y2="88" stroke="currentColor" strokeOpacity="0.25" />
-      <Box x={28} y={30} w={112} h={44} label="Tutorial" sub="học — người mới" accent />
+      <Box x={28} y={30} w={112} h={44} label="Tutorial" sub="làm quen" accent />
       <Box x={180} y={30} w={112} h={44} label="How-to" sub="làm — DEPLOY.md" />
       <Box x={28} y={102} w={112} h={44} label="Explanation" sub="hiểu — SECURITY.md" />
       <Box x={180} y={102} w={112} h={44} label="Reference" sub="tra cứu — schema" accent />

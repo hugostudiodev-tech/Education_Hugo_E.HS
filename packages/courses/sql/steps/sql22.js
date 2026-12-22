@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Một món có nhiều nhãn (\"ít đường\", \"thuần chay\"); một nhãn gắn cho nhiều món. Không thể đặt khoá ngoại ở bên nào — cần **bảng thứ ba**.",
     },
     {

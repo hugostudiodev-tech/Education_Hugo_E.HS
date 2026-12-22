@@ -179,7 +179,7 @@ self.addEventListener('push', function (event) {
     // thay cho hai câu tiếng Việt cứng trước kia.
     const FALLBACK_URL = '/learn';
     let payload = {
-      title: 'Education Hugo',
+      title: 'Hugo Lab',
       body: '',
       icon: '/edu/icon-192.png',
       url: FALLBACK_URL
@@ -190,7 +190,7 @@ self.addEventListener('push', function (event) {
         payload = event.data.json();
       } catch (jsonErr) {
         payload = {
-          title: 'Education Hugo',
+          title: 'Hugo Lab',
           body: event.data.text() || '',
           icon: '/edu/icon-192.png',
           url: FALLBACK_URL

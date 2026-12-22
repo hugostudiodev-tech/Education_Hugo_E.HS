@@ -9,7 +9,7 @@ export default {
     {
       section: "intro",
       title: "Dự án kết chặng 3",
-      body: `Sổ Lớp sẽ tự **xét học bổng** và giải thích lý do. Bạn dùng lại: so sánh, if/elif/else, and/or/not, và học thêm **if lồng nhau**.
+      body: `Sổ Lớp sẽ tự **xét học bổng** và giải thích lý do. Bạn dùng lại: so sánh, if/elif/else, and/or/not, và gặp thêm **if lồng nhau**.
 
 Quy chế trong dự án là **giả định** để luyện tập.`,
     },

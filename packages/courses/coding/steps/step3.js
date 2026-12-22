@@ -232,7 +232,7 @@ Mục tiêu cuối step: validator **0 lỗi**, Lighthouse Accessibility **từ 
             <a href="profile.html" class="author">lan.code</a>
             <time datetime="2026-10-27T09:30">9:30</time>
           </header>
-          <p>Hôm nay mình bắt đầu học Coding!</p>
+          <p>Hôm nay mình bắt đầu Coding!</p>
           <footer class="post-actions">
             <button type="button" class="like" >Thích <span>0</span></button>
             <button type="button">Trả lời <span>0</span></button>
@@ -258,7 +258,7 @@ Mục tiêu cuối step: validator **0 lỗi**, Lighthouse Accessibility **từ 
       <div>
         <h1>Lan Nguyễn</h1>
         <p class="handle">@lan.code</p>
-        <p class="bio">Học Coding để tự làm mạng xã hội của mình.</p>
+        <p class="bio">Viết code để tự làm mạng xã hội của mình.</p>
         <p class="stats"><strong>128</strong> người theo dõi</p>
       </div>
       <img class="avatar-lg" src="img/lan.jpg" alt="Ảnh đại diện của Lan" width="72" height="72">

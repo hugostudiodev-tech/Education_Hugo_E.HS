@@ -53,7 +53,7 @@ Nhịp theo dõi: bài/ngày, người đăng bài/ngày (DAU), tỷ lệ tươn
       title: "Chỉ số hành động",
       body: `Khái niệm *actionable metrics vs vanity metrics* được Eric Ries phổ biến trong *The Lean Startup*: chỉ số tốt phải **actionable** (gợi hành động rõ), **accessible** (dễ hiểu), và **auditable** (kiểm chứng được từ dữ liệu gốc). "Tổng lượt xem" là ví dụ kinh điển của chỉ số phù phiếm.
 
-Về đo mức gắn kết, khung **AARRR** (Acquisition, Activation, Retention, Referral, Revenue) của McClure là cách phổ biến để chọn chỉ số theo từng giai đoạn vòng đời người dùng. Với một dự án học tập như Nhịp, ta tập trung vào **Activation** (người dùng đăng bài đầu tiên) và **Retention** (quay lại đăng tiếp).
+Về đo mức gắn kết, khung **AARRR** (Acquisition, Activation, Retention, Referral, Revenue) của McClure là cách phổ biến để chọn chỉ số theo từng giai đoạn vòng đời người dùng. Với một dự án nhỏ như Nhịp, ta tập trung vào **Activation** (người dùng đăng bài đầu tiên) và **Retention** (quay lại đăng tiếp).
 
 > Ries, E. (2011) *The Lean Startup*. New York: Crown Business.
 >

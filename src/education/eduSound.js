@@ -1,5 +1,5 @@
 /**
- * Âm thanh của Education Hugo — tổng hợp bằng Web Audio, không tải tệp nào.
+ * Âm thanh của Hugo Lab — tổng hợp bằng Web Audio, không tải tệp nào.
  *
  * Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm/bấm lần đầu, nên âm thanh
  * tự động (nhân vật rơi xuống trang giới thiệu) chỉ kêu khi bối cảnh đã được mở

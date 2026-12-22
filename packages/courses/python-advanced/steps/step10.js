@@ -4,7 +4,7 @@ import { createStep } from "../createStep.js";
 export default createStep(9, {
     fact: "Ẩn danh hoá bỏ định danh trực tiếp; chỉ thu thập biến cần thiết và không dùng dữ liệu thật trong bài tập.",
     trap: "Đổi tên người thành mã luôn đảm bảo dữ liệu không thể nhận diện lại.",
-    scenario: "Bài học chỉ cần giờ ngủ và điểm tập trung, không cần tên hay email.",
+    scenario: "Bài chia sẻ chỉ cần giờ ngủ và điểm tập trung, không cần tên hay email.",
     apply: "Dùng mã giả lập ngẫu nhiên, bỏ cột nhận diện và ghi rõ dữ liệu tổng hợp.",
     output: "Bản ghi thực hành không chứa tên, email, trường hay mã học sinh thật.",
     wrongOutput: "Mã hoá tên bằng một hàm đơn giản là đủ để bảo vệ dữ liệu nhạy cảm.",

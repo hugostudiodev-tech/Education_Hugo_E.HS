@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **import math** — mượn công cụ có sẵn.
 - \`math.sqrt\`, \`math.pi\`, \`math.ceil\`, \`math.floor\`.
 - Khi nào làm tròn **lên**, khi nào làm tròn **xuống**.`,
@@ -66,7 +66,7 @@ from math import sqrt, pi
 print(sqrt(9), pi)
 ~~~
 
-Cách đầu rõ ràng hàm đến từ đâu; cách sau ngắn hơn. Chặng 6 sẽ dạy bạn viết module của riêng mình.`,
+Cách đầu rõ ràng hàm đến từ đâu; cách sau ngắn hơn. Chặng 6 sẽ cùng bạn viết module của riêng mình.`,
     },
     {
       section: "apply",

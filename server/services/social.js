@@ -1,4 +1,4 @@
-// Bạn bè + thi đua tuần của Education Hugo (kiểu Duolingo).
+// Bạn bè + thi đua tuần của Hugo Lab (kiểu Duolingo).
 //  - Mỗi người học có MÃ BẠN 6 ký tự (hiện kèm QR). Kết bạn HAI CHIỀU, phải được chấp thuận:
 //    gửi lời mời (bằng mã, QR, hoặc tìm theo biệt danh / đúng email) → người kia đồng ý mới thành bạn.
 //  - XP tuần chỉ cộng ở máy chủ sau khi chấm bài đạt (award-learning) — client không gửi điểm.
@@ -235,8 +235,8 @@ export const OFFICIAL = { code: 'HUGOED', email: 'official@hugowishpax.studio' }
 export async function seedOfficial() {
   await EduLearner.updateOne({ email: OFFICIAL.email }, {
     $set: {
-      official: true, friendCode: OFFICIAL.code, nickname: 'Education Hugo',
-      intro: 'Tài khoản chính thức của Education Hugo. Theo dõi để nhận tin mới, sự kiện và mẹo học.',
+      official: true, friendCode: OFFICIAL.code, nickname: 'Hugo Lab',
+      intro: 'Tài khoản chính thức của Hugo Lab. Theo dõi để nhận tin mới, sự kiện và mẹo nhỏ.',
       avatar: { hair: 'short05', eyes: 'variant04', mouth: 'happy01', clothes: 'variant01', glasses: 'none', hat: 'none', beard: 'none', accessories: 'none', skinColor: '#ffdbac', hairColor: '#009bbd', clothingColor: '#5bc0de', backgroundColor: '#e0f2fe' },
     },
     $setOnInsert: { email: OFFICIAL.email },

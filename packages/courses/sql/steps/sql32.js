@@ -17,7 +17,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Doanh thu ngày lên xuống thất thường. Chủ quán cần **xu hướng**: tổng từ đầu tháng (luỹ kế) và trung bình 7 ngày gần nhất (trượt). Cả hai là window function với **khung** tuỳ chỉnh.",
     },
     {

@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **while**: lặp **chừng nào** điều kiện còn đúng.
 - Ba phần của vòng while: **khởi tạo → kiểm tra → cập nhật**.
 - Vòng lặp vô hạn và cách tránh.
@@ -25,7 +25,7 @@ export default {
       title: "Bài toán dừng",
       body: `Năm 1936, **Alan Turing** chứng minh: **không tồn tại** chương trình nào kiểm tra được mọi chương trình khác có dừng hay chạy mãi (*halting problem*).
 
-Nghĩa là máy không thể tự bảo bạn "vòng while này sẽ không bao giờ dừng". Trách nhiệm đảm bảo điều kiện dừng là của **người viết code**. Ô code của khoá học tự ngắt sau vài giây — chương trình thật thì không.
+Nghĩa là máy không thể tự bảo bạn "vòng while này sẽ không bao giờ dừng". Trách nhiệm đảm bảo điều kiện dừng là của **người viết code**. Ô code ở đây tự ngắt sau vài giây — chương trình thật thì không.
 
 > Turing, A.M. (1936) 'On computable numbers, with an application to the Entscheidungsproblem', *Proceedings of the London Mathematical Society*, s2-42(1), pp. 230–265.`,
     },

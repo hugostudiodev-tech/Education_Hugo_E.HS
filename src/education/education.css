@@ -1,4 +1,4 @@
-/* Education Hugo — màu tươi kiểu ứng dụng học: một nền trắng, xanh lá chủ đạo,
+/* Hugo Lab — màu tươi kiểu ứng dụng học: một nền trắng, xanh lá chủ đạo,
    nút "nổi" có gờ dưới. Mọi biến nằm dưới .edu nên không lọt ra Hugo Studio. */
 :root { --edu-page-bg: #ffffff; }
 :root.dark { --edu-page-bg: #131f24; }
@@ -481,7 +481,7 @@ html, body { background: var(--edu-page-bg) !important; overscroll-behavior-y: n
   .edu-strip { overflow-x: auto; }
 }
 
-/* Thẻ tiến độ dùng chung với Hugo Studio vẽ gradient; Education Hugo dùng nền đặc. */
+/* Thẻ tiến độ dùng chung với Hugo Studio vẽ gradient; Hugo Lab dùng nền đặc. */
 .edu .bg-gradient-to-br { background-image: none; background-color: var(--edu-primary-strong); }
 
 /* ── Lộ trình & màn học trong Edu ─────────────────────────────────────
@@ -1249,7 +1249,7 @@ button.edu-pop-course:disabled { cursor: default; }
 .edu .dev-lab-preview { display: grid; gap: 12px; align-content: start; padding: 14px; border-radius: 14px; background: var(--edu-sky); min-width: 0; font-family: var(--edu-font, inherit); }
 @media (prefers-reduced-motion: reduce) { .edu .dev-locked-veil .material-symbols-outlined { animation: none; } }
 
-/* Viên ngọc (Ngọc — điểm của Education Hugo): hình thoi cắt mặt, chỉ CSS. */
+/* Viên ngọc (Ngọc — điểm của Hugo Lab): hình thoi cắt mặt, chỉ CSS. */
 .edu-gem { position: relative; display: inline-block; flex: none; width: var(--gem); height: var(--gem); }
 .edu-gem::before { content: ""; position: absolute; inset: 8% 14%; clip-path: polygon(50% 100%, 0 38%, 22% 0, 78% 0, 100% 38%); background: linear-gradient(160deg, #b8f3ff 0%, #29cdff 38%, #0a92c2 70%, #076e93 100%); filter: drop-shadow(0 calc(var(--gem) * .06) 0 #06617f); }
 .edu-gem::after { content: ""; position: absolute; inset: 8% 14%; clip-path: polygon(50% 100%, 22% 38%, 36% 0, 64% 0, 78% 38%); background: linear-gradient(180deg, rgb(255 255 255 / .7), rgb(255 255 255 / .05) 70%); animation: gem-shine 3.2s ease-in-out infinite; }

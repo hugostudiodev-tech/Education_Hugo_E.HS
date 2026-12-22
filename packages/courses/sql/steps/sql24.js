@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Khách gọi thêm một ly Bạc xỉu vào đơn đã có Bạc xỉu: không được thêm dòng thứ hai (khoá chính trùng) — phải **cộng số ly**. \"Có thì sửa, chưa có thì thêm\" gọi là **UPSERT**.",
     },
     {

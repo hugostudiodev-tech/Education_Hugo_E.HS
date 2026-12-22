@@ -40,7 +40,7 @@ export default function HocSQL() {
     ],
     zodiac: [
       { h: '1. Cài gói mascot' },
-      { p: 'Gói education-hugo-zodiac: 12 nhân vật cung hoàng đạo dạng SVG tự chuyển động, không phụ thuộc thư viện nào (React, Vue, Svelte hay HTML thuần). Gói không chứa hình: mỗi lần trang mở, hình được tải từ máy chủ Education Hugo bằng key của bạn, chỉ trên tên miền đã đăng ký.' },
+      { p: 'Gói education-hugo-zodiac: 12 nhân vật cung hoàng đạo dạng SVG tự chuyển động, không phụ thuộc thư viện nào (React, Vue, Svelte hay HTML thuần). Gói không chứa hình: mỗi lần trang mở, hình được tải từ máy chủ Hugo Lab bằng key của bạn, chỉ trên tên miền đã đăng ký.' },
       { code: `npm i ${EDU_ORIGIN}/sdk/${key}/education-hugo-zodiac.tgz` },
       { h: '2. Hiển thị' },
       { code: `import { ZODIAC, zodiacUrl, zodiacSvg, zodiacOf } from "education-hugo-zodiac";
@@ -84,7 +84,7 @@ ZODIAC.map((z) => z.vi);` },
         ['404', 'Không có step này.'],
         ['409 STEP_NOT_READY', 'Step đang soạn.'],
       ] } },
-      { p: 'Đáp án trắc nghiệm không bao giờ nằm trong bài tải về. Chỉ /grade trả lời giải, sau khi học viên đã nộp.' },
+      { p: 'Đáp án trắc nghiệm không bao giờ nằm trong bài tải về. Chỉ /grade trả lời giải, sau khi người dùng đã nộp.' },
     ],
   };
 }

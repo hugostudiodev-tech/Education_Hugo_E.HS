@@ -24,7 +24,7 @@ export default {
     { q: "Call stack lưu?", o: ["Các lần gọi hàm chưa hoàn tất", "Chỉ tệp", "Mọi module", "Điểm số"], a: 0, why: "Mỗi frame chờ lời gọi con trả về." },
     { kind: "bug", q: "Dòng nào khiến đệ quy không tiến tới dừng?", lines: ["def f(n):", "    if n == 0: return 0", "    return f(n + 1)", "print(f(3))"], a: 2, why: "n tăng xa 0; phải n - 1." },
     { kind: "blank", q: "Điền base case tổng 1..n.", code: "if n == 0:\n    return ___", a: "0", why: "Tổng rỗng là 0." },
-    { kind: "multi", q: "Bài toán phù hợp tự nhiên với đệ quy?", o: ["Duyệt cây thư mục", "Giai thừa để học", "Cấu trúc lồng nhau", "In 1..1 triệu"], a: [0, 1, 2], why: "In dài nên dùng vòng lặp để tránh sâu stack." },
+    { kind: "multi", q: "Bài toán phù hợp tự nhiên với đệ quy?", o: ["Duyệt cây thư mục", "Giai thừa để minh hoạ", "Cấu trúc lồng nhau", "In 1..1 triệu"], a: [0, 1, 2], why: "In dài nên dùng vòng lặp để tránh sâu stack." },
     { q: "Đệ quy tuyến tính thường dùng bộ nhớ phụ?", o: ["O(n)", "O(1)", "O(log n) luôn", "O(n²) luôn"], a: 0, why: "Có n frame trên stack." },
     { q: "Euclid giảm bài toán bằng?", o: ["(b, a % b)", "(a+1, b)", "(a*b, b)", "(a, b+1)"], a: 0, why: "Số dư nhỏ dần tới 0." },
   ],

@@ -17,7 +17,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Câu hỏi số 5 của chủ quán ở step 1: **\"tháng này so với tháng trước tăng hay giảm\"**. Muốn so một dòng với dòng **trước** nó cần LAG; với dòng **sau** cần LEAD.",
     },
     {

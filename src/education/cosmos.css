@@ -1,0 +1,234 @@
+/* Hugo Lab: the galaxy inside the app. Loaded after education.css and hugoCoderLearning.css: new colours for
+   the same tokens, then the parts whose shape changes (shell, map, lesson). Dark is the galaxy, light is its dawn. */
+:root { --edu-page-bg: #f1ebff; }
+:root.dark { --edu-page-bg: #0c0528; }
+.edu {
+  --gold: #ffd27a; --gold-lip: #d1933a; --on-gold: #2a1452;
+  --edu-primary: #8f6bff; --edu-primary-strong: #7a55f0; --edu-primary-edge: #5636bf;
+  --edu-blue: #5a3bd8; --edu-blue-edge: #4326b0; --edu-sky: #e6dcff;
+  --edu-card: #ffffff; --edu-soft: #ece4ff; --edu-line: #dacdf9;
+  --edu-ink: #26174f; --edu-muted: #62558c;
+  --edu-active: #e4d8ff; --edu-active-line: #a98cff;
+  --glass: rgb(255 255 255 / .82);
+  isolation: isolate;
+}
+:root.dark .edu {
+  --edu-card: #1d1250; --edu-soft: #2b1c69; --edu-line: #40307f;
+  --edu-ink: #f7f2ff; --edu-muted: #bdb0e6; --edu-sky: #2b1c69;
+  --edu-blue: #a9c4ff; --edu-blue-edge: #6f8fe0;
+  --edu-active: #33216f; --edu-active-line: #ffd27a;
+  --glass: rgb(32 20 86 / .74);
+}
+/* One still picture of the introduction's galaxy behind every page: it does not scroll, so it costs nothing. */
+.edu:not(.gx)::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(247 242 255 / .94), rgb(244 236 255 / .86)), url(/edu/sky-phone.webp) center / cover;
+}
+:root.dark .edu:not(.gx)::before { background: linear-gradient(rgb(12 5 40 / .62), rgb(12 5 40 / .5)), url(/edu/sky-phone.webp) center / cover; }
+@media (min-width: 768px) {
+  .edu:not(.gx)::before { background-image: linear-gradient(rgb(247 242 255 / .94), rgb(244 236 255 / .86)), url(/edu/sky-wide.webp); }
+  :root.dark .edu:not(.gx)::before { background-image: linear-gradient(rgb(12 5 40 / .62), rgb(12 5 40 / .5)), url(/edu/sky-wide.webp); }
+}
+
+/* ── Buttons: gold leads, glass follows; ordinary letters ── */
+.edu-btn, .edu-nav, .edu-card header a, .edu-side .edu-nav, .streak-tabs-line button, .edu .fr-h, .arena-cta, .edu-shop-price.is-owned, .edu-dev-link, .cmap-pop button { text-transform: none; letter-spacing: 0; }
+.edu-btn { min-height: 52px; border-radius: 18px; background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold) !important; box-shadow: 0 4px 0 var(--gold-lip); font-size: 16px; }
+.edu-btn:active { box-shadow: 0 0 0 var(--gold-lip); }
+.edu-btn:disabled { background: var(--edu-soft); box-shadow: 0 4px 0 var(--edu-line); }
+.edu-btn--ghost { background: var(--glass); color: var(--edu-ink) !important; border: 1.5px solid var(--edu-line); box-shadow: none; }
+.edu-btn--ghost:active { box-shadow: none; }
+.edu-btn--light { background: #fff; }
+.edu-avatar, .edu-status-btn, .persona-avatar.is-letter { background: linear-gradient(150deg, #a98cff, #6a45e0); color: #fff; }
+.edu-brand-text b { color: var(--edu-ink); }
+.edu .bg-gradient-to-br { background-color: #7a55f0; }
+
+/* ── Shell ── */
+.edu-top { background: color-mix(in srgb, var(--edu-page-bg) 72%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 0; }
+.edu-topbar .edu-chip { padding-inline: 10px; border-radius: 16px; background: var(--glass); }
+.edu-topbar .edu-chip.edu-bell { padding-inline: 9px; }
+.edu-pop { border: 1.5px solid var(--edu-line); border-radius: 24px; box-shadow: 0 24px 60px rgb(8 2 30 / .45); }
+.edu-pop-course.is-on { border-color: var(--edu-active-line); background: var(--edu-active); }
+
+.edu-tabs {
+  inset: auto 12px max(10px, env(safe-area-inset-bottom)); gap: 2px; padding: 6px; border: 1.5px solid var(--edu-line); border-radius: 28px;
+  background: color-mix(in srgb, var(--edu-card) 86%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 12px 34px rgb(8 2 30 / .35);
+}
+.edu-tabs a { flex: 1; min-width: 0; width: auto; height: 54px; align-content: center; gap: 2px; border: 0; border-radius: 22px; transition: background .2s, color .2s; }
+.edu-tabs a small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; line-height: 1.2; }
+.edu-tabs a.is-active { background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold); }
+.edu-main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+.edu-nav { border: 0; border-radius: 18px; }
+.edu-nav.is-active { background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold); }
+.edu-app::before { opacity: .6; }
+
+/* ── Cards: glass over the sky ── */
+.edu-card, .edu-wallet, .edu-offer, .edu-profile, .edu-shop-item, .edu .fr-card, .persona-info, .streak-pair span, .streak-goal, .streak-body .streak-cal-card, .edu-dash, .comm-post, .comm-composer,
+.edu .fr-overview :is(span, a), .edu .fr-ach li, .edu .fr-list, .edu .fr-league, .edu .fr-league-goal, .edu .fr-strip, .edu .fr-tabs, .edu-set, .pg-info, .cintro-hero, .cintro-stages > li, .cintro-other, .edu-spot, .edu .dev-card, .edu-gate-card { background: var(--glass); border: 1.5px solid var(--edu-line); border-radius: 24px; box-shadow: none; }
+.edu-rail .edu-card, .edu-rail .edu-card.edu-dash { background: var(--glass); color: var(--edu-ink); border: 1.5px solid var(--edu-line); box-shadow: none; }
+.edu-rail .edu-card h2, .edu-rail .edu-card strong, .edu-rail .edu-card b, .edu-rail .edu-card header a { color: var(--edu-ink); }
+.edu-rail .edu-card p { color: var(--edu-muted); }
+.edu-rail .edu-card .edu-btn { background: linear-gradient(180deg, #ffe3a6, var(--gold)); box-shadow: 0 4px 0 var(--gold-lip); }
+.edu .fr-row + .fr-row, .edu .fr-league li + li, .edu-set-row, .pg-row { border-top-width: 1px; }
+.edu .fr-tabs button { text-transform: none; letter-spacing: 0; }
+.edu .fr-tabs button[aria-selected="true"], .edu .fr-count { color: var(--edu-ink); border-bottom-color: var(--gold-lip); }
+.edu .fr-qr-btn { width: 56px; }
+.edu-page-title { font-size: 30px; letter-spacing: -.02em; }
+.practice-item { border-width: 1.5px; border-radius: 18px; box-shadow: none; background: color-mix(in srgb, var(--edu-soft) 55%, transparent); }
+.practice-item:active { box-shadow: none; }
+
+/* ── The map: a flight from planet to planet. Always night, also in the light theme. ── */
+.edu .cmap { color: #f7f2ff; background: linear-gradient(#120838, #0c0528); }
+:root.dark .edu .cmap { background: none; }
+.edu .cmap .cmap-zone, .dark .edu .cmap .cmap-zone:not(.is-night), .edu .cmap .cmap-zone.is-night {
+  padding-bottom: 72px;
+  background:
+    radial-gradient(46% 420px at var(--gx, 34%) 340px, color-mix(in srgb, var(--banner) 46%, transparent), transparent 72%),
+    radial-gradient(42% 340px at calc(100% - var(--gx, 34%)) calc(100% - 260px), color-mix(in srgb, var(--node) 28%, transparent), transparent 72%);
+}
+.edu .cmap-zone:nth-child(even) { --gx: 66%; }
+.edu .cmap-banner {
+  max-width: 480px; margin-bottom: 72px; padding: 12px 12px 12px 18px; border: 1.5px solid color-mix(in srgb, var(--banner) 60%, #fff 12%); border-radius: 24px;
+  background: color-mix(in srgb, var(--banner) 46%, #150a42); box-shadow: 0 10px 30px rgb(6 1 26 / .45);
+}
+.edu .cmap-banner small { text-transform: none; letter-spacing: 0; font-weight: 700; opacity: .9; }
+.edu .cmap-info { width: 40px; height: 40px; border: 0; }
+.edu .cmap-ring { background: conic-gradient(var(--gold) var(--p), rgb(255 255 255 / .2) 0); }
+.edu .cmap-ring b { background: #1d1250; }
+
+.edu .cmap-path { gap: 30px; padding-top: 40px; }
+.edu .cmap-hex { width: 66px; height: 66px; }
+.edu .cmap-node.is-current { margin-top: 48px; }
+/* A planet: light from the upper left, its own colour, dark on the far side. */
+.edu .cmap-hex-face {
+  inset: 0; color: #fff; box-shadow: 0 0 26px color-mix(in srgb, var(--node) 55%, transparent), inset -7px -8px 14px rgb(10 2 40 / .45);
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .75) 0 4%, transparent 26%), radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--node) 62%, #fff), var(--node) 52%, color-mix(in srgb, var(--node) 52%, #12063c));
+}
+.edu .cmap-hex-face svg { width: 27px; height: 27px; filter: drop-shadow(0 1px 2px rgb(10 2 40 / .55)); }
+.edu .cmap-hex:active:not(:disabled) .cmap-hex-face { transform: scale(.93); box-shadow: 0 0 34px color-mix(in srgb, var(--node) 80%, transparent); }
+.edu .cmap-node.is-done { --node: #ffc64d; }
+.edu .cmap-node.is-done .cmap-hex-face { color: #4a2a00; }
+.edu .cmap-node.is-done .cmap-hex-face svg { filter: none; }
+.edu .cmap-node.is-locked { --node: #6d5cb0; }
+.edu .cmap-node.is-locked .cmap-hex-face { color: rgb(255 255 255 / .62); box-shadow: inset -7px -8px 14px rgb(10 2 40 / .5); background: radial-gradient(circle at 34% 28%, #7a69bd, #4a3a8c 55%, #2a1c62); }
+.edu .cmap-node.is-current::before { width: 94px; height: 94px; background: conic-gradient(var(--gold) var(--lp, 0deg), rgb(255 255 255 / .22) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px)); }
+/* The constellation line to the next planet (--a angle and --d length come from CourseMap). */
+.cmap-link { position: absolute; left: 50%; top: 50%; z-index: -1; width: var(--d); height: 3px; margin-top: -1.5px; transform-origin: 0 50%; rotate: var(--a); background: radial-gradient(circle, rgb(255 255 255 / .5) 0 1.4px, transparent 1.7px) 0 0 / 11px 3px; }
+.cmap-node.is-done .cmap-link { background-image: radial-gradient(circle, var(--gold) 0 1.4px, transparent 1.7px); }
+/* The line stops at the edge of each planet (and under the "start" label), never crossing it. */
+.cmap-link { clip-path: inset(0 40px); }
+.cmap-link.to-current { clip-path: inset(0 100px 0 40px); }
+.cmap-node.is-current .cmap-link { clip-path: inset(0 40px 0 52px); }
+.cmap-hex { z-index: 1; }
+
+.edu .cmap-bubble { padding: 8px 14px; border-radius: 99px; background: var(--gold); color: var(--on-gold); box-shadow: 0 6px 20px rgb(255 190 80 / .4); bottom: calc(100% + 18px); }
+.edu .cmap-bubble::after { border-top-color: var(--gold); }
+.edu .cmap-pop { border-radius: 24px; background: #fff; color: #26174f; box-shadow: 0 20px 50px rgb(6 1 26 / .5); }
+.edu .cmap-pop::before { background: #fff; }
+.edu .cmap-pop button { text-transform: none; letter-spacing: 0; min-height: 50px; border-radius: 16px; background: var(--gold); color: var(--on-gold); box-shadow: 0 4px 0 var(--gold-lip); }
+.edu .cmap-pop .cmap-pop-parts button { width: 44px; min-height: 44px; background: #ece4ff; box-shadow: none; }
+.edu .cmap-mascot { --mw: 230px; filter: drop-shadow(0 0 34px color-mix(in srgb, var(--banner) 65%, transparent)); animation: cos-float 5s ease-in-out infinite; }
+@keyframes cos-float { 0%, 100% { transform: translateY(6px) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+.edu .cmap-deco, .edu .cmap-deco.is-planet { width: var(--w); height: var(--w); transform-origin: 50%; animation: none; }
+.edu .cmap-deco.is-star { animation: cos-twinkle 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); }
+@keyframes cos-twinkle { 50% { opacity: .25; scale: .7; } }
+.edu .cmap-finish, .edu .cmap-finish.is-night { overflow: visible; color: #fff; background: radial-gradient(60% 70% at 50% 40%, rgb(255 190 90 / .35), transparent 75%); }
+.edu .cmap-sheet { --coder-card: var(--edu-card); color: var(--edu-ink); border-radius: 30px 30px 0 0; border-top: 0; }
+.edu .cmap-sheet small { text-transform: none; letter-spacing: 0; color: var(--edu-muted); }
+/* Phone: right beside its planet, between the rows above and below. */
+@media (max-width: 767px) { .edu .cmap-mascot { --mw: 112px; translate: calc(-50% + var(--side) * 112px) calc(-50% + 8px); } }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .edu .cmap-mascot { animation-name: cos-bob; } }
+@keyframes cos-bob { 0%, 100% { transform: rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .edu .cmap-mascot, .edu .cmap-deco.is-star { animation: none; } }
+
+/* ── A lesson ── */
+.edu .lesson-player {
+  --coder-card: var(--edu-card); --coder-surface-solid: var(--edu-card); --coder-border: var(--edu-line); --coder-secondary: var(--edu-muted); --coder-blue: var(--edu-primary-strong); --coder-blue-pressed: var(--edu-primary-edge);
+  color: var(--edu-ink);
+  background: radial-gradient(90% 46% at 50% 0, color-mix(in srgb, var(--step-tone, #8f6bff) 34%, transparent), transparent), linear-gradient(rgb(247 242 255 / .94), rgb(244 236 255 / .88)), url(/edu/sky-phone.webp) center / cover, var(--edu-page-bg);
+}
+:root.dark .edu .lesson-player { background: radial-gradient(90% 46% at 50% 0, color-mix(in srgb, var(--step-tone, #8f6bff) 42%, transparent), transparent), linear-gradient(rgb(12 5 40 / .74), rgb(12 5 40 / .62)), url(/edu/sky-phone.webp) center / cover, var(--edu-page-bg); }
+.edu .lesson-player-track { background: color-mix(in srgb, var(--edu-ink) 14%, transparent); }
+.edu .lesson-player-track i { background: linear-gradient(90deg, #ffb35c, var(--gold)); box-shadow: 0 0 12px rgb(255 200 100 / .6); }
+/* The rocket rides the end of the track; stars earned from games sit beside the slide kind. */
+.edu .lesson-player-track { overflow: visible; }
+.edu .lesson-player-track i { position: relative; display: block; }
+.edu .lesson-player-track i::after { content: ""; position: absolute; right: -12px; top: 50%; width: 30px; height: 30px; translate: 0 -50%; background: url(/edu/buddy-practice.webp) center / contain no-repeat; }
+.edu .lesson-player-head { position: relative; }
+.lesson-stars { position: absolute; right: 0; top: 4px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 99px; background: rgb(255 210 122 / .18); color: var(--edu-ink); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lesson-stars svg { width: 16px; height: 16px; fill: var(--gold); color: var(--gold); }
+.lesson-stars em { font-style: normal; color: var(--on-gold); background: var(--gold); border-radius: 99px; padding: 0 7px; }
+.edu .lesson-player-prose ul { list-style: disc; } .edu .lesson-player-prose ol { list-style: decimal; }
+.edu .lesson-player-prose li::marker { color: var(--gold-lip); font-weight: 800; }
+/* Text starts right under its title, not floating in the middle of the screen. */
+.edu .lesson-player-body:not(.is-check) .lesson-player-content { justify-content: flex-start; }
+.lesson-bite + .lesson-bite { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--edu-line); animation: lg-in .35s ease-out; }
+.lesson-bite > :first-child { margin-top: 0; } .lesson-bite > :last-child { margin-bottom: 0; }
+@media (max-width: 767px) { .edu .lesson-player-prose pre code, .edu .lesson-player-prose .lg-gap pre code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.lesson-source { margin-top: 12px; font-size: 13px; color: var(--edu-muted); }
+.lesson-source summary { min-height: 32px; cursor: pointer; font-weight: 700; }
+.edu .lesson-player-kind { padding: 0; background: none; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 700; color: var(--edu-muted); }
+.edu .lesson-player-title { color: var(--edu-ink); font-size: 25px; }
+.edu .lesson-player-sound { color: var(--edu-muted) !important; }
+.edu .lesson-player-prose, .edu .coding-visual, .edu .quiz-card { background: var(--glass); border: 1.5px solid var(--edu-line); border-radius: 24px; box-shadow: none; }
+.edu .lesson-player-prose strong { color: color-mix(in srgb, var(--step-tone, #8f6bff) 60%, var(--edu-ink)); }
+:root.dark .edu .lesson-player-prose strong { color: var(--gold); }
+.edu .lesson-player-foot { border: 0; }
+.edu .lesson-player-foot > button { border-radius: 20px; background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold); box-shadow: 0 5px 0 var(--gold-lip); }
+.edu .lesson-player-foot > button:disabled { background: var(--edu-soft); color: var(--edu-muted); box-shadow: none; }
+.edu .lesson-player-foot > .lesson-player-back { background: var(--glass); color: var(--edu-ink); border: 1.5px solid var(--edu-line); box-shadow: none; }
+.edu .quiz-option { border-width: 1.5px; border-radius: 20px; background: var(--glass); }
+.edu .quiz-option:active { border-bottom-width: 1.5px; }
+.edu .quiz-option.is-on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 20%, var(--edu-card)); color: var(--edu-ink); }
+.edu .lesson-buddy-art { width: 84px; height: 84px; object-fit: contain; border-radius: 0; background: none; }
+.edu .lesson-buddy.is-lg .lesson-buddy-art { width: 176px; height: 176px; }
+.edu .lesson-buddy-bubble { border-radius: 18px; background: var(--edu-soft); color: var(--edu-ink); }
+.edu .lesson-player-body.is-check .lesson-buddy-art { width: 64px; height: 64px; }
+
+/* ── Practice ── */
+.arena-tile, .league-tile { min-height: 196px; border: 0; border-radius: 28px; }
+.arena-tile:active, .league-tile:active { border: 0; transform: scale(.98); }
+.arena-tile { background: radial-gradient(circle at 12% 0, #4f7dff, transparent 62%), radial-gradient(circle at 92% 8%, #ff5fa0, transparent 60%), #2a1670; }
+.arena-vs { top: 16px; left: 16px; transform: rotate(-6deg); font-size: 46px; }
+.arena-vs i { -webkit-text-stroke: 0; text-shadow: none; }
+.arena-vs i:first-child { color: #9fc0ff; } .arena-vs i:last-child { color: #ffb0cf; }
+.arena-title { font-size: 22px; line-height: 1.15; text-shadow: none; }
+.arena-cta { background: var(--gold); color: var(--on-gold); box-shadow: none; }
+.edu .league-tile { background: linear-gradient(160deg, #ffe3a6, #ffb35c); color: var(--on-gold); }
+.arena-rival-av { background: linear-gradient(135deg, #8fb0ff, #ff8fc0); }
+
+/* ── Streak: the black behind the flame becomes the night itself ── */
+.streak-page { background: none; --hs-blue: var(--edu-blue); }
+:root .edu .streak-page[class] { --band: #150a42; }
+:root.dark .edu .streak-page[class] { --band: transparent; }
+.streak-page .band-rive { mix-blend-mode: screen; }
+.edu .fr-league-head { background: linear-gradient(120deg, #ffe3a6, #ffb35c); color: var(--on-gold); border-radius: 24px; }
+
+/* Small screens: the greeting page and the sheets */
+.edu-welcome-chip { border-width: 1.5px; }
+.comm-hero { background: radial-gradient(circle at 90% 0, #ff7fb4, transparent 60%), linear-gradient(120deg, #5a3bd8, #7a55f0); box-shadow: none; border-radius: 28px; }
+.hs-banner { background: #1d1250 !important; color: #f7f2ff !important; border: 1.5px solid #40307f !important; }
+/* While the icon font loads, an icon is an empty square, never its English name spilling over the text. */
+:where(.material-symbols-outlined) { flex: none; width: 1em; overflow: hidden; }
+:root:not(.icons-ready) .edu .material-symbols-outlined { color: transparent; }
+.cintro-stages > li > img, .cintro-other img { align-self: start; object-fit: contain; }
+@media (min-width: 768px) { .edu-page.cintro { padding: 24px; } }
+.arena-cta .material-symbols-outlined { font-size: 20px; }
+.edu .fr-tabs button, .edu .fr-tabs a { text-transform: none; letter-spacing: 0; }
+/* Whole-screen pages: let the sky through, or bring it along when they cover the app. */
+.edu-ob, .edu-settings-screen, .edu-gate, .edu-status { background: none; }
+.edu-gate-top { background: color-mix(in srgb, var(--edu-page-bg) 80%, transparent); border: 0; }
+.persona-gate { background: linear-gradient(rgb(247 242 255 / .94), rgb(244 236 255 / .86)), url(/edu/sky-phone.webp) center / cover, var(--edu-page-bg); }
+:root.dark .persona-gate { background: linear-gradient(rgb(12 5 40 / .62), rgb(12 5 40 / .5)), url(/edu/sky-phone.webp) center / cover, var(--edu-page-bg); }
+.persona-gate:has(.persona-nick) { place-items: center; }
+.persona-card:has(.persona-nick)::before { content: ""; width: 168px; height: 168px; margin: 0 auto; background: url(/edu/buddy-learn.webp) center / contain no-repeat; animation: cos-float 5s ease-in-out infinite; }
+.edu-set h2 { text-transform: none; letter-spacing: 0; font-size: 15px; }
+.edu .lesson-done-actions button { text-transform: none; letter-spacing: 0; border-radius: 20px; background: linear-gradient(180deg, #ffe3a6, var(--gold)); color: var(--on-gold); box-shadow: 0 5px 0 var(--gold-lip); }
+.edu .lesson-done-actions .is-ghost { background: var(--glass); color: var(--edu-ink); box-shadow: none; }
+@media (min-width: 1100px) { .edu-top { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .persona-card::before { animation: none !important; } }
+/* Short phones: the text gets the room, and scrolls if it still needs more. */
+@media (max-height: 700px) {
+  .edu .lesson-player-title { font-size: 21px; }
+  .edu .lesson-buddy-art, .edu .lesson-player-body.is-check .lesson-buddy-art { width: 52px; height: 52px; }
+  .edu .lesson-player-body { gap: 10px; padding-bottom: 10px; }
+}

@@ -1,4 +1,5 @@
 // Khoá Python — cùng hình dạng với ../sql/index.js; ../index.js đăng ký nó cho API (?course=python).
+import { withGuess } from "../withGuess.js";
 import { OUTLINE, STEP_IDS } from "./stages.js";
 import py1 from "./steps/py1.js";
 import py2 from "./steps/py2.js";
@@ -67,5 +68,5 @@ const OUTLINED = OUTLINE.map(([stage, title], index) => {
 
 // Chỉ phát ra step đã soạn và chặng có bài: khoá soạn từ đầu tới cuối nên step đã soạn luôn
 // là một đoạn đầu liền mạch, from/to của chặng vẫn đúng chỉ số.
-export const WEB_COURSES = OUTLINED.filter((step) => !step.draft);
+export const WEB_COURSES = OUTLINED.filter((step) => !step.draft).map(withGuess(new URL("./guess.json", import.meta.url)));
 export const STAGES = ALL_STAGES.filter((stage) => WEB_COURSES.some((step) => step.stage === stage.id));

@@ -1,4 +1,4 @@
-# Render Blueprint — máy chủ Education Hugo (workspace riêng, gói Free).
+# Render Blueprint — máy chủ Hugo Lab (workspace riêng, gói Free).
 services:
   - type: web
     name: education-hugo-api

@@ -3,7 +3,7 @@ import i18n from "../i18n/config";
 import { eduLang } from "./eduText";
 import { partner } from "../config/partner";
 
-/** Ngọc — điểm tiêu được của Education Hugo . */
+/** Ngọc — điểm tiêu được của Hugo Lab . */
 const UNIT = { vi: "Ngọc", en: "gems", zh: "宝石" };
 const LOCALE = { vi: "vi-VN", en: "en-US", zh: "zh-CN" };
 

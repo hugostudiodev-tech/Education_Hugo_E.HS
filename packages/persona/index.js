@@ -1,5 +1,5 @@
 // Persona — danh tính hiển thị CÔNG KHAI của một tài khoản Hugo Studio (biệt danh + nhân vật
-// pixel-art), dùng chung cho Education Hugo và mọi web/app sau này, kể cả web khách ngoài
+// pixel-art), dùng chung cho Hugo Lab và mọi web/app sau này, kể cả web khách ngoài
 // Hugo Studio. Không bao giờ chứa tên thật, email hay ảnh thật.
 //
 //   luật kiểm (web + máy chủ):  checkNickname, checkAvatar

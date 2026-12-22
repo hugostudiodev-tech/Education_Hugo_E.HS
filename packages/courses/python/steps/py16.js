@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Vòng lặp **for** — làm lại một việc nhiều lần.
 - **range()** với 1, 2, 3 tham số.
 - **Biến chạy** đổi giá trị mỗi vòng.

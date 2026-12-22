@@ -32,6 +32,6 @@ export function needsWelcome() {
   try {
     return JSON.parse(localStorage.getItem(KEY) || "null")?.v !== VERSION;
   } catch {
-    return false; // không có bộ nhớ (chế độ riêng tư chặn): đừng chặn người học mỗi lần tải
+    return false; // không có bộ nhớ (chế độ riêng tư chặn): đừng chặn người dùng mỗi lần tải
   }
 }

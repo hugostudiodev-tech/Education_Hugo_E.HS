@@ -62,9 +62,9 @@ Chen (1976) bổ sung **mô hình thực thể–quan hệ** để thiết kế 
     {
       section: "research",
       title: "Chuẩn hoá và tài liệu MySQL",
-      body: `Codd (1971) định nghĩa các **dạng chuẩn** để tránh *dị thường cập nhật*: sửa một sự thật ở chỗ này nhưng quên chỗ khác, khiến dữ liệu tự mâu thuẫn. Giáo trình cơ sở dữ liệu kinh điển của Silberschatz và cộng sự vẫn dạy đúng trình tự 1NF → 2NF → 3NF.
+      body: `Codd (1971) định nghĩa các **dạng chuẩn** để tránh *dị thường cập nhật*: sửa một sự thật ở chỗ này nhưng quên chỗ khác, khiến dữ liệu tự mâu thuẫn. Cuốn sách cơ sở dữ liệu kinh điển của Silberschatz và cộng sự vẫn đi đúng trình tự 1NF → 2NF → 3NF.
 
-Chi tiết về kiểu dữ liệu, bộ ký tự và khoá ngoại tra ở tài liệu chính thức của MySQL; MariaDB tương thích ở mọi phần dùng trong khoá này.
+Chi tiết về kiểu dữ liệu, bộ ký tự và khoá ngoại tra ở tài liệu chính thức của MySQL; MariaDB tương thích ở mọi phần dùng ở đây.
 
 > Silberschatz, A., Korth, H.F. and Sudarshan, S. (2019) *Database System Concepts*. 7th edn. New York: McGraw-Hill.
 >
@@ -91,7 +91,7 @@ Mỗi câu kéo theo một ràng buộc: "mỗi bài tối đa một lần" → 
 | id | author | author_email | body | liked_by |
 |---|---|---|---|---|
 | 1 | lan.code | lan@vd.vn | Chào Nhịp | minh.dev,an.ui |
-| 2 | lan.code | lan@vd.vn | Học SQL | minh.dev |
+| 2 | lan.code | lan@vd.vn | Mê SQL | minh.dev |
 
 Ba vấn đề:
 
@@ -176,7 +176,7 @@ Khi nào **cố ý** phá chuẩn? Khi đo thấy chậm thật — ví dụ lư
 **Bảng mã đối chiếu** (collation) quyết định so sánh và sắp xếp chữ:
 
 - \`utf8mb4_unicode_ci\`: theo chuẩn Unicode; \`ci\` = *case-insensitive*, nên \`Lan\` và \`lan\` bị coi là **trùng** khi kiểm UNIQUE — đúng điều ta muốn với tên người dùng.
-- MySQL 8 còn có \`utf8mb4_0900_ai_ci\` (chuẩn Unicode 9.0); MariaDB 10.4 của XAMPP chưa có, nên khoá này dùng \`utf8mb4_unicode_ci\` để chạy được ở cả hai.
+- MySQL 8 còn có \`utf8mb4_0900_ai_ci\` (chuẩn Unicode 9.0); MariaDB 10.4 của XAMPP chưa có, nên ở đây dùng \`utf8mb4_unicode_ci\` để chạy được ở cả hai.
 
 Đặt bộ ký tự ngay ở **cơ sở dữ liệu**, mọi bảng sẽ kế thừa.`,
     },
@@ -218,7 +218,7 @@ Lỡ tạo sai bảng mã: chọn \`nhip\` → tab **Thao tác** → mục *Bả
 
 Chọn *PRIMARY* ở cột Chỉ mục của \`id\` sẽ bật hộp thoại *Thêm chỉ mục* — bấm **Thực hiện** để xác nhận. Kéo xuống cuối, kiểm *Bộ máy lưu trữ* là **InnoDB** rồi bấm **Lưu**.
 
-Giao diện tiện để học, nhưng không ghi lại được. Bạn sẽ dùng cách thứ hai: tệp SQL.`,
+Giao diện tiện để thử, nhưng không ghi lại được. Bạn sẽ dùng cách thứ hai: tệp SQL.`,
     },
     {
       section: "core",

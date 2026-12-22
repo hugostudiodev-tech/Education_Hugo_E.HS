@@ -149,7 +149,7 @@ Content-Length: 1532
       body: `- **Frontend** — chạy trên máy người dùng: HTML (cấu trúc), CSS (trình bày), JavaScript (hành vi).
 - **Backend** — chạy trên máy chủ: PHP (xử lý), MySQL (lưu dữ liệu).
 
-Luật an toàn quan trọng nhất của cả khoá: **mọi thứ ở frontend người dùng sửa được**. Kiểm tra dữ liệu ở frontend chỉ để tiện; kiểm tra thật **luôn ở backend**.`,
+Luật an toàn quan trọng nhất của cả hành trình: **mọi thứ ở frontend người dùng sửa được**. Kiểm tra dữ liệu ở frontend chỉ để tiện; kiểm tra thật **luôn ở backend**.`,
     },
     {
       section: "apply",

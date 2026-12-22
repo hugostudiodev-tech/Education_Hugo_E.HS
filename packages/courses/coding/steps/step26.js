@@ -7,10 +7,10 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Từ bài học tới sản phẩm của bạn",
+      title: "Từ bước nhỏ tới sản phẩm của bạn",
       body: `Bạn đã đi hết sáu chặng: từ HTML tĩnh tới một mạng xã hội **an toàn, nhanh, có tài liệu, chạy thật trên Internet**. Nhịp giờ là của bạn để biến thành một sản phẩm mang dấu ấn riêng.
 
-**Dự án hoàn tất** là phần cuối cùng và quan trọng nhất của khoá: bạn tự thêm **ít nhất 5 tính năng mới** và **3 trang liên kết** vào Nhịp, áp dụng mọi thứ đã học — thiết kế CSDL, bảo mật, hiệu năng, MVC, tài liệu.
+**Dự án hoàn tất** là phần cuối cùng và quan trọng nhất của khoá: bạn tự thêm **ít nhất 5 tính năng mới** và **3 trang liên kết** vào Nhịp, áp dụng mọi thứ đã gặp — thiết kế CSDL, bảo mật, hiệu năng, MVC, tài liệu.
 
 Đây không phải bài tập chép theo. Đây là lúc chứng minh bạn **tự làm được** một sản phẩm web từ đầu tới cuối.`,
     },
@@ -40,7 +40,7 @@ Dự án hoàn tất là **thêm cái của bạn** vào nền đó — không c
       section: "visual",
       title: "Vòng đời một tính năng",
       visual: "feature-lifecycle",
-      body: `Mỗi tính năng mới đi qua đúng các bước bạn đã học:
+      body: `Mỗi tính năng mới đi qua đúng các bước bạn đã quen:
 
 1. **Thiết kế dữ liệu** — cần bảng/cột mới nào? Quan hệ gì? (chặng 2)
 2. **Model** — hàm SQL có tham số hoá, trong \`src/\`. (chặng 2–3)
@@ -54,7 +54,7 @@ Bỏ bước nào là nợ kỹ thuật. Làm đủ sáu bước cho **một** t
     {
       section: "research",
       title: "Dự án hoàn tất trong giáo dục",
-      body: `**Dự án hoàn tất** (capstone) là hình thức đánh giá tổng hợp được dùng rộng rãi trong giáo dục kỹ thuật: thay vì kiểm tra từng mảnh kiến thức rời, người học **tích hợp** mọi thứ đã học vào một sản phẩm thật. CS50 của Harvard kết thúc bằng một *final project* do sinh viên tự chọn và tự xây — đúng tinh thần này.
+      body: `**Dự án hoàn tất** (capstone) là hình thức đánh giá tổng hợp được dùng rộng rãi trong giáo dục kỹ thuật: thay vì kiểm tra từng mảnh kiến thức rời, bạn **tích hợp** mọi thứ đã gặp vào một sản phẩm thật. CS50 của Harvard kết thúc bằng một *final project* do sinh viên tự chọn và tự xây — đúng tinh thần này.
 
 Giá trị của capstone nằm ở ba chữ: **integration** (ghép mọi kỹ năng), **ownership** (tự quyết, tự chịu trách nhiệm), và **demonstration** (chứng minh năng lực qua sản phẩm, không qua lý thuyết).
 
@@ -213,7 +213,7 @@ Trả lời được những câu này nghĩa là bạn **thật sự hiểu** c
     {
       section: "apply",
       title: "Nghiệm thu dự án hoàn tất",
-      body: `**Mã nguồn bản hoàn chỉnh:** [tải nhip-hoan-chinh.zip](/downloads/coding/nhip-hoan-chinh.zip) — giải nén để đối chiếu với bài của bạn (code và giáo trình đồng bộ).\n\n- [ ] ≥ 5 tính năng mới, mỗi tính năng hoạt động thật.
+      body: `**Mã nguồn bản hoàn chỉnh:** [tải nhip-hoan-chinh.zip](/downloads/coding/nhip-hoan-chinh.zip) — giải nén để đối chiếu với bài của bạn (code và bài viết đồng bộ).\n\n- [ ] ≥ 5 tính năng mới, mỗi tính năng hoạt động thật.
 - [ ] ≥ 3 trang có địa chỉ riêng, liên kết nhau.
 - [ ] Mọi tính năng mới: kiểm đầu vào, POST có CSRF, kiểm quyền; không lỗ hổng.
 - [ ] Không lỗi N+1 rõ ràng; truy vấn nặng có chỉ mục.
@@ -229,7 +229,7 @@ Trả lời được những câu này nghĩa là bạn **thật sự hiểu** c
       title: "Lời kết",
       body: `Nhìn lại: bạn khởi đầu từ một trang HTML tĩnh và kết thúc với một mạng xã hội thật — biết thiết kế cơ sở dữ liệu, viết PHP an toàn, chống những lỗ hổng phổ biến nhất, tối ưu hiệu năng, tổ chức mã sạch, và đưa sản phẩm ra thế giới.
 
-Quan trọng hơn mọi dòng mã: bạn học được **cách tư duy** của một lập trình viên — đo trước khi tối ưu, không tin dữ liệu người dùng, tài liệu là một phần của xong, và luôn hỏi "điều gì có thể hỏng?".
+Quan trọng hơn mọi dòng mã: bạn có được **cách tư duy** của một lập trình viên — đo trước khi tối ưu, không tin dữ liệu người dùng, tài liệu là một phần của xong, và luôn hỏi "điều gì có thể hỏng?".
 
 Nhịp chỉ là khởi đầu. Mọi ứng dụng web bạn gặp sau này đều xây trên cùng những nguyên lý ấy. Chúc mừng bạn đã hoàn thành khoá Coding — **Độc quyền bởi Hugo Studio**.`,
     },

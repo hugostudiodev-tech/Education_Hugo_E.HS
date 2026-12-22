@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **input()** — chương trình hỏi, người dùng trả lời.
 - input() **luôn trả về xâu** (str).
 - Đổi câu trả lời sang số trước khi tính.
@@ -19,7 +19,7 @@ export default {
       title: "Chương trình biết hỏi",
       body: `Đến giờ chương trình của bạn luôn in ra cùng một thứ. Với **input()**, nó hỏi người dùng và làm theo câu trả lời.
 
-Trong khoá học, câu trả lời được gõ sẵn ở ô **Dữ liệu nhập** (mỗi dòng là một lần trả lời). Sửa tên trong ô đó rồi chạy lại.`,
+Ở đây, câu trả lời được gõ sẵn ở ô **Dữ liệu nhập** (mỗi dòng là một lần trả lời). Sửa tên trong ô đó rồi chạy lại.`,
       py: { code: 'ten = input("Bạn tên gì? ")\nprint("Chào " + ten + ", chào mừng tới Sổ Lớp!")', stdin: "Minh Anh" },
     },
     {
@@ -82,7 +82,7 @@ bien = input("Câu hỏi hiện ra: ")
       title: "Khi người dùng gõ sai",
       body: `Nếu người dùng gõ \`tám\` thay vì \`8\`, \`float("tám")\` báo **ValueError** và chương trình dừng.
 
-Hiện tại hãy chấp nhận điều đó. Ở chặng 7, bạn sẽ học **try / except** để bắt lỗi và hỏi lại một cách lịch sự. Thử sửa ô Dữ liệu nhập thành \`tám\` để xem lỗi trông thế nào.`,
+Hiện tại hãy chấp nhận điều đó. Ở chặng 7, bạn sẽ gặp **try / except** để bắt lỗi và hỏi lại một cách lịch sự. Thử sửa ô Dữ liệu nhập thành \`tám\` để xem lỗi trông thế nào.`,
       py: { code: 'diem = float(input("Điểm: "))\nprint("Bạn được", diem, "điểm")', stdin: "8" },
     },
     {

@@ -1,4 +1,4 @@
-# Khoá học Education Hugo
+# Khoá học Hugo Lab
 
 Mỗi khoá một thư mục, cùng một cấu trúc — web (lazy chunk), máy chủ (chấm bài, phát
 bài theo ngôn ngữ) và script đều import thẳng bằng đường dẫn tương đối.
@@ -26,3 +26,9 @@ Quy trình cho một step: soạn tiếng Việt trong `steps/` → `npm run che
 
 Mở khoá 2 cần thêm: id step không trùng khoá 1, route API theo khoá (hiện
 `/api/coder-lessons` chỉ phục vụ `coding/`), `check:coder-content` nhận tham số khoá.
+
+## Vừa học vừa chơi
+
+- Thứ tự bài nhỏ (`coding/lessons.js`): xem → làm → làm tiếp + chuyện hậu trường → áp dụng → trắc nghiệm.
+- Trò chơi dựng từ chính slide, không soạn riêng: `packages/shared/lessonPlay.js`. Ô chạy thử của khoá Web: `coding/live.js`.
+- Sửa code Python trong slide xong thì chạy `node scripts/generate-guess.mjs`, rồi `npm run check:lesson-play`.

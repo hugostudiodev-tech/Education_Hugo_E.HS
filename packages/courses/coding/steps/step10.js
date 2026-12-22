@@ -53,7 +53,7 @@ Hệ quả thực tế:
       title: "SQL: từ SEQUEL tới chuẩn ISO",
       body: `Chamberlin và Boyce (IBM) thiết kế SEQUEL năm 1974 để người không phải lập trình viên cũng hỏi được dữ liệu bằng câu gần tiếng Anh; tên rút lại thành SQL. Từ 1987, SQL là chuẩn quốc tế ISO/IEC 9075 và vẫn được cập nhật (bản gần nhất SQL:2023).
 
-Vì là chuẩn, các truy vấn trong khoá này chạy gần như nguyên vẹn trên MySQL, MariaDB, PostgreSQL hay SQLite; khác biệt nằm ở phần mở rộng riêng của từng hệ.
+Vì là chuẩn, các truy vấn ở đây chạy gần như nguyên vẹn trên MySQL, MariaDB, PostgreSQL hay SQLite; khác biệt nằm ở phần mở rộng riêng của từng hệ.
 
 > Chamberlin, D.D. and Boyce, R.F. (1974) 'SEQUEL: A structured English query language', *Proceedings of the 1974 ACM SIGFIDET Workshop*, pp. 249–264. doi:10.1145/800296.811515
 >
@@ -279,7 +279,7 @@ Bốn tính chất **ACID**: *Atomicity* (trọn vẹn), *Consistency* (nhất q
       },
       body: `Tab **Duyệt** chạy \`SELECT * FROM bảng\` với phân trang sẵn. Bấm tên cột để sắp xếp, bấm **Sửa** để đổi một ô.
 
-Sau mỗi thao tác bằng giao diện, phpMyAdmin hiện **câu SQL nó vừa chạy** ở khung xanh. Đọc câu đó là cách học SQL rất nhanh: bạn thấy giao diện được dịch thành lệnh như thế nào.`,
+Sau mỗi thao tác bằng giao diện, phpMyAdmin hiện **câu SQL nó vừa chạy** ở khung xanh. Đọc câu đó là cách làm quen SQL rất nhanh: bạn thấy giao diện được dịch thành lệnh như thế nào.`,
     },
     {
       section: "apply",
@@ -290,7 +290,7 @@ Sau mỗi thao tác bằng giao diện, phpMyAdmin hiện **câu SQL nó vừa c
 USE nhip;
 
 INSERT INTO users (username, display_name, email, password_hash, bio) VALUES
-  ('lan.code',   'Lan Nguyễn',  'lan@example.com',  '$2y$12$N5Wu3hqguk6TTH.jPPJivOQRthZmktD.s3.9PaR7vPoAsVb1oWh4G', 'Học Coding để tự làm mạng xã hội của mình.'),
+  ('lan.code',   'Lan Nguyễn',  'lan@example.com',  '$2y$12$N5Wu3hqguk6TTH.jPPJivOQRthZmktD.s3.9PaR7vPoAsVb1oWh4G', 'Viết code để tự làm mạng xã hội của mình.'),
   ('minh.dev',   'Minh Trần',   'minh@example.com', '$2y$12$N5Wu3hqguk6TTH.jPPJivOQRthZmktD.s3.9PaR7vPoAsVb1oWh4G', 'Front-end, thích CSS hơn cà phê.'),
   ('an.ui',      'An Phạm',     'an@example.com',   '$2y$12$N5Wu3hqguk6TTH.jPPJivOQRthZmktD.s3.9PaR7vPoAsVb1oWh4G', 'Thiết kế giao diện, mê màu pastel.'),
   ('khoa.data',  'Khoa Lê',     'khoa@example.com', '$2y$12$N5Wu3hqguk6TTH.jPPJivOQRthZmktD.s3.9PaR7vPoAsVb1oWh4G', 'SQL mỗi ngày.'),
@@ -298,14 +298,14 @@ INSERT INTO users (username, display_name, email, password_hash, bio) VALUES
 
 -- Thời điểm tính lùi từ NOW() để bảng tin lúc nào cũng "mới".
 INSERT INTO posts (user_id, parent_id, body, created_at) VALUES
-  (1, NULL, 'Hôm nay mình bắt đầu học Coding!',                         NOW() - INTERVAL 3 DAY),
+  (1, NULL, 'Hôm nay mình bắt đầu Coding!',                         NOW() - INTERVAL 3 DAY),
   (2, NULL, 'CSS flexbox cứu cả buổi chiều.',                          NOW() - INTERVAL 2 DAY),
   (1, NULL, 'Box model: content, padding, border, margin.',             NOW() - INTERVAL 30 HOUR),
   (3, NULL, 'Màu nhấn chỉ nên có một. Nhiều màu quá là hết nhấn.',     NOW() - INTERVAL 20 HOUR),
   (4, NULL, 'JOIN không đáng sợ: chỉ là ghép hai bảng theo một cột.',   NOW() - INTERVAL 9 HOUR),
   (2, 5,    'Đồng ý! LEFT JOIN mới là thứ hay quên.',                   NOW() - INTERVAL 8 HOUR),
   (5, NULL, 'Nhắc nhẹ: đừng bao giờ nối chuỗi vào câu SQL.',            NOW() - INTERVAL 5 HOUR),
-  (1, 7,    'Ghi nhớ! Step 11 sẽ học prepared statement.',              NOW() - INTERVAL 4 HOUR),
+  (1, 7,    'Ghi nhớ! Step 11 có prepared statement.',              NOW() - INTERVAL 4 HOUR),
   (4, 5,    'Ví dụ: đếm số tim của mỗi bài cần LEFT JOIN + GROUP BY.',  NOW() - INTERVAL 3 HOUR),
   (3, NULL, 'Ai có mẹo chọn font tiếng Việt đẹp không?',                NOW() - INTERVAL 2 HOUR),
   (1, NULL, 'Nhịp đã đọc dữ liệu từ MySQL rồi!',                        NOW() - INTERVAL 25 MINUTE);

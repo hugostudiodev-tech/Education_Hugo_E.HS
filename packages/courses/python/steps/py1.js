@@ -4,19 +4,19 @@ export default {
   lang: "python",
   file: "so_lop/xin_chao.py",
   duration: "40 phút",
-  summary: "Biết Python là gì, vì sao nó được dạy ở trường, và tự chạy những dòng print() đầu tiên ngay trong trình duyệt.",
+  summary: "Biết Python là gì, vì sao nó có mặt ở nhiều trường, và tự chạy những dòng print() đầu tiên ngay trong trình duyệt.",
   slides: [
     {
       section: "intro",
-      title: "Chào mừng tới khoá Python",
+      title: "Chào mừng tới Python",
       body: `Trong 40 step, bạn sẽ tự tay xây **Sổ Lớp** — một trợ lý nhỏ cho lớp học: tính điểm trung bình, xếp loại học lực, quản lý quỹ lớp, đọc bảng điểm từ tệp và cả một trò chơi đố vui để ôn bài.
 
-Mỗi step đi theo cùng trình tự: **giới thiệu → minh hoạ → tìm hiểu → lên ý tưởng → kiến thức chính → áp dụng vào Sổ Lớp → trắc nghiệm**. Muốn qua step, bài trắc nghiệm cuối phải đạt **từ 60%**.`,
+Mỗi bài chỉ vài phút: **xem → thử → chơi**. Cuối step có vài câu đố, đúng từ **60%** là qua.`,
     },
     {
       section: "intro",
       title: "Không cần cài gì",
-      body: `Mọi ô code trong khoá chạy **Python thật ngay trong trình duyệt** — trên máy tính, máy ở phòng tin hay cả điện thoại.
+      body: `Mọi ô code ở đây chạy **Python thật ngay trong trình duyệt** — trên máy tính, máy ở phòng tin hay cả điện thoại.
 
 - Gõ code vào ô, bấm **Chạy** (hoặc Ctrl/⌘ + Enter).
 - Lần chạy đầu cần vài giây để tải Python về máy; từ lần sau gần như tức thì.
@@ -26,7 +26,7 @@ Tới step cuối của khoá, bạn sẽ cài Python lên máy để chạy S�
     },
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Python là gì và vì sao nó phổ biến đến vậy.
 - **Chương trình** là gì, máy tính chạy nó thế nào.
 - Lệnh **print()** — in chữ và số ra màn hình.
@@ -71,9 +71,9 @@ Mục tiêu của Python từ đầu: **dễ đọc như tiếng Anh**. Ngày na
 - **Khoa học**: nhà vật lý, sinh học, khí tượng dùng Python để xử lý số liệu.
 - **Web**: nhiều trang lớn có phần máy chủ viết bằng Python.
 - **Tự động hoá**: đổi tên 500 tệp ảnh, gửi thư hàng loạt — vài dòng Python.
-- **Trường học**: môn Tin học THPT ở Việt Nam dạy lập trình bằng Python.
+- **Trường học**: môn Tin học THPT ở Việt Nam có dùng Python để lập trình.
 
-Vì vậy học Python không chỉ để thi: đó là công cụ bạn dùng được ở gần như mọi ngành.
+Vì vậy biết Python không chỉ để thi: đó là công cụ bạn dùng được ở gần như mọi ngành.
 
 > Python Software Foundation (n.d.) *Applications for Python*. Available at: https://www.python.org/about/apps/`,
     },
@@ -101,7 +101,7 @@ Python cho phép viết chương trình ngắn mà không cần khai báo kiểu
 4. Tìm 3 bạn điểm cao nhất.
 5. Ra câu đố ngẫu nhiên để cả lớp ôn bài.
 
-Mỗi việc là một phần của Sổ Lớp, và mỗi chặng của khoá học mở khoá một phần.`,
+Mỗi việc là một phần của Sổ Lớp, và mỗi chặng ở đây mở khoá một phần.`,
     },
     {
       section: "core",

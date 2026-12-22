@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Một bảng Excel \"tất cả trong một\" trông tiện — cho tới khi Lan đổi số điện thoại và bạn phải sửa 30 dòng, sót 1 dòng là dữ liệu mâu thuẫn. **Chuẩn hoá** là quy trình tách bảng để mỗi sự thật chỉ nằm một chỗ.",
     },
     {

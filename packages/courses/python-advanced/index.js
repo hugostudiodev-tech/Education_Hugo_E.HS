@@ -1,3 +1,4 @@
+import { withGuess } from "../withGuess.js";
 import { OUTLINE, STEP_IDS } from "./stages.js";
 import step1 from "./steps/step1.js";
 import step2 from "./steps/step2.js";
@@ -60,6 +61,6 @@ export const WEB_COURSES = OUTLINE.map(([stage, title], index) => ({
   stage,
   title: `${index + 1}. ${title}`,
   practiceType: "slides",
-}));
+})).map(withGuess(new URL("./guess.json", import.meta.url)));
 
 export const localizeCourse = (course) => course;

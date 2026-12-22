@@ -4,13 +4,13 @@ import { detectInstallTarget } from "../config/platform";
 import { promptInstall } from "./eduHead";
 import { useEduText } from "./eduText";
 
-/** "EDUCATION HUGO", dưới là dòng nhỏ "Developed by Hugo Studio" (giữ nguyên tiếng Anh ở mọi ngôn ngữ). */
+/** "HUGO LAB", dưới là dòng nhỏ "Developed by Hugo Studio" (giữ nguyên tiếng Anh ở mọi ngôn ngữ). */
 export function EduBrand({ to = "/learn" }) {
   return (
     <Link to={to} className="edu-brand">
-      <img src="/edu/buddy-learn.svg" alt="" className="edu-brand-mark" />
+      <img src="/edu/zodiac/3d/geminus.webp" alt="" className="edu-brand-mark" />
       <span className="edu-brand-text">
-        <b>EDUCATION HUGO</b>
+        <b>HUGO LAB</b>
         <small>Developed by Hugo Studio</small>
       </span>
     </Link>

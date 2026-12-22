@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **elif** = "else if": thêm nhánh thứ ba, thứ tư…
 - Chỉ **nhánh đúng đầu tiên** được chạy.
 - **Thứ tự** điều kiện quyết định kết quả.

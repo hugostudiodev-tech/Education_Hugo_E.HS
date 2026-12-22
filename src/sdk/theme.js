@@ -1,6 +1,6 @@
 // Quy tắc tuỳ biến giao diện: chỉ đổi được các token dưới đây, mỗi token có luật
 // kiểm riêng. Giá trị sai luật bị BỎ QUA (giữ mặc định) và in cảnh báo, để giao
-// diện luôn giống Education Hugo và không vỡ bố cục.
+// diện luôn giống Hugo Lab và không vỡ bố cục.
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const FONT = /^[\w\s"',-]{1,120}$/;
 

@@ -1,4 +1,4 @@
-// Cài đặt cá nhân của Education Hugo — lưu trên máy chủ (EduLearner) để mọi
+// Cài đặt cá nhân của Hugo Lab — lưu trên máy chủ (EduLearner) để mọi
 // máy cùng tài khoản dùng chung; client và máy chủ cùng làm sạch bằng hàm này.
 
 export const EDU_GOALS = [1, 2, 3, 5];
@@ -13,7 +13,7 @@ export const EDU_DEFAULT_PREFS = Object.freeze({
   notifyAccount: true,
   notifySecurity: true,
   notifyEmail: true,
-  theme: 'system',
+  theme: 'dark', // bầu trời đêm là giao diện gốc; ai đã chọn sáng / theo máy thì giữ nguyên
   textSize: 'md',
   sound: true,
   colorSafe: false, // bảng màu cho người mù màu (Okabe-Ito): đúng/sai = xanh dương/cam thay xanh lá/đỏ

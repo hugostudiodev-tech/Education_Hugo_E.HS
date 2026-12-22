@@ -96,9 +96,9 @@ function Ad({ post, onChange }) {
   };
   return (
     <article className="comm-post">
-      <img className="comm-mascot" src={`/edu/${post.author?.mascot || "cast-1"}.svg`} alt="" width="44" height="44" />
+      <img className="comm-mascot" src={`/edu/${post.author?.mascot || "cast-1"}.webp`} alt="" width="44" height="44" />
       <div className="comm-post-main">
-        <header><b>Education Hugo</b><span className="comm-admin">Admin</span><time dateTime={post.createdAt}>{ago(post.createdAt, lang)}</time>{translation.from && <span className="comm-lang">{langName(translation.from)}</span>}</header>
+        <header><b>Hugo Lab</b><span className="comm-admin">Admin</span><time dateTime={post.createdAt}>{ago(post.createdAt, lang)}</time>{translation.from && <span className="comm-lang">{langName(translation.from)}</span>}</header>
         {post.title && <h2 className="comm-title">{post.title}</h2>}
         <RichText text={preview?.kind === "image" ? shown.replace(preview.url, "").trim() : shown} />
         {translation.busy && <small className="comm-tr is-busy">{t("community.translating")}</small>}
@@ -128,9 +128,9 @@ export default function EduCommunity() {
   const update = (next) => setPosts((all) => all.map((post) => post.key === next.key ? next : post));
   return (
     <section className="edu-page comm">
-      <header className="comm-hero"><div><h1 className="edu-page-title">{t("community.title")}</h1><p className="comm-lead">{t("community.lead")}</p></div><div className="comm-hero-cast" aria-hidden="true">{[2, 5, 7].map((n, i) => <img key={n} src={`/edu/cast-${n}.svg`} alt="" width="56" height="56" style={{ "--i": i }} />)}</div></header>
+      <header className="comm-hero"><div><h1 className="edu-page-title">{t("community.title")}</h1><p className="comm-lead">{t("community.lead")}</p></div><div className="comm-hero-cast" aria-hidden="true">{[2, 5, 7].map((n, i) => <img key={n} src={`/edu/cast-${n}.webp`} alt="" width="56" height="56" style={{ "--i": i }} />)}</div></header>
       <DeveloperPromo />
-      {posts === null ? <EduStatus kind="loading" compact /> : posts.length === 0 ? <div className="comm-empty is-art"><img src="/edu/buddy-learn.svg" alt="" width="120" height="120" /><p>{t("community.empty")}</p></div> : posts.map((post) => <Ad key={post.key} post={post} onChange={update} />)}
+      {posts === null ? <EduStatus kind="loading" compact /> : posts.length === 0 ? <div className="comm-empty is-art"><img src="/edu/buddy-learn.webp" alt="" width="120" height="120" /><p>{t("community.empty")}</p></div> : posts.map((post) => <Ad key={post.key} post={post} onChange={update} />)}
       {more && <button type="button" className="edu-btn is-ghost comm-more" onClick={() => load(posts.at(-1).createdAt)}>{t("community.more")}</button>}
     </section>
   );

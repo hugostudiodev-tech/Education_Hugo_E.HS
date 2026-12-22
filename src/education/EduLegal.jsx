@@ -3,7 +3,7 @@ import { UPDATED, UPDATED_LABEL, legalFor } from "./legalText";
 import { useEduText } from "./eduText";
 
 /**
- * Điều khoản · Quyền riêng tư · Quy tắc cộng đồng của Education Hugo (/terms, /privacy, /guidelines).
+ * Điều khoản · Quyền riêng tư · Quy tắc cộng đồng của Hugo Lab (/terms, /privacy, /guidelines).
  * Ba bản vi/en/zh — giao diện ngôn ngữ nào hiện bản đó (lang đúng để trình đọc màn hình đọc đúng giọng).
  */
 const LEGAL_LANGS = ["vi", "en", "zh"];

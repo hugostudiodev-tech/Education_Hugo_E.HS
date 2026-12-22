@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { cleanEduPrefs } from "../../packages/shared/eduPrefs";
+import { cleanEduPrefs, EDU_DEFAULT_PREFS } from "../../packages/shared/eduPrefs";
 
 const CACHE_KEY = "edu.prefs";
 const SOUND_KEY = "coding.sound"; // LessonPlayer đọc khoá này
@@ -14,11 +14,10 @@ function readCache() {
  * Trả cỡ chữ để vỏ ngoài gắn lớp.
  */
 export function useEduPrefs(serverPrefs) {
-  const prefs = serverPrefs ? cleanEduPrefs(serverPrefs) : readCache();
+  const prefs = serverPrefs ? cleanEduPrefs(serverPrefs) : readCache() || EDU_DEFAULT_PREFS;
 
   useEffect(() => {
-    if (!prefs) return undefined;
-    try {
+    if (serverPrefs) try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(prefs));
       localStorage.setItem(SOUND_KEY, prefs.sound ? "on" : "off");
     } catch { /* chỉ mất bản sao trên máy */ }
@@ -26,14 +25,13 @@ export function useEduPrefs(serverPrefs) {
     const root = document.documentElement;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
-      if (prefs.theme === "system") delete root.dataset.theme;
-      else root.dataset.theme = prefs.theme;
+      root.dataset.theme = prefs.theme;
       root.classList.toggle("dark", prefs.theme === "dark" || (prefs.theme === "system" && media.matches));
       root.classList.toggle("edu-cvd", Boolean(prefs.colorSafe)); // bảng màu cho người mù màu
     };
     apply();
     return () => { delete root.dataset.theme; };
-  }, [prefs?.theme, prefs?.sound, prefs?.colorSafe]); // eslint-disable-line react-hooks/exhaustive-deps -- chỉ đổi khi giá trị đổi
+  }, [prefs.theme, prefs.sound, prefs.colorSafe]); // eslint-disable-line react-hooks/exhaustive-deps -- chỉ đổi khi giá trị đổi
 
-  return prefs?.textSize || "md";
+  return prefs.textSize || "md";
 }

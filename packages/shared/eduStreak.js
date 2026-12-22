@@ -1,4 +1,4 @@
-// Chuỗi lửa của Education Hugo — "điểm danh bằng việc học". Hàm thuần, máy chủ
+// Chuỗi lửa của Hugo Lab — "điểm danh bằng việc học". Hàm thuần, máy chủ
 // (EduLearner) và giao diện (lịch, câu chuyện) dùng chung một luật.
 //
 // Luật (yêu cầu của chủ dự án, 31/10/2026):
@@ -146,16 +146,16 @@ export function stageOf(count) {
 }
 
 /**
- * Chữ push Education Hugo kiểu Duolingo: Hugo tự xưng, ngắn, vui. KHÔNG emoji bàn phím (quy ước toàn hệ thống: chỉ đồ hoạ riêng). Mỗi khoá có
+ * Chữ push Hugo Lab kiểu Duolingo: Hugo tự xưng, ngắn, vui. KHÔNG emoji bàn phím (quy ước toàn hệ thống: chỉ đồ hoạ riêng). Mỗi khoá có
  * vài câu xoay vòng (`vars.v` = số thứ tự, máy chủ đặt theo ngày) để nhắc mỗi ngày không lặp.
  * Máy chủ chọn ngôn ngữ theo từng thiết bị; hộp thông báo dựng lại từ khoá + vars đã lưu.
  */
 export const STREAK_PUSH = {
   vi: {
     remind: [
-      ['Chào bạn! Hugo đây.', 'Tới giờ học rồi. Chỉ 5 phút cho một bài nhỏ là chuỗi {n} ngày cháy thêm một ngày.'],
-      ['Nghỉ tay chút không?', 'Bài học không tự học được đâu nha. Chuỗi {n} ngày đang chờ bạn.'],
-      ['Chào bạn! Hugo đây.', 'Cho thời gian dùng điện thoại đáng giá hơn nào — học một bài nhỏ ngay nhé!'],
+      ['Chào bạn! Hugo đây.', 'Tới giờ khám phá rồi. Chỉ 5 phút cho một bài nhỏ là chuỗi {n} ngày cháy thêm một ngày.'],
+      ['Nghỉ tay chút không?', 'Lửa Nhỏ đang ngóng bạn đó nha. Chuỗi {n} ngày đang chờ bạn.'],
+      ['Chào bạn! Hugo đây.', 'Cho thời gian dùng điện thoại đáng giá hơn nào — xem một bài nhỏ ngay nhé!'],
       ['Lửa Nhỏ đang đợi bạn', 'Chuỗi {n} ngày — một bài nhỏ hôm nay là đủ giữ lửa.'],
     ],
     remindNew: [
@@ -163,21 +163,21 @@ export const STREAK_PUSH = {
       ['Bắt đầu nhỏ thôi', 'Một bài nhỏ hôm nay, một chuỗi dài ngày mai.'],
       ['Hugo nhớ bạn đó', 'Code không tự viết được đâu nha. Mở một bài nhỏ nhé!'],
     ],
-    nearMilestone: [['Sắp tới mốc {m} ngày!', 'Học một bài nhỏ hôm nay để nhận {gems} Ngọc ở mốc {m} ngày.']],
+    nearMilestone: [['Sắp tới mốc {m} ngày!', 'Xem một bài nhỏ hôm nay để nhận {gems} Ngọc ở mốc {m} ngày.']],
     lastCall: [
       ['Còn vài giờ thôi!', 'Lửa Nhỏ sắp đóng băng — một bài ngắn là giữ được chuỗi {n} ngày.'],
       ['Hugo đang lo đó', 'Chuỗi {n} ngày sắp tắt. 5 phút thôi, cứu lửa nào!'],
     ],
     purchase: [['Hoá đơn {code} · -{price} Ngọc', 'Vật phẩm: {name}. Đã trừ: {price} Ngọc. Số dư: {before} → {balance} Ngọc. Thời gian: {at}.']],
-    shield: [['Khiên lửa đã cứu chuỗi!', 'Hôm qua bạn lỡ học, Khiên lửa tự phá băng giúp bạn. Chuỗi {n} ngày vẫn cháy — còn {s} khiên.']],
-    frozen: [['Lửa Nhỏ bị đóng băng rồi', 'Hôm qua bạn lỡ học. Học hôm nay để sưởi ấm, hoặc phá băng bằng 250 Ngọc. Đã đóng băng {f}/3 lần tháng này.']],
+    shield: [['Khiên lửa đã cứu chuỗi!', 'Hôm qua bạn lỡ hẹn, Khiên lửa tự phá băng giúp bạn. Chuỗi {n} ngày vẫn cháy — còn {s} khiên.']],
+    frozen: [['Lửa Nhỏ bị đóng băng rồi', 'Hôm qua bạn lỡ hẹn. Ghé hôm nay để sưởi ấm, hoặc phá băng bằng 250 Ngọc. Đã đóng băng {f}/3 lần tháng này.']],
     milestone: [['Mốc {n} ngày!', 'Lửa Nhỏ lớn thêm rồi — bạn nhận {gems} Ngọc. Mở lịch lửa để xem chương mới.']],
     security: [['Có đăng nhập mới', 'Tài khoản vừa đăng nhập trên {device}. Không phải bạn? Mở Hồ sơ Hugo Studio để đăng xuất máy lạ.']],
-    friendRequest: [['Lời mời kết bạn', '{name} muốn làm bạn học với bạn. Mở Bạn bè để đồng ý.']],
+    friendRequest: [['Lời mời kết bạn', '{name} muốn kết bạn với bạn. Mở Bạn bè để đồng ý.']],
     challenge: [['{name} thách đấu bạn!', 'Trắc nghiệm «{step}»: ai điểm cao hơn nhận Ngọc. Mở Luyện tập để nhận lời.']],
     challengeDone: [['Thách đấu có kết quả', '{name} đã làm xong thách đấu. Mở Luyện tập xem ai thắng!']],
-    friendAccepted: [['Đã thành bạn học', '{name} đã đồng ý kết bạn. Cùng thi đua tuần này nhé!']],
-    welcome: [['Chào bạn! Hugo đây.', 'Chào mừng tới Education Hugo — khoá học miễn phí cho học sinh – sinh viên mọi ngành, Hugo đồng hành cùng bạn trong từng bài. Bắt đầu bài đầu tiên nhé!']],
+    friendAccepted: [['Đã thành bạn bè', '{name} đã đồng ý kết bạn. Cùng thi đua tuần này nhé!']],
+    welcome: [['Chào bạn! Hugo đây.', 'Chào mừng tới Hugo Lab — góc chia sẻ miễn phí cho học sinh – sinh viên mọi ngành, Hugo đồng hành cùng bạn trong từng bài. Bắt đầu bài đầu tiên nhé!']],
   },
   en: {
     remind: [
@@ -205,7 +205,7 @@ export const STREAK_PUSH = {
     challenge: [['{name} challenged you!', 'Quiz “{step}”: higher score wins Gems. Open Practice to accept.']],
     challengeDone: [['Challenge result is in', '{name} finished the challenge. Open Practice to see who won!']],
     friendAccepted: [['You are now friends', '{name} accepted your request. Race each other this week!']],
-    welcome: [['Hi! Hugo here.', 'Welcome to Education Hugo: free courses for students in every field, and Hugo is with you in every lesson. Start your first lesson!']],
+    welcome: [['Hi! Hugo here.', 'Welcome to Hugo Lab: free courses for students in every field, and Hugo is with you in every lesson. Start your first lesson!']],
   },
   zh: {
     remind: [
@@ -233,7 +233,7 @@ export const STREAK_PUSH = {
     challenge: [['{name} 向你发起挑战！', '测验「{step}」：分高者得宝石。打开练习页面应战。']],
     challengeDone: [['挑战有结果了', '{name} 完成了挑战。打开练习页面看看谁赢了！']],
     friendAccepted: [['已成为好友', '{name} 同意了你的请求。本周一起比拼吧！']],
-    welcome: [['你好！我是 Hugo。', '欢迎来到 Education Hugo：为各专业学生提供的免费课程，Hugo 陪你学好每一课。开始第一课吧！']],
+    welcome: [['你好！我是 Hugo。', '欢迎来到 Hugo Lab：为各专业学生提供的免费课程，Hugo 陪你学好每一课。开始第一课吧！']],
   },
 };
 

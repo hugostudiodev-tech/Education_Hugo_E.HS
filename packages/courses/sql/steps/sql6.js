@@ -32,7 +32,7 @@ Chặng 2 gồm 6 step: WHERE → AND/OR/IN/BETWEEN → LIKE → NULL → ORDER 
 
 σ\\_{price > 30000}(menu\\_items)
 
-Lưu ý: "SELECT" của SQL là phép **chiếu** (chọn cột), còn phép **chọn** dòng lại là WHERE. Tên gọi lệch nhau này làm nhiều người học nhầm — giờ bạn biết rồi.
+Lưu ý: "SELECT" của SQL là phép **chiếu** (chọn cột), còn phép **chọn** dòng lại là WHERE. Tên gọi lệch nhau này làm nhiều người nhầm — giờ bạn biết rồi.
 
 > Elmasri, R. and Navathe, S.B. (2016) *Fundamentals of Database Systems*. 7th edn. Boston: Pearson, ch. 8.`,
     },

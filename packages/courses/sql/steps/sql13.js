@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Step 12 cho **một** con số cho cả bảng. Chủ quán hỏi tiếp: số đơn **mỗi ngày**, số ly **mỗi món**. Đó là GROUP BY — một con số cho **mỗi nhóm**. Và HAVING để lọc nhóm: \"chỉ những ngày trên 5 đơn\".",
     },
     {

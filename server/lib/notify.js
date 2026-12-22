@@ -1,4 +1,4 @@
-// Một cửa cho mọi thông báo Education Hugo: hộp thông báo (lưu khoá + tham số để dựng
+// Một cửa cho mọi thông báo Hugo Lab: hộp thông báo (lưu khoá + tham số để dựng
 // đúng ngôn ngữ người đọc), web push theo ngôn ngữ từng máy, và thư cho tin đáng giữ.
 // Chữ nằm ở packages/shared/eduStreak.js (STREAK_PUSH) — viết một lần cho cả ba kênh.
 import webpush from 'web-push';
@@ -21,23 +21,23 @@ const langOf = (locale) => { const c = String(locale || '').toLowerCase().slice(
 const COPY = {
   vi: {
     open: 'MỞ APP',
-    cta: { welcome: 'HỌC NGAY', security: 'KIỂM TRA TÀI KHOẢN', frozen: 'SƯỞI ẤM LỬA NHỎ', milestone: 'XEM LỊCH LỬA', friendRequest: 'XEM LỜI MỜI' },
-    tagline: 'Khoá học miễn phí cho học sinh – sinh viên · nhận ủng hộ tự nguyện để duy trì dự án',
-    reason: 'Bạn nhận thư này vì có tài khoản Education Hugo. Tắt thư email trong Hồ sơ > Thông báo.',
+    cta: { welcome: 'XEM NGAY', security: 'KIỂM TRA TÀI KHOẢN', frozen: 'SƯỞI ẤM LỬA NHỎ', milestone: 'XEM LỊCH LỬA', friendRequest: 'XEM LỜI MỜI' },
+    tagline: 'Góc chia sẻ miễn phí cho học sinh – sinh viên · nhận ủng hộ tự nguyện để duy trì dự án',
+    reason: 'Bạn nhận thư này vì có tài khoản Hugo Lab. Tắt thư email trong Hồ sơ > Thông báo.',
     terms: 'Điều khoản', privacy: 'Quyền riêng tư', profile: 'Hồ sơ',
   },
   en: {
     open: 'OPEN APP',
     cta: { welcome: 'LEARN NOW', security: 'REVIEW MY ACCOUNT', frozen: 'WARM UP LITTLE FLAME', milestone: 'SEE MY STREAK', friendRequest: 'SEE THE REQUEST' },
     tagline: 'Free courses for students · supported by voluntary donations',
-    reason: 'You are receiving this because you have an Education Hugo account. Turn emails off in Profile > Notifications.',
+    reason: 'You are receiving this because you have a Hugo Lab account. Turn emails off in Profile > Notifications.',
     terms: 'Terms', privacy: 'Privacy', profile: 'Profile',
   },
   zh: {
     open: '打开应用',
     cta: { welcome: '立即学习', security: '检查账户', frozen: '温暖小火苗', milestone: '查看火苗日历', friendRequest: '查看邀请' },
     tagline: '面向学生的免费课程 · 由自愿捐助支持',
-    reason: '你收到此邮件是因为你拥有 Education Hugo 账户。可在 个人资料 > 通知 中关闭邮件。',
+    reason: '你收到此邮件是因为你拥有 Hugo Lab 账户。可在 个人资料 > 通知 中关闭邮件。',
     terms: '条款', privacy: '隐私', profile: '个人资料',
   },
 };
@@ -53,7 +53,7 @@ export function eduEmail({ lang = 'vi', cast = 'cast-1', title, body, cta }) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${e(body)}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:28px 16px;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:480px;">
-  <tr><td align="center" style="font-size:26px;font-weight:800;letter-spacing:-.6px;color:#afafaf;">Education Hugo</td></tr>
+  <tr><td align="center" style="font-size:26px;font-weight:800;letter-spacing:-.6px;color:#afafaf;">Hugo Lab</td></tr>
   <tr><td align="center" style="padding:26px 0 0;"><img src="${EDU_ORIGIN}/edu/mail/${cast}.png" width="160" height="160" alt="" style="display:block;border:0;"></td></tr>
   <tr><td align="center" style="padding:26px 24px 0;font-size:26px;line-height:1.25;font-weight:800;color:#3c3c3c;">${e(title)}</td></tr>
   <tr><td align="center" style="padding:14px 28px 0;font-size:16px;line-height:1.6;color:#777777;">${e(body)}</td></tr>
@@ -78,7 +78,7 @@ export async function sendMail(to, subject, html) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: process.env.EMAIL_FROM || 'Education Hugo <no-reply@education.hugowishpax.studio>', to, subject: String(subject).replace(/[\r\n]+/g, ' '), html }),
+    body: JSON.stringify({ from: process.env.EMAIL_FROM || 'Hugo Lab <no-reply@education.hugowishpax.studio>', to, subject: String(subject).replace(/[\r\n]+/g, ' '), html }),
   });
   if (!res.ok) {
     const error = new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 200)}`);

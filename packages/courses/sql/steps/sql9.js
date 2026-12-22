@@ -8,8 +8,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: `NULL là nguồn lỗi số một của người mới học SQL — truy vấn chạy êm nhưng **thiếu dòng**. Step này dạy:
+      title: "Trong step này có gì",
+      body: `NULL là nguồn lỗi số một của người mới làm quen SQL — truy vấn chạy êm nhưng **thiếu dòng**. Trong step này có:
 
 - Logic ba giá trị: TRUE, FALSE, **UNKNOWN**.
 - \`IS NULL\`, \`IS NOT NULL\`.
@@ -27,7 +27,7 @@ export default {
       title: "Tranh luận về NULL",
       body: `Codd (1979) đưa NULL vào mô hình để biểu diễn "thiếu thông tin". C.J. Date phản đối kịch liệt: logic ba giá trị làm nhiều định luật quen thuộc không còn đúng — ví dụ \`x = x\` không phải lúc nào cũng TRUE.
 
-Bài học thực tế: **khai NOT NULL cho mọi cột có thể** (chặng 4), và luôn nghĩ "nếu cột này NULL thì sao" khi viết WHERE.
+Kinh nghiệm thực tế: **khai NOT NULL cho mọi cột có thể** (chặng 4), và luôn nghĩ "nếu cột này NULL thì sao" khi viết WHERE.
 
 > Codd, E.F. (1979) 'Extending the database relational model to capture more meaning', *ACM TODS*, 4(4), pp. 397–434.
 >

@@ -18,6 +18,7 @@ import { PersonaGate, usePersona } from "./EduPersona";
 import EduStatus, { EduErrorBoundary } from "./EduStatus";
 import { API_BASE } from "../config/apiBase";
 import "./education.css";
+import "./cosmos.css";
 
 // Mọi màn ngoài khung chính đều tải lười; PWA chỉ tải màn người dùng thực sự mở.
 const PAGES = {
@@ -103,7 +104,7 @@ function LangLanding({ lang, signedIn }) {
 }
 
 /**
- * Education Hugo — education.hugowishpax.studio.
+ * Hugo Lab — education.hugowishpax.studio.
  *
  * Máy chủ riêng (server/), đăng nhập bằng Google, tài khoản Hugo Studio hoặc passkey.
  * Học miễn phí, tài khoản không hết hạn (6 step đầu học thử không cần đăng nhập).
@@ -246,7 +247,7 @@ export default function EducationApp() {
   // Giữ trang đang mở (vd. /feedback từ thư) để đăng nhập xong quay lại đúng chỗ.
   const needsLogin = <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
   const device = detectInstallTarget();
-  const phoneWeb = (device.iOS || device.android) && !standalone;
+  const phoneWeb = (device.iOS || device.android) && !standalone && !import.meta.env.DEV; // máy phát triển: xem thẳng trên điện thoại
   // Trang công khai (chia sẻ, Google đọc) mở được cả trên trình duyệt điện thoại; còn lại mời cài app.
   const publicPage = ["/", "/en", "/zh", "/terms", "/privacy", "/guidelines", "/partners", "/developers"].includes(location.pathname) || location.pathname.startsWith("/courses/") || location.pathname.startsWith("/u/");
   const gated = phoneWeb && !publicPage;

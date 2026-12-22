@@ -42,8 +42,8 @@ export default function EduOnboard({ start = "start" }) {
   if (step === "splash") {
     return (
       <div className="edu-ob edu-ob-splash">
-        <img className="edu-ob-pop" src="/edu/buddy-learn.svg" alt="" width="140" height="140" />
-        <b className="edu-ob-word">Education Hugo</b>
+        <img className="edu-ob-pop" src="/edu/buddy-learn.webp" alt="" width="140" height="140" />
+        <b className="edu-ob-word">Hugo Lab</b>
       </div>
     );
   }
@@ -55,9 +55,9 @@ export default function EduOnboard({ start = "start" }) {
       <div className="edu-ob">
         <main className="edu-ob-main">
           <div className="edu-ob-crew" aria-hidden="true">
-            {[3, 6, 1, 8, 5].map((n, i) => <img key={n} src={`/edu/cast-${n}.svg`} alt="" style={{ "--i": i }} />)}
+            {[3, 6, 1, 8, 5].map((n, i) => <img key={n} src={`/edu/cast-${n}.webp`} alt="" style={{ "--i": i }} />)}
           </div>
-          <h1 className="edu-ob-brand">Education Hugo</h1>
+          <h1 className="edu-ob-brand">Hugo Lab</h1>
           <p className="edu-ob-lead">{t("onboard.tagline")}</p>
         </main>
         <footer className="edu-ob-foot">
@@ -81,7 +81,7 @@ export default function EduOnboard({ start = "start" }) {
               </button>
             ))}
           </div>
-          <div className="edu-ob-say"><img src="/edu/zodiac/aquarius.svg" alt="" width="96" height="96" /><p>{t("onboard.goalSay")}</p></div>
+          <div className="edu-ob-say"><img src="/edu/zodiac/3d/aquarius.webp" alt="" width="96" height="96" /><p>{t("onboard.goalSay")}</p></div>
         </main>
         <footer className="edu-ob-foot">
           <button type="button" className="edu-btn edu-btn--wide edu-ob-go" onClick={() => { write(GOAL, goal); go("create"); }}>{t("onboard.setGoal")}</button>
@@ -95,7 +95,7 @@ export default function EduOnboard({ start = "start" }) {
       <div className="edu-ob">
         <header className="edu-ob-bar">{back("goal")}<span className="edu-ob-progress"><i style={{ width: "100%" }} /></span></header>
         <main className="edu-ob-main">
-          <img className="edu-ob-hero" src="/edu/buddy-correct.svg" alt="" width="140" height="140" />
+          <img className="edu-ob-hero" src="/edu/buddy-correct.webp" alt="" width="140" height="140" />
           <h1 className="edu-ob-title">{t("onboard.createTitle")}</h1>
           <p className="edu-ob-lead">{t("onboard.createBody")}</p>
           <SignInPanel onSignedIn={done} />
@@ -113,7 +113,7 @@ export default function EduOnboard({ start = "start" }) {
       <div className="edu-ob">
         <header className="edu-ob-bar">{back("start")}</header>
         <main className="edu-ob-main">
-          <img className="edu-ob-hero is-wave" src="/edu/cast-1.svg" alt="" width="130" height="130" />
+          <img className="edu-ob-hero is-wave" src="/edu/cast-1.webp" alt="" width="130" height="130" />
           <h1 className="edu-ob-title">{t("onboard.backTitle")}</h1>
           <p className="edu-ob-lead">{t("onboard.backBody")}</p>
           <ul className="edu-ob-accounts">
@@ -146,7 +146,7 @@ export default function EduOnboard({ start = "start" }) {
     <div className="edu-ob">
       <header className="edu-ob-bar">{back(accounts.length ? "signin" : "start")}</header>
       <main className="edu-ob-main">
-        <img className="edu-ob-hero" src="/edu/buddy-learn.svg" alt="" width="130" height="130" />
+        <img className="edu-ob-hero" src="/edu/buddy-learn.webp" alt="" width="130" height="130" />
         <h1 className="edu-ob-title">{as ? t("onboard.asTitle") : t("onboard.signinTitle")}</h1>
         <p className="edu-ob-lead">{as || t("onboard.signinBody")}</p>
         <SignInPanel onSignedIn={done} hint={as || ""} />

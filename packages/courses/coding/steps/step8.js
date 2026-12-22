@@ -29,7 +29,7 @@ Bạn đã biết lập trình (step 1, 5) — PHP chỉ là cú pháp mới cho
       visual: "php-request",
       body: `Mỗi lần trình duyệt gọi \`index.php\`, PHP **chạy tệp từ dòng đầu tới dòng cuối**, in ra HTML rồi **quên sạch**: biến không sống sang lần tải sau. Thứ gì cần nhớ lâu hơn một yêu cầu phải nằm ở chỗ khác — tệp, cơ sở dữ liệu (step 11) hoặc phiên đăng nhập (step 12).
 
-Đây là mô hình "không trạng thái" (stateless) của HTTP mà bạn học ở step 2, giờ nhìn từ phía máy chủ.`,
+Đây là mô hình "không trạng thái" (stateless) của HTTP mà bạn gặp ở step 2, giờ nhìn từ phía máy chủ.`,
     },
     {
       section: "visual",
@@ -44,7 +44,7 @@ Cách chuẩn: xử lý POST xong thì trả **303 See Other** kèm \`Location: 
       title: "Nguồn chuẩn của PHP",
       body: `Tài liệu chính thức của PHP là **PHP Manual** do The PHP Group duy trì; mỗi hàm có trang riêng ghi rõ kiểu tham số, giá trị trả về và từ phiên bản nào. Thói quen của lập trình viên chuyên nghiệp: gặp hàm lạ thì mở \`php.net/tên_hàm\` (ví dụ \`php.net/htmlspecialchars\`).
 
-Về phong cách viết mã, cộng đồng PHP thống nhất theo **PSR-12** của PHP-FIG: thụt lề 4 dấu cách, ngoặc nhọn của hàm xuống dòng, khai báo \`strict_types\` ngay sau \`<?php\`. Mã trong khoá này theo PSR-12.
+Về phong cách viết mã, cộng đồng PHP thống nhất theo **PSR-12** của PHP-FIG: thụt lề 4 dấu cách, ngoặc nhọn của hàm xuống dòng, khai báo \`strict_types\` ngay sau \`<?php\`. Mã ở đây theo PSR-12.
 
 > The PHP Group (2025) *PHP Manual*. Available at: https://www.php.net/manual/en/
 >
@@ -221,7 +221,7 @@ htmlspecialchars('<b>hi</b>', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 - \`ENT_QUOTES\`: đổi cả \`'\` và \`"\` — bắt buộc khi in vào thuộc tính \`value="..."\`.
 - \`ENT_SUBSTITUTE\`: chuỗi UTF-8 hỏng không làm hàm trả rỗng.
 
-Gõ cả dòng này mỗi lần thì sẽ có lúc quên, nên Nhịp bọc nó thành hàm ngắn **\`e()\`**. Quy tắc từ đây tới hết khoá: **mọi giá trị in ra HTML đều đi qua \`e()\`**, trừ số đã ép \`(int)\`.`,
+Gõ cả dòng này mỗi lần thì sẽ có lúc quên, nên Nhịp bọc nó thành hàm ngắn **\`e()\`**. Quy tắc từ đây tới hết hành trình: **mọi giá trị in ra HTML đều đi qua \`e()\`**, trừ số đã ép \`(int)\`.`,
     },
     {
       section: "core",
@@ -504,7 +504,7 @@ require __DIR__ . '/includes/header.php';
 Require all denied
 ~~~
 
-Tải lại: Apache trả **403 Forbidden**. Bài học này quay lại ở step 20 (chỉ để thư mục \`public/\` trong vùng công khai) và step 24 (tệp cấu hình trên hosting).`,
+Tải lại: Apache trả **403 Forbidden**. Bài chia sẻ này quay lại ở step 20 (chỉ để thư mục \`public/\` trong vùng công khai) và step 24 (tệp cấu hình trên hosting).`,
     },
     {
       section: "apply",

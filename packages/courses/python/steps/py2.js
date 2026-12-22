@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **Biến** là gì và vì sao chương trình cần nó.
 - **Phép gán** với dấu \`=\`.
 - Luật **đặt tên biến** và cách đặt tên dễ đọc.

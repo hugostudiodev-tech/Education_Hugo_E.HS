@@ -5,12 +5,12 @@ import { useEduText } from "./eduText";
 import { playEduSound } from "./eduSound";
 
 /**
- * Màn trạng thái của Education Hugo theo kiểu Duolingo: một nhân vật đứng trên vệt bóng,
+ * Màn trạng thái của Hugo Lab theo kiểu Duolingo: một nhân vật đứng trên vệt bóng,
  * tiêu đề đậm, một câu dặn xám, nút to. Đang tải thì một nhân vật cast nhún nhảy
  * kèm nốt nhạc; lỗi thì nhân vật buồn rơi nước mắt.
  *   kind: loading · error · notFound · offline
  */
-const MASCOT = { error: "/edu/buddy-wrong.svg", notFound: "/edu/buddy-exam.svg", offline: "/edu/buddy-practice.svg" };
+const MASCOT = { error: "/edu/buddy-wrong.webp", notFound: "/edu/buddy-exam.webp", offline: "/edu/buddy-practice.webp" };
 const TIPS = 4;
 
 export default function EduStatus({ kind = "loading", code, onRetry, compact = false }) {
@@ -26,7 +26,7 @@ export default function EduStatus({ kind = "loading", code, onRetry, compact = f
       <div className={`edu-status is-loading${compact ? " is-compact" : ""}`} role="status" aria-live="polite">
         <figure className="edu-status-art">
           <span className="edu-status-notes" aria-hidden="true"><i /><i /></span>
-          <img src={`/edu/cast-${pick.cast}.svg`} alt="" width="120" height="120" />
+          <img src={`/edu/cast-${pick.cast}.webp`} alt="" width="120" height="120" />
         </figure>
         <h2>{t("status.loading")}</h2>
         {!compact && <p>{t(`status.tip${pick.tip}`)}</p>}
@@ -48,7 +48,7 @@ export default function EduStatus({ kind = "loading", code, onRetry, compact = f
           {onRetry && <button type="button" className="edu-status-btn" onClick={onRetry}>{t("status.retry")}</button>}
           <a href="/learn" className={`edu-status-btn${onRetry ? " is-ghost" : ""}`}>{t("status.home")}</a>
         </div>
-        <p className="edu-status-brand">Education Hugo</p>
+        <p className="edu-status-brand">Hugo Lab</p>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Biến ERD thành bảng thật: `CREATE TABLE`, khoá chính, khoá ngoại, hành vi khi xoá cha (`ON DELETE`), rồi `ALTER TABLE` để thêm cột cho bảng đã có dữ liệu.",
     },
     {

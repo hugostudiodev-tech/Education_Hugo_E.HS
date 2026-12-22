@@ -12,7 +12,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Step 8 kết luận: `LIKE '%cà phê%'` chậm trên bảng lớn và không hiểu tiếng Việt không dấu. **Full-text search** đánh chỉ mục từng **từ**: gõ \"ca phe\" vẫn ra \"Cà phê\", tức thì.",
     },
     {

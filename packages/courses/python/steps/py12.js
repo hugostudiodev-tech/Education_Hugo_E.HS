@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **if**: làm một việc chỉ khi điều kiện đúng.
 - **else**: việc thay thế khi điều kiện sai.
 - **Khối lệnh**: dấu \`:\` + thụt lề 4 dấu cách.

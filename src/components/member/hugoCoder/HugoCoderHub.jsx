@@ -187,7 +187,7 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
       if (program === "hugoteam") onProgramProgress?.(data);
     }
     if (member && program === "hugoteam" && data.alreadyCompleted) onProgramProgress?.(data);
-    // Học lại step đã qua cũng giữ lửa hôm nay (Education Hugo).
+    // Học lại step đã qua cũng giữ lửa hôm nay (Hugo Lab).
     if (member && data.alreadyCompleted && data.eduStreak) {
       onBioUpdate?.({ ...bio, edu: { ...(bio?.edu || {}), streak: data.eduStreak.streak } });
       announceStreak(data.eduStreak);
@@ -196,7 +196,7 @@ export default function HugoCoderHub({ onBack, bio, onBioUpdate, urlLessonId, ba
     return data;
   };
 
-  // Education Hugo: chạm mốc → màn chúc mừng; bài ĐẦU TIÊN trong ngày → hoạt cảnh thắp lửa.
+  // Hugo Lab: chạm mốc → màn chúc mừng; bài ĐẦU TIÊN trong ngày → hoạt cảnh thắp lửa.
   // Chỉ đọc kết quả máy chủ trả về (eduStreak), không tự tính gì ở client.
   function announceStreak(eduStreak) {
     if (!eduStreak?.streak) return;

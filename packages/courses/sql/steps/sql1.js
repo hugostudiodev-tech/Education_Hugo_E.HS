@@ -9,20 +9,20 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Chào mừng tới khoá SQL",
+      title: "Chào mừng tới SQL",
       body: `Trong 40 step, bạn sẽ xây cơ sở dữ liệu cho **Hạt** — một quán cà phê có thực đơn, khách quen, đơn hàng và chi nhánh — từ một cuốn sổ ghi tay tới hệ thống báo cáo dùng **truy vấn nâng cao**: CTE đệ quy, window function, kế hoạch truy vấn, JSON và tìm kiếm toàn văn.
 
-Mỗi step đi theo cùng trình tự: **giới thiệu → minh hoạ → nghiên cứu → lên ý tưởng → kiến thức chính → áp dụng vào Hạt → trắc nghiệm**. Muốn qua step, bài trắc nghiệm cuối phải đạt **từ 60%**.`,
+Mỗi bài chỉ vài phút: **xem → thử → chơi**. Cuối step có vài câu đố, đúng từ **60%** là qua.`,
     },
     {
       section: "intro",
-      title: "Bản đồ cả khoá",
+      title: "Bản đồ cả hành trình",
       visual: "sql-mindmap",
       body: "Tám nhánh là tám chặng. Bốn nhánh đầu là **đọc** dữ liệu, bốn nhánh sau là **thiết kế, ghi và tối ưu**. Quay lại sơ đồ này bất cứ lúc nào bạn thấy lạc.",
     },
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **Dữ liệu** khác **thông tin** thế nào.
 - **Cơ sở dữ liệu** và **hệ quản trị cơ sở dữ liệu (DBMS)** là gì.
 - Vì sao SQL — một ngôn ngữ ra đời từ thập niên 1970 — vẫn là kỹ năng được tuyển nhiều nhất trong ngành dữ liệu.
@@ -107,13 +107,13 @@ Trước đó, lập trình viên phải tự đi theo con trỏ từ bản ghi 
     },
     {
       section: "research",
-      title: "Vì sao khoá này dùng SQLite",
-      body: `- **Phạm vi công cộng**: mã nguồn và toàn bộ tài liệu của SQLite thuộc public domain — dùng, chép, dạy không vướng bản quyền.
+      title: "Vì sao chọn SQLite",
+      body: `- **Phạm vi công cộng**: mã nguồn và toàn bộ tài liệu của SQLite thuộc public domain — dùng, chép, chia sẻ không vướng bản quyền.
 - **Phổ biến nhất thế giới**: có sẵn trong mọi điện thoại Android, iPhone, trình duyệt và rất nhiều phần mềm.
 - **Không cần máy chủ**: cả cơ sở dữ liệu là một tệp; chạy được ngay trong trình duyệt.
-- **Đủ sâu**: có CTE, window function, JSON, FTS5 — đủ cho mọi kiến thức nâng cao của khoá.
+- **Đủ sâu**: có CTE, window function, JSON, FTS5 — đủ cho mọi kiến thức nâng cao.
 
-Chặng 8 chỉ cách mang những gì đã học sang PostgreSQL và MySQL.
+Chặng 8 chỉ cách mang những gì đã xem sang PostgreSQL và MySQL.
 
 > SQLite (2025) *Most Widely Deployed SQL Database Engine*. Available at: https://sqlite.org/mostdeployed.html`,
     },
@@ -128,7 +128,7 @@ Chặng 8 chỉ cách mang những gì đã học sang PostgreSQL và MySQL.
 4. Giờ nào đông khách nhất?
 5. Tháng này so với tháng trước tăng hay giảm?
 
-Với cuốn sổ tay: mất cả buổi tối. Với cơ sở dữ liệu: mỗi câu là **một câu SQL**, chạy dưới một giây. Đến cuối khoá, bạn trả lời được cả năm câu — câu 5 cần window function ở chặng 6.`,
+Với cuốn sổ tay: mất cả buổi tối. Với cơ sở dữ liệu: mỗi câu là **một câu SQL**, chạy dưới một giây. Đến cuối hành trình, bạn trả lời được cả năm câu — câu 5 cần window function ở chặng 6.`,
     },
     {
       section: "ideate",
@@ -184,14 +184,14 @@ WHERE price > 30000;
     {
       section: "core",
       title: "Bốn nhóm câu lệnh SQL",
-      body: `| Nhóm | Viết tắt | Ví dụ | Khoá học dạy ở |
+      body: `| Nhóm | Viết tắt | Ví dụ | Gặp ở |
 |---|---|---|---|
 | Truy vấn | DQL | SELECT | chặng 1–3, 6 |
 | Định nghĩa | DDL | CREATE, ALTER, DROP | chặng 4 |
 | Thao tác | DML | INSERT, UPDATE, DELETE | chặng 5 |
 | Giao dịch | TCL | BEGIN, COMMIT, ROLLBACK | chặng 5 |
 
-Người làm dữ liệu dùng DQL nhiều nhất — vì vậy khoá học bắt đầu từ SELECT.`,
+Người làm dữ liệu dùng DQL nhiều nhất — vì vậy hành trình bắt đầu từ SELECT.`,
     },
     {
       section: "core",
@@ -200,7 +200,7 @@ Người làm dữ liệu dùng DQL nhiều nhất — vì vậy khoá học b�
 
 Nhưng khi dữ liệu **có quan hệ** (đơn → khách → món) và cần **đúng tuyệt đối** (tiền, tồn kho), cơ sở dữ liệu quan hệ vẫn là lựa chọn mặc định. Ngay cả nhiều hệ NoSQL lớn cũng đã thêm ngôn ngữ truy vấn giống SQL.
 
-Học SQL trước, bạn hiểu được cả hai thế giới.`,
+Biết SQL trước, bạn hiểu được cả hai thế giới.`,
     },
     {
       section: "apply",
@@ -235,7 +235,7 @@ Ba quy tắc này chính là **dạng chuẩn 1 (1NF)** — bạn vừa chuẩn 
     { kind: "multi", q: "Những việc nào là việc của DBMS?", o: ["Chặn giá âm", "Thiết kế logo quán", "Giữ dữ liệu nhất quán khi mất điện", "Cho hai thu ngân ghi cùng lúc"], a: [0, 2, 3], why: "Toàn vẹn, phục hồi và đồng thời là ba nhiệm vụ cốt lõi của DBMS." },
     { q: "\"Độc lập dữ liệu\" theo Codd nghĩa là gì?", o: ["Mỗi người có cơ sở dữ liệu riêng", "Chương trình không phụ thuộc cách dữ liệu được lưu trên đĩa", "Dữ liệu không cần sao lưu", "Bảng không có khoá"], a: 1, why: "Đổi cách lưu trữ không buộc phải viết lại truy vấn." },
     { kind: "order", q: "Xếp tháp DIKW từ thấp lên cao.", items: ["Dữ liệu", "Thông tin", "Tri thức"], a: [0, 1, 2], why: "Ackoff (1989): dữ liệu → thông tin → tri thức → trí tuệ." },
-    { q: "Khoá học dùng SQLite chủ yếu vì…", o: ["Nó là DBMS duy nhất có SQL", "Thuộc phạm vi công cộng, chạy được ngay trong trình duyệt, đủ tính năng nâng cao", "Nó không hỗ trợ JOIN", "Nó chỉ chạy trên máy chủ"], a: 1, why: "Public domain, không cần máy chủ, có CTE/window/JSON/FTS5." },
+    { q: "Hành trình dùng SQLite chủ yếu vì…", o: ["Nó là DBMS duy nhất có SQL", "Thuộc phạm vi công cộng, chạy được ngay trong trình duyệt, đủ tính năng nâng cao", "Nó không hỗ trợ JOIN", "Nó chỉ chạy trên máy chủ"], a: 1, why: "Public domain, không cần máy chủ, có CTE/window/JSON/FTS5." },
     { kind: "bug", q: "Dòng nào vi phạm quy tắc \"mỗi ô một giá trị\"?", lines: ["giờ  | món          | sl | khách", "7:50 | bạc xỉu      | 2  | Lan", "8:10 | cà phê, bánh mì | 2 | Minh", "8:02 | trà đào      | 1  | NULL"], a: 2, why: "Một ô chứa hai món — phải tách thành hai dòng (1NF)." },
     { kind: "truefalse", q: "Khách vãng lai không có tên nên ghi NULL vào cột khách.", a: true, why: "NULL nghĩa là \"không biết / không có\" — thống nhất hơn mọi cách ghi tay." },
   ],

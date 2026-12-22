@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "App của Hạt gửi về sự kiện có hình dạng khác nhau (đặt món, đánh giá, lỗi). Tạo bảng cho từng loại thì cồng kềnh; lưu **JSON** thì linh hoạt — và SQL hiện đại truy vấn JSON được trực tiếp.",
     },
     {

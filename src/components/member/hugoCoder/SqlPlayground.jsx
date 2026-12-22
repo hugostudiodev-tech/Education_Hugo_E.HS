@@ -4,6 +4,8 @@ import initSqlJs from "sql.js/dist/sql-wasm.js";
 import { HAT_SEED } from "../../../../packages/courses/sql/seed.js";
 import { playEduSound } from "../../../education/eduSound";
 import { useEduText } from "../../../education/eduText";
+import { rowGuess } from "../../../../packages/shared/lessonPlay.js";
+import { MeteorGuess } from "./LessonGames";
 import "./sqlPlayground.css";
 
 /**
@@ -31,7 +33,7 @@ const freshDb = (SQL, setup) => {
 };
 
 // So hai kết quả: cùng số cột, cùng các dòng (bỏ qua tên cột — bí danh khác vẫn đúng).
-function sameResult(got, want, ordered) {
+export function sameResult(got, want, ordered) {
   if (!got || !want) return got === want;
   if (got.columns.length !== want.columns.length || got.values.length !== want.values.length) return false;
   const rows = (r) => r.values.map((row) => JSON.stringify(row));
@@ -41,7 +43,13 @@ function sameResult(got, want, ordered) {
   return a.every((row, i) => row === b[i]);
 }
 
-export default function SqlPlayground({ id = "", query = "", setup = "", solution, hints = [], ordered = false, onSolved, onReady }) {
+/** Chạy một câu trên bản dữ liệu mới, dùng cho trò "Xếp đường bay". */
+export async function runSql(query, setup = "") {
+  const db = freshDb(await loadEngine(), setup);
+  try { return db.exec(query).at(-1); } finally { db.close(); }
+}
+
+export default function SqlPlayground({ id = "", query = "", setup = "", solution, hints = [], ordered = false, onSolved, onReady, onScore }) {
   const { t } = useEduText();
   const db = useRef(null);
   const SQL = useRef(null);
@@ -51,6 +59,7 @@ export default function SqlPlayground({ id = "", query = "", setup = "", solutio
   const [text, setText] = useState(() => (draftKey && read(draftKey)) || query);
   const [out, setOut] = useState(null);
   const [ready, setReady] = useState(false);
+  const [guess, setGuess] = useState(null); // "câu này ra mấy dòng?" — chỉ trong bài chia sẻ
   const [misses, setMisses] = useState(0);
   const [solved, setSolved] = useState(() => Boolean(draftKey && read(`${draftKey}.ok`)));
 
@@ -60,12 +69,20 @@ export default function SqlPlayground({ id = "", query = "", setup = "", solutio
       if (!alive) return;
       SQL.current = engineModule;
       db.current = freshDb(engineModule, setup);
+      if (onScore && !solution && /^\s*(select|with)\b/i.test(query)) {
+        try {
+          const trial = freshDb(engineModule, setup);
+          const n = trial.exec(query).at(-1)?.values.length;
+          trial.close();
+          if (n !== undefined && n <= 60) setGuess(rowGuess(n, query));
+        } catch { /* câu cố ý sai: không đoán */ }
+      }
       setReady(true);
       onReadyRef.current?.();
       // Engine đã tải mà vẫn lỗi = lỗi dữ liệu `setup` (vd. tạo bảng trùng): hiện lỗi thật, đừng đổ cho mạng.
     }).catch((error) => alive && setOut({ error: SQL.current ? error.message : t("sqlPlay.loadFail") }));
     return () => { alive = false; db.current?.close(); };
-  }, [setup]);
+  }, [setup]); // eslint-disable-line react-hooks/exhaustive-deps -- dữ liệu ô chỉ đổi theo `setup`
 
   const edit = (value) => {
     setText(value);
@@ -88,6 +105,7 @@ export default function SqlPlayground({ id = "", query = "", setup = "", solutio
     try { want = clean.exec(solution).at(-1); } finally { clean.close(); }
     if (sameResult(results.at(-1), want, ordered)) {
       setSolved(true);
+      onScore?.(true, "solve");
       onSolved?.(); // vd. thử thách bấm giờ ở /developers
       if (draftKey) write(`${draftKey}.ok`, "1");
       playEduSound("success");
@@ -115,6 +133,7 @@ export default function SqlPlayground({ id = "", query = "", setup = "", solutio
         onChange={(event) => edit(event.target.value)}
         onKeyDown={(event) => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") { event.preventDefault(); run(); } }}
         aria-label="SQL" />
+      {guess && !out && <MeteorGuess options={guess} rows seed={query} onScore={onScore} />}
       <div className="sql-play-bar">
         <button type="button" className="edu-btn" disabled={!ready} onClick={run}>{t(solution ? "sqlPlay.grade" : "sqlPlay.run")}</button>
         <button type="button" className="edu-btn edu-btn--ghost" onClick={reset}>{t("sqlPlay.reset")}</button>

@@ -9,16 +9,15 @@ import { CATALOG } from "../../../../packages/courses/catalog";
 import { useEduText } from "../../../education/eduText";
 
 /**
- * Bản đồ khoá Coding — một con đường lục giác đi qua sáu vùng phong cảnh.
+ * Bản đồ khoá — chuyến bay qua các hành tinh, mỗi step một hành tinh nối nhau bằng dây chòm sao.
  *
- * Mỗi chặng một vùng đất riêng (đồng cỏ, hồ, rừng tím, hoàng hôn, đêm sao, sa
- * mạc) để người học thấy mình đã đi xa tới đâu. Chi tiết của chặng giấu trong
+ * Mỗi chặng một vùng tinh vân màu riêng để người học thấy mình đã đi xa tới đâu. Chi tiết của chặng giấu trong
  * nút tròn "!" — bản đồ chỉ còn đường đi, không đổ chữ ra màn.
  *
  * ponytail: phong cảnh vẽ bằng gradient CSS + vài SVG nội tuyến, nhân vật là ảnh
  * WebP ~15 KB — không WebGL, không thư viện hoạt hình.
  */
-// Mỗi chặng một nhân vật clay riêng (public/edu/cast-N.svg) — số lấy từ CATALOG.stageCast.
+// Mỗi chặng một nhân vật clay riêng (public/edu/cast-N.webp) — số lấy từ CATALOG.stageCast.
 const STAGE_ICON = {
   basic: Code2, intermediate: Database, advanced: Users, security: ShieldCheck, project: Sparkles, devops: Rocket,
   "sql-basic": Database, "sql-filter": Code2, "sql-group": Users, "sql-design": Sparkles,
@@ -26,7 +25,7 @@ const STAGE_ICON = {
   "py-basic": Code2, "py-math": Database, "py-branch": Users, "py-loop": Rocket,
   "py-data": Database, "py-func": Sparkles, "py-file": ShieldCheck, "py-advanced": Rocket,
 };
-const STAGE_LOOK = Object.fromEntries(CATALOG.flatMap((c) => Object.entries(c.stageCast)).map(([id, cast]) => [id, { icon: STAGE_ICON[id] || Code2, mascot: `/edu/cast-${cast}.svg` }]));
+const STAGE_LOOK = Object.fromEntries(CATALOG.flatMap((c) => Object.entries(c.stageCast)).map(([id, cast]) => [id, { icon: STAGE_ICON[id] || Code2, mascot: `/edu/cast-${cast}.webp` }]));
 
 // Màu đất cuối mỗi vùng — vùng sau bắt đầu từ đúng màu này để hai vùng hoà
 // vào nhau thay vì cắt ngang một đường thẳng. Khớp --ground trong CSS.
@@ -49,18 +48,32 @@ const toneOf = (stage) => (GROUND[stage?.tone] ? stage.tone : TONES[((stage?.pha
 const offsetOf = (index, flip) => Math.round(Math.sin(index * 0.9) * 70) * (flip ? -1 : 1);
 
 
-/** Cây, bụi, hoa trang trí — đặt hai bên đường, không bấm được. */
-function Scenery({ seed }) {
-  const items = [
-    ["tree", 6, 8], ["bush", 84, 22], ["flower", 12, 46], ["tree", 88, 58], ["flower", 80, 84], ["bush", 4, 80],
-  ];
+/** Khoảng cách giữa hai hành tinh liền nhau (nút 66px + khe 30px trong cosmos.css) — để vẽ dây chòm sao. */
+const PITCH = 96;
+const ROOM = 48; // step đang xem đứng cách xa hơn, chừa chỗ cho nhãn "Bắt đầu" (margin-top trong cosmos.css)
+const linkTo = (dx, dy) => ({ "--d": `${Math.hypot(dx, dy)}px`, "--a": `${Math.atan2(dy, dx)}rad` });
+
+/** Sao lấp lánh và một hành tinh xa ở mép — trang trí, không bấm được. */
+function Scenery({ flip }) {
+  const items = [["planet", 4, 19, 50], ["star", 88, 27, 20], ["star", 10, 34, 14], ["star", 92, 44, 12], ["star", 6, 62, 18], ["star", 86, 76, 14], ["planet", 88, 90, 40]];
   return (
     <div className="cmap-scenery" aria-hidden="true">
-      {items.map(([kind, left, top], i) => (
-        <svg key={i} className={`cmap-deco is-${kind}`} style={{ left: `${left}%`, top: `${(top + seed * 7) % 92}%` }} viewBox="0 0 40 40">
-          {kind === "tree" && (<><rect x="18" y="24" width="4" height="12" rx="2" fill="#7a4b2a" /><circle cx="20" cy="18" r="13" fill="var(--deco-a)" /><circle cx="14" cy="14" r="5" fill="#fff" opacity=".18" /></>)}
-          {kind === "bush" && (<><circle cx="13" cy="26" r="9" fill="var(--deco-a)" /><circle cx="25" cy="24" r="11" fill="var(--deco-b)" /></>)}
-          {kind === "flower" && (<><rect x="19" y="20" width="2" height="14" fill="#2f7a3a" />{[0, 72, 144, 216, 288].map((r) => <circle key={r} cx="20" cy="13" r="5" fill="var(--deco-c)" transform={`rotate(${r} 20 18)`} />)}<circle cx="20" cy="18" r="3.5" fill="#ffd23f" /></>)}
+      {items.map(([kind, x, top, w], i) => (
+        <svg key={i} className={`cmap-deco is-${kind}`} style={{ [flip ? "right" : "left"]: `${x}%`, top: `${top}%`, "--w": `${w}px`, "--i": i }} viewBox="0 0 40 40">
+          {kind === "star"
+            ? <path d="M20 1c2 12 7 17 19 19-12 2-17 7-19 19-2-12-7-17-19-19 12-2 17-7 19-19Z" fill="#fff" opacity=".85" />
+            : ( // Vòng chia hai: nửa sau vẽ trước quả cầu nên bị che, nửa trước vẽ sau cùng.
+              <g transform="rotate(-18 20 20)" fill="none" strokeWidth="2.6">
+                <defs>
+                  <radialGradient id="cmap-lit" cx=".34" cy=".26" r=".85"><stop offset="0" stopColor="#fff" stopOpacity=".6" /><stop offset=".32" stopColor="#fff" stopOpacity="0" /><stop offset=".62" stopColor="#0c0528" stopOpacity="0" /><stop offset="1" stopColor="#0c0528" stopOpacity=".72" /></radialGradient>
+                </defs>
+                <path d="M2 20a18 5 0 0 1 36 0" stroke="#b98f5c" />
+                <circle cx="20" cy="20" r="11.5" fill="var(--banner)" />
+                <circle cx="20" cy="20" r="11.5" fill="url(#cmap-lit)" />
+                <path d="M8.6 21.6a18 5 0 0 0 22.8 0" stroke="#0c0528" strokeOpacity=".35" strokeWidth="1.6" />
+                <path d="M2 20a18 5 0 0 0 36 0" stroke="#ffe3a6" />
+              </g>
+            )}
         </svg>
       ))}
     </div>
@@ -125,8 +138,9 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
     completedLessons: serverCompleted,
     examScores,
   }), [lessons, serverCompleted, examScores]);
-  // Nhân vật đứng chờ cạnh step giữa chặng, ở phía đường không lượn tới.
-  const mascotAt = Math.floor(lessons.length / 2);
+  // Nhân vật bay cạnh step đang học (chặng khác: step giữa chặng), ở phía đường không lượn tới.
+  const here = lessons.findIndex(({ globalIndex }) => globalIndex === currentIndex);
+  const mascotAt = here >= 0 ? here : Math.floor(lessons.length / 2);
 
   return (
     <section
@@ -134,7 +148,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
       aria-labelledby={`cmap-${unit.id}`}
       style={prevTone ? { "--prev": GROUND[prevTone], "--prev-sky": SKY[prevTone] } : undefined}
     >
-      <Scenery seed={unit.phaseNumber} />
+      <Scenery flip={flip} />
 
       <header className="cmap-banner">
         <div>
@@ -156,6 +170,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
           const last = index === lessons.length - 1;
           const Icon = locked ? Lock : done ? Check : last ? Flag : index === 0 ? look.icon : STEP_ICONS[(globalIndex + index) % STEP_ICONS.length];
           const offset = offsetOf(index, flip);
+          const next = last ? null : offsetOf(index + 1, flip) - offset;
           const name = course.title.replace(/^\d+\.\s*/, "");
           // Step đang học: vòng tiến độ theo bài nhỏ đã xong (kiểu Duolingo).
           const partsDone = current && course.lessons ? Math.min(lessonsDone[course.id]?.length || 0, course.lessons - 1) : 0;
@@ -166,6 +181,7 @@ function Unit({ unit, lessons, currentIndex, completedSet, onOpenLesson, focusId
               className={`cmap-node ${done ? "is-done" : current ? "is-current" : locked ? "is-locked" : "is-open"}${popId === course.id ? " is-pop" : ""}`}
               style={{ "--x": `${offset}px`, ...(partsDone ? { "--lp": `${(partsDone / course.lessons) * 360}deg` } : {}) }}
             >
+              {next !== null && <i className={`cmap-link${globalIndex + 1 === currentIndex ? " to-current" : ""}`} style={linkTo(next, PITCH + (globalIndex + 1 === currentIndex ? ROOM : 0))} aria-hidden="true" />}
               {current && <span className="cmap-bubble">{course.draft ? t("map.soon") : t("map.start")} · {course.lessons ? t("player.lessonOf", { n: partsDone + 1, total: course.lessons }) : `Step ${globalIndex + 1}`}</span>}
               <button
                 type="button"

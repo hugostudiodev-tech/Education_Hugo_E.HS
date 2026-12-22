@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Sáu toán tử so sánh: \`== != < > <= >=\`.
 - Kết quả luôn là **bool**: True hoặc False.
 - **=** (gán) khác **==** (so sánh).

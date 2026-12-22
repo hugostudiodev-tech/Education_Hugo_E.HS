@@ -8,7 +8,7 @@ import { playEduSound } from "./eduSound";
 import EduStatus from "./EduStatus";
 
 /**
- * /feedback — bài đánh giá Education Hugo: 5 câu chấm sao + 1 ô góp ý (link trong thư xin tài trợ
+ * /feedback — bài đánh giá Hugo Lab: 5 câu chấm sao + 1 ô góp ý (link trong thư xin tài trợ
  * mở trang này với ?from=mail&lang=…). Bài nộp lưu vĩnh viễn: admin xem ở tab "Đánh giá",
  * người học xem lại ở Hồ sơ > Lịch sử phản hồi (FeedbackHistory bên dưới).
  */
@@ -64,7 +64,7 @@ export default function EduFeedback() {
   if (state === "done") {
     return (
       <section className="edu-page edu-fb-done">
-        <img className="edu-ob-hero" src="/edu/buddy-done.svg" alt="" width="150" height="150" />
+        <img className="edu-ob-hero" src="/edu/buddy-done.webp" alt="" width="150" height="150" />
         <h1 className="edu-ob-title">{t("feedback.thanksTitle")}</h1>
         <p className="edu-ob-lead">{t("feedback.thanksBody")}</p>
         <a className="edu-btn edu-btn--wide edu-ob-go" href={DONATE} target="_blank" rel="noopener">{t("feedback.donate")}</a>
@@ -75,7 +75,7 @@ export default function EduFeedback() {
 
   return (
     <form className="edu-page edu-fb" onSubmit={submit}>
-      <div className="edu-ob-say"><img src="/edu/zodiac/libra.svg" alt="" width="88" height="88" /><p>{t("feedback.intro")}</p></div>
+      <div className="edu-ob-say"><img src="/edu/zodiac/3d/libra.webp" alt="" width="88" height="88" /><p>{t("feedback.intro")}</p></div>
       <h1 className="edu-page-title">{t("feedback.title")}</h1>
       <ol className="edu-fb-list">
         {FEEDBACK_QUESTIONS.map((q, i) => (
@@ -120,12 +120,12 @@ export function FeedbackHistory() {
     <details className="edu-history" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary><span>{t("history.title")}</span><small>{t("history.hint")}</small></summary>
       {!open ? null : !data ? <EduStatus kind="loading" compact /> : data.failed ? <p className="edu-alert">{t("feedback.failed")}</p> : !rows.length ? (
-        <div className="edu-pop-empty"><img src="/edu/buddy-learn.svg" alt="" width="72" height="72" /><p>{t("history.empty")}</p><Link className="edu-btn" to="/feedback">{t("history.write")}</Link></div>
+        <div className="edu-pop-empty"><img src="/edu/buddy-learn.webp" alt="" width="72" height="72" /><p>{t("history.empty")}</p><Link className="edu-btn" to="/feedback">{t("history.write")}</Link></div>
       ) : (
         <ul>
           {rows.map((row) => (
             <li key={`${row.kind}-${row.id}`}>
-              <img src={`/edu/${row.cast}.svg`} alt="" width="40" height="40" />
+              <img src={`/edu/${row.cast}.webp`} alt="" width="40" height="40" />
               <div>
                 <b>{row.title}</b>
                 {row.body && <p>{row.body}</p>}

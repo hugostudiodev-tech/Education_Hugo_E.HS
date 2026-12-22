@@ -9,7 +9,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Từ step này, mỗi bài đều có **ô SQL chạy thật**: một cơ sở dữ liệu SQLite nằm ngay trong trình duyệt của bạn, nạp sẵn dữ liệu quán Hạt.
 
 - Gõ câu lệnh → bấm **Chạy** (hoặc Ctrl/⌘ + Enter).
@@ -30,8 +30,8 @@ export default {
     },
     {
       section: "research",
-      title: "Vì sao học bằng cách chạy thật",
-      body: `Nghiên cứu về học lập trình cho thấy người học tiến bộ nhanh hơn khi được **thử – nhận phản hồi ngay – sửa** thay vì chỉ đọc. Phản hồi tức thì (kết quả hoặc thông báo lỗi) là thứ biến lỗi sai thành bài học.
+      title: "Vì sao nên chạy thật",
+      body: `Nghiên cứu về việc làm quen lập trình cho thấy người mới tiến bộ nhanh hơn khi được **thử – nhận phản hồi ngay – sửa** thay vì chỉ đọc. Phản hồi tức thì (kết quả hoặc thông báo lỗi) là thứ biến lỗi sai thành kinh nghiệm.
 
 > Hattie, J. and Timperley, H. (2007) 'The power of feedback', *Review of Educational Research*, 77(1), pp. 81–112.`,
     },

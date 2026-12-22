@@ -8,8 +8,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: `Câu hỏi thật hiếm khi chỉ có một điều kiện: "trà **hoặc** cà phê, **và** dưới 40 nghìn". Step này dạy:
+      title: "Trong step này có gì",
+      body: `Câu hỏi thật hiếm khi chỉ có một điều kiện: "trà **hoặc** cà phê, **và** dưới 40 nghìn". Trong step này có:
 
 - AND, OR, NOT và **thứ tự ưu tiên**.
 - IN — viết gọn nhiều OR.

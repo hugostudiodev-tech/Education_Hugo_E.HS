@@ -1,4 +1,4 @@
-// Luật chuỗi lửa Education Hugo (packages/shared/eduStreak.js) — máy chủ là nơi DUY NHẤT tính.
+// Luật chuỗi lửa Hugo Lab (packages/shared/eduStreak.js) — máy chủ là nơi DUY NHẤT tính.
 // Kiểm: sang ngày đúng 00:00 giờ VN, mỗi ngày tính tối đa một lần, lỡ ngày thì đóng băng,
 // quá MAX_FREEZES lần/tháng thì mất chuỗi, phá băng hợp lệ, thưởng mốc không trả đôi.
 import assert from "node:assert/strict";

@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "JOIN ghép **ngang** (thêm cột). Phép tập hợp ghép **dọc** (thêm dòng): danh sách khách mua sáng **và** chiều, khách mua sáng **nhưng không** chiều.",
     },
     {

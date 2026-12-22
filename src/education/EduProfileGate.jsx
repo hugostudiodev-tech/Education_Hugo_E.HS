@@ -27,7 +27,7 @@ const HOBBY_ICON = {
   design: "design_services", reading: "auto_stories", writing: "edit_note", movies: "theaters", travel: "flight", cooking: "restaurant",
   coding: "code", robotics: "smart_toy", science: "science", pets: "pets", chess: "extension", languages: "translate",
 };
-// Lựa chọn giới tính vẽ bằng nhân vật pixel của Education Hugo (packages/persona/avatar.js).
+// Lựa chọn giới tính vẽ bằng nhân vật pixel của Hugo Lab (packages/persona/avatar.js).
 const base = { eyes: "variant04", mouth: "happy01", glasses: "none", beard: "none", accessories: "none", skinColor: "#f5cfa0" };
 const GENDER_AVATARS = {
   male: { ...base, hair: "short05", clothes: "variant01", hat: "none", hairColor: "#603a14", clothingColor: "#ffc425", backgroundColor: "#dbeafe" },

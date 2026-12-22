@@ -8,8 +8,8 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
-      body: `Khách gõ "cà" vào ô tìm kiếm — app phải hiện *Cà phê đen*. Step này dạy:
+      title: "Trong step này có gì",
+      body: `Khách gõ "cà" vào ô tìm kiếm — app phải hiện *Cà phê đen*. Trong step này có:
 
 - LIKE với \`%\` và \`_\`.
 - GLOB (phân biệt hoa thường, kiểu Unix).

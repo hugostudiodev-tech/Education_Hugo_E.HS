@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **f-string**: \`f"…{bien}…"\`.
 - Chèn cả **biểu thức** vào trong ngoặc nhọn.
 - Định dạng: \`:.1f\`, \`:,\`, \`:>8\`.

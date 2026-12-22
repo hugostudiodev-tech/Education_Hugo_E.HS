@@ -1,7 +1,7 @@
 {
   "name": "education-hugo-react",
   "version": "1.0.0",
-  "description": "Khoá học Education Hugo cho website đối tác — cần key do Hugo Studio cấp.",
+  "description": "Hành trình Education Hugo cho website đối tác — cần key do Hugo Studio cấp.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

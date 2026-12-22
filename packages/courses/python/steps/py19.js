@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Vòng lặp **lồng nhau**: ngoài chạy 1 lượt, trong chạy hết.
 - Đếm số lần: ngoài m lượt × trong n lượt = **m × n**.
 - In **bảng** và **hình** bằng ký tự.`,
@@ -24,7 +24,7 @@ export default {
       title: "Độ phức tạp O(n²)",
       body: `Hai vòng lặp lồng nhau, mỗi vòng chạy n lần → thân trong chạy **n²** lần. Với n = 40 học sinh là 1 600 lần — nhanh. Với n = 1 000 000 là **một nghìn tỉ** lần — chậm thấy rõ.
 
-Các nhà khoa học máy tính ký hiệu điều này là **O(n²)** (đọc "O n bình phương"). Chặng 8 sẽ học cách đánh giá và chọn thuật toán nhanh hơn.
+Các nhà khoa học máy tính ký hiệu điều này là **O(n²)** (đọc "O n bình phương"). Chặng 8 mình sẽ chỉ bạn cách đánh giá và chọn thuật toán nhanh hơn.
 
 > Knuth, D.E. (1976) 'Big Omicron and big Omega and big Theta', *ACM SIGACT News*, 8(2), pp. 18–24.`,
     },

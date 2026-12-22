@@ -12,11 +12,11 @@ export default {
       title: "Chào mừng tới Coding",
       body: `Trong 26 step, bạn sẽ tự tay xây **Nhịp** — một mạng xã hội chia sẻ bài viết ngắn có trang đăng bài và trang cá nhân — từ một tệp HTML trống tới sản phẩm PHP + MySQL chạy thật trên Internet.
 
-Mỗi step đi theo cùng một trình tự: **giới thiệu → minh hoạ → học thuật → lên ý tưởng → kiến thức chính → áp dụng vào Nhịp → trắc nghiệm**. Muốn qua step, bài trắc nghiệm cuối phải đạt **từ 60%**.`,
+Mỗi bài chỉ vài phút: **xem → thử → chơi**. Cuối step có vài câu đố, đúng từ **60%** là qua.`,
     },
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Trước khi viết một dòng HTML nào, bạn cần biết **lập trình thực chất là gì**:
 
 - Máy tính chỉ làm đúng từng bước được ra lệnh — không đoán ý.
@@ -80,10 +80,10 @@ Chưa cần máy chủ hay cơ sở dữ liệu: chặng 1 chạy hoàn toàn tr
     },
     {
       section: "research",
-      title: "Giáo trình này dựa trên chuẩn nào",
+      title: "Nội dung này dựa vào đâu",
       body: `- **CS50 (Harvard)**: giải bài toán thật ngay từ tuần đầu, rồi mới đi sâu lý thuyết.
 - **CS2023 (ACM/IEEE-CS/AAAI)**: khung chương trình khoa học máy tính quốc tế; Coding bám các mảng *nền tảng lập trình*, *phát triển web* và *bảo mật*.
-- **Tài liệu gốc của chuẩn**: MDN, WHATWG, W3C, IETF, PHP Manual, OWASP — không học qua blog vô danh.
+- **Tài liệu gốc của chuẩn**: MDN, WHATWG, W3C, IETF, PHP Manual, OWASP — không dựa vào blog vô danh.
 
 > Malan, D.J. (2025) *CS50's Introduction to Computer Science*. Harvard University. Available at: https://cs50.harvard.edu/x/
 >
@@ -173,7 +173,7 @@ if (text.length === 0) {
       body: `Bảng tin có 3 bài thì in 3 lần. Không viết tay 3 dòng — dùng vòng lặp:
 
 ~~~js
-const posts = ["Chào cả nhà", "Hôm nay học HTML", "Ai học Coding không?"];
+const posts = ["Chào cả nhà", "Hôm nay mò HTML", "Ai viết code không?"];
 for (const post of posts) {
   console.log(post);
 }

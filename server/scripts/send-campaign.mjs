@@ -1,4 +1,4 @@
-// Gửi một mail HTML tới toàn bộ người dùng Hugo Studio (bảng user) + người học Education Hugo.
+// Gửi một mail HTML tới toàn bộ người dùng Hugo Studio (bảng user) + người học Hugo Lab.
 // Bỏ qua: tài khoản bị khoá, người đã tắt "Nhận thông báo qua email" trong Cài đặt.
 //
 //   Xem trước (không gửi):  MONGODB_URI=... node server/scripts/send-campaign.mjs mail.html "Tiêu đề"
@@ -9,8 +9,8 @@ import mongoose from 'mongoose';
 
 const [file, subject] = process.argv.slice(2);
 if (!file || !subject) { console.error('Cần: <tệp html> "<tiêu đề>"'); process.exit(1); }
-const FROM = process.env.EMAIL_FROM || 'Education Hugo <edu@hugowishpax.studio>';
-const footer = '<p style="font:12px/1.5 sans-serif;color:#8a8fa3;text-align:center;margin:16px 0">Bạn nhận thư này vì có tài khoản Hugo Studio / Education Hugo. Không muốn nhận nữa: tắt "Nhận thông báo qua email" trong Cài đặt của Education Hugo hoặc trả lời thư này với chữ "Huỷ".</p>';
+const FROM = process.env.EMAIL_FROM || 'Hugo Lab <edu@hugowishpax.studio>';
+const footer = '<p style="font:12px/1.5 sans-serif;color:#8a8fa3;text-align:center;margin:16px 0">Bạn nhận thư này vì có tài khoản Hugo Studio / Hugo Lab. Không muốn nhận nữa: tắt "Nhận thông báo qua email" trong Cài đặt của Hugo Lab hoặc trả lời thư này với chữ "Huỷ".</p>';
 const html = fs.readFileSync(file, 'utf8') + footer;
 
 let to;

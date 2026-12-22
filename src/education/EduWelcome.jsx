@@ -12,7 +12,7 @@ import { playEduSound } from "./eduSound";
  *    cáo, không theo dõi bên thứ ba — nên chỉ cần thông báo, không có ô bật/tắt giả.
  *    Thêm công cụ phân tích/quảng cáo sau này thì PHẢI thêm lựa chọn riêng, mặc định tắt.
  *  - Người 14–15 tuổi phải khai số điện thoại và xác nhận đã được người giám hộ cho phép.
- *  - Vị trí: KHÔNG xin. Education Hugo không dùng vị trí; xin quyền không có mục đích là
+ *  - Vị trí: KHÔNG xin. Hugo Lab không dùng vị trí; xin quyền không có mục đích là
  *    trái nguyên tắc tối thiểu hoá dữ liệu. Màn này nói rõ điều đó.
  * Ghi lại phiên bản + thời điểm đồng ý trên máy; đổi điều khoản thì tăng VERSION để hỏi lại.
  */
@@ -45,7 +45,7 @@ export default function EduWelcome({ onDone }) {
   return (
     <div className="edu-welcome" role="dialog" aria-modal="true" aria-labelledby="edu-welcome-title">
       <div className="edu-welcome-card is-small">
-        <img src="/edu/buddy-learn.svg" alt="" className="edu-welcome-buddy" />
+        <img src="/edu/buddy-learn.webp" alt="" className="edu-welcome-buddy" />
         <h2 id="edu-welcome-title">{cookies ? t("welcome.cookieMore") : t("welcome.title")}</h2>
         <div className="edu-welcome-body" key={String(step)}>
           {cookies ? (

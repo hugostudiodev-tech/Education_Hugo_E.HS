@@ -16,7 +16,7 @@ Triển khai không chỉ là "chép tệp lên". Môi trường production khá
       section: "intro",
       title: "Mục tiêu",
       body: `1. Hiểu khác biệt **localhost vs production** và những gì phải đổi.
-2. Chọn hosting **PHP + MySQL** miễn phí phù hợp học tập.
+2. Chọn hosting **PHP + MySQL** miễn phí phù hợp để thử.
 3. Chuẩn hoá cấu hình production: \`debug = false\`, cookie **Secure**, **HTTPS**.
 4. Tạo cơ sở dữ liệu từ xa và nạp \`schema.sql\` qua phpMyAdmin của hosting.
 5. Tải mã qua **FTP**, đặt web root là \`public/\`, giữ \`config.php\`/\`src\` ngoài vùng công khai.
@@ -173,7 +173,7 @@ Sai bất kỳ dòng nào thì **sửa rồi kiểm lại từ đầu** — đ�
       title: "Giới hạn của hosting miễn phí",
       body: `Hiểu rõ để không ngạc nhiên:
 
-- **Tài nguyên có hạn**: giới hạn CPU, RAM, số truy vấn/ngày. Đủ cho học và demo, không cho tải lớn.
+- **Tài nguyên có hạn**: giới hạn CPU, RAM, số truy vấn/ngày. Đủ để thử và demo, không cho tải lớn.
 - **Không chạy tiến trình nền**: cron dày, worker, gửi email hàng loạt thường bị cấm.
 - **Có thể bị ngừng**: vi phạm điều khoản là site tắt. **Tự sao lưu** CSDL định kỳ (Export).
 - **Hiệu năng thất thường**: chia sẻ máy với nhiều site khác.

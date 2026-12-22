@@ -45,7 +45,7 @@ const INSTALL_STEPS = {
 
 /**
  * Trang cài app (/install). Điện thoại dùng trình duyệt cũng bị đưa về đây ở mọi trang
- * học: Education Hugo chỉ học trong app (chủ dự án quyết định 31/10).
+ * học: Hugo Lab chỉ học trong app (chủ dự án quyết định 31/10).
  */
 export function EduInstallGate() {
   const { t, lang } = useEduText();
@@ -137,7 +137,7 @@ export default function EduShell({ view, learner, signedIn, children }) {
     <div className={`edu-app edu-view-${view}`}>
       <aside className="edu-side">
         <EduBrand />
-        <nav aria-label="Education Hugo">
+        <nav aria-label="Hugo Lab">
           {nav.map((item) => (
             <NavLink key={item.key} to={item.to} className={({ isActive }) => `edu-nav${isActive && item.to !== "/login" ? " is-active" : ""}`}>
               <AnimIcon name={item.icon} size={26} />
@@ -160,10 +160,11 @@ export default function EduShell({ view, learner, signedIn, children }) {
         <Rail learner={learner} signedIn={signedIn} stats={stats} />
       </aside>
 
-      <nav className="edu-tabs" aria-label="Education Hugo">
+      <nav className="edu-tabs" aria-label="Hugo Lab">
         {nav.map((item) => (
           <NavLink key={item.key} to={item.to} className={({ isActive }) => (isActive && item.to !== "/login" ? "is-active" : "")} aria-label={item.label}>
-            <AnimIcon name={item.icon} size={26} />
+            <AnimIcon name={item.icon} size={24} />
+            <small>{item.label}</small>
           </NavLink>
         ))}
       </nav>
@@ -176,7 +177,7 @@ function Rail({ learner, signedIn, stats }) {
   if (!signedIn) {
     return (
       <section className="edu-card edu-card--cta">
-        <img src="/edu/buddy-correct.svg" alt="" width="72" height="72" />
+        <img src="/edu/buddy-correct.webp" alt="" width="72" height="72" />
         <h2>{t("shell.ctaTitle")}</h2>
         <p>{t("shell.ctaBody")}</p>
         <Link className="edu-btn" to="/login">{t("shell.ctaButton")}</Link>
@@ -224,7 +225,7 @@ function Rail({ learner, signedIn, stats }) {
   );
 }
 
-/** Cửa hàng riêng của Education Hugo: vật phẩm mua bằng Ngọc. */
+/** Cửa hàng riêng của Hugo Lab: vật phẩm mua bằng Ngọc. */
 /**
  * Vật phẩm do admin bày bán (tab "Cửa hàng Edu"), mua bằng Ngọc, có tác dụng ngay:
  * Khiên lửa (tự phá băng lúc 8h), Nhân đôi XP (cộng dồn giờ), Huy hiệu (đeo trên thẻ thành viên).
@@ -278,7 +279,7 @@ function EduShop({ balance, onBalance }) {
       {receipt && (
         <div className="edu-receipt-wrap" role="dialog" aria-modal="true" aria-label={t("shop.receipt.title")} onClick={() => setReceipt(null)}>
           <div className="edu-receipt" onClick={(event) => event.stopPropagation()}>
-            <img src="/edu/cast-5.svg" alt="" width="84" height="84" />
+            <img src="/edu/cast-5.webp" alt="" width="84" height="84" />
             <h2>{t("shop.receipt.title")}</h2>
             <p className="edu-receipt-amount">-{num(receipt.price)} <GemIcon size={26} /></p>
             <dl>
@@ -426,7 +427,7 @@ export function EduSettingsPage({ learner, persona, onPersona, onSignOut, onLear
     return () => window.removeEventListener("edu:installable", on);
   }, []);
   const close = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/profile", { replace: true }));
-  // Xoá tài khoản Education Hugo: hỏi hai lần, máy chủ xoá hết dữ liệu (server/services/erase.js), rồi đăng xuất.
+  // Xoá tài khoản Hugo Lab: hỏi hai lần, máy chủ xoá hết dữ liệu (server/services/erase.js), rồi đăng xuất.
   const deleteAccount = async () => {
     if (!(await notify.confirm({ title: t("profile.deleteAsk"), message: t("profile.deleteBody") }))) return;
     if (!(await notify.confirm({ title: t("profile.deleteAsk2"), message: t("profile.deleteBody2") }))) return;

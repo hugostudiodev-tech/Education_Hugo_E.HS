@@ -11,7 +11,7 @@ import { setEduCourse, useEduCourse } from "./useEduCourse";
 import { courseOfStep } from "../../packages/courses/courseOfStep.js";
 
 /**
- * Thanh trên Education Hugo — 4 ô kiểu Duolingo: khoá học · chuỗi lửa · Ngọc · thông báo.
+ * Thanh trên Hugo Lab — 4 ô kiểu Duolingo: khoá học · chuỗi lửa · Ngọc · thông báo.
  * Mỗi ô (trừ chuỗi lửa) mở một bảng nhỏ ngay dưới thanh; bấm ra ngoài là đóng.
  */
 const COURSES = [
@@ -49,7 +49,7 @@ function CoursePanel({ learner, onPick }) {
       {COURSES.map((course) => (
         <button key={course.id} type="button" disabled={!course.ready} onClick={() => onPick(course.id)}
           className={`edu-pop-course${course.id === current ? " is-on" : ""}`} aria-pressed={course.id === current}>
-          <img src={`/edu/cast-${course.cast}.svg`} alt="" width="44" height="44" />
+          <img src={`/edu/cast-${course.cast}.webp`} alt="" width="44" height="44" />
           <span>
             <b>{t(`topbar.course.${course.id}`)}</b>
             <small>{course.ready ? t("topbar.courseProgress", { done: doneIn(course.id), total: course.total }) : t("map.soon")}</small>
@@ -97,7 +97,7 @@ function BellPanel({ items, onOpenItem, onReadAll }) {
       </header>
       {!items ? <p className="edu-pop-empty">{t("common.loading")}…</p>
         : !items.length ? (
-          <div className="edu-pop-empty"><img src="/edu/buddy-learn.svg" alt="" width="72" height="72" /><p>{t("topbar.empty")}</p></div>
+          <div className="edu-pop-empty"><img src="/edu/buddy-learn.webp" alt="" width="72" height="72" /><p>{t("topbar.empty")}</p></div>
         ) : (
           <ul>
             {items.map((item) => {
@@ -106,7 +106,7 @@ function BellPanel({ items, onOpenItem, onReadAll }) {
                 <li key={item._id}>
                   <button type="button" className={item.read ? "" : "is-unread"} onClick={() => onOpenItem(item)}>
                     {castOf(item)
-                      ? <img className="edu-note-cast" src={`/edu/${castOf(item)}.svg`} alt="" width="46" height="46" />
+                      ? <img className="edu-note-cast" src={`/edu/${castOf(item)}.webp`} alt="" width="46" height="46" />
                       : <span className={`edu-note-tile is-${(ICON[item.category] || ICON.general)[1]}`}><AnimIcon name={(ICON[item.category] || ICON.general)[0]} size={22} /></span>}
                     <span><b>{text.title}</b>{text.message && <small>{text.message}</small>}<time>{new Date(item.createdAt).toLocaleString(lang, { dateStyle: "short", timeStyle: "short" })}</time></span>
                   </button>
@@ -185,7 +185,7 @@ export default function EduTopBar({ learner, signedIn, inbox }) {
   return (
     <div className="edu-topbar" ref={pop.ref}>
       <button type="button" className="edu-chip" onClick={() => pop.toggle("course")} aria-expanded={pop.open === "course"} aria-label={t("topbar.courses")}>
-        <img className="edu-chip-course" src={`/edu/cast-${COURSES.find((c) => c.id === course)?.cast || 1}.svg`} alt="" width="30" height="30" />
+        <img className="edu-chip-course" src={`/edu/cast-${COURSES.find((c) => c.id === course)?.cast || 1}.webp`} alt="" width="30" height="30" />
       </button>
       {signedIn && streak
         ? <StreakChip streak={streak} onOpen={() => navigate("/streak")} />

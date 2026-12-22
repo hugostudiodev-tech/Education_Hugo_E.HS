@@ -12,7 +12,7 @@ const SqlPlayground = lazy(() => import("../components/member/hugoCoder/SqlPlayg
 /**
  * /developers — trang riêng cho nhà phát triển, ai cũng xem được (không cần đăng nhập, không khung app).
  * Hai thư viện:
- *  - Education Hugo UI (/ui/edu-ui.css): thư viện giao diện MỞ, miễn phí, MIT — tuỳ biến và xem trực tiếp.
+ *  - Hugo Lab UI (/ui/edu-ui.css): thư viện giao diện MỞ, miễn phí, MIT — tuỳ biến và xem trực tiếp.
  *  - education-hugo-react + REST API: thư viện STEP, chỉ cho đối tác có key admin cấp (/partners).
  * Phần công khai: tổng quan, component, quy tắc tuỳ biến, bản quyền. Phần đối tác
  * (lệnh cài, mã khởi động, REST API) bị làm mờ tới khi nhập key admin cấp.
@@ -23,25 +23,25 @@ const SITE = "https://education.hugowishpax.studio";
 const KEY_STORE = "edu.partner.key";
 
 const COMPONENTS = [
-  ["EducationHugo", "Cả khoá học: bản đồ chặng, trình học, chấm bài, tiến độ lưu trong máy học viên. Dùng cái này là đủ cho 95% trường hợp.", [
+  ["EducationHugo", "Cả hành trình: bản đồ chặng, trình xem bài, chấm bài, tiến độ lưu trong máy người dùng. Dùng cái này là đủ cho 95% trường hợp.", [
     ["apiKey", "string", "bắt buộc", "Key đối tác 32 ký tự do admin cấp."],
     ["course", '"coding" | "sql"', '"coding"', "Khoá hiển thị."],
     ["lang", '"vi" | "en" | "zh"', '"vi"', "Ngôn ngữ giao diện và nội dung bài."],
     ["theme", "object", "—", "Tuỳ biến theo quy tắc (mục Tuỳ biến)."],
-    ["onProgress", "(p) => void", "—", "Gọi mỗi khi học viên xong một bài hoặc một step: { done: string[], lessons: {} }."],
+    ["onProgress", "(p) => void", "—", "Gọi mỗi khi người dùng xong một bài hoặc một step: { done: string[], lessons: {} }."],
     ["className", "string", '""', "Thêm class cho khung ngoài."],
     ["apiBase / assetBase", "string", "máy chủ Hugo Studio", "Chỉ đổi khi Hugo Studio hướng dẫn."],
   ]],
   ["CourseMap", "Bản đồ chặng kiểu đường đi, mascot clay từng chặng.", [
     ["courses, stages", "array", "bắt buộc", "Lấy từ useCoderLessons()."],
     ["completedSet", "Set<string>", "bắt buộc", "Id step đã qua."],
-    ["currentIndex", "number", "bắt buộc", "Step đang học."],
+    ["currentIndex", "number", "bắt buộc", "Step đang xem."],
     ["onOpenLesson", "(id) => void", "bắt buộc", "Bấm vào một step."],
     ["lessonsDone", "object", "{}", "Bài nhỏ đã xong theo step (vòng tiến độ)."],
   ]],
-  ["LessonPlayer", "Trình học một step: slide, hình minh hoạ, ô SQL, trắc nghiệm, màn chúc mừng.", [
+  ["LessonPlayer", "Trình xem bài một step: slide, hình minh hoạ, ô SQL, trắc nghiệm, màn chúc mừng.", [
     ["course", "object", "bắt buộc", "Step đầy đủ (có slides)."],
-    ["plan, lesson", "array, number", "null, 0", "Chia step thành bài nhỏ (stepLessons) và bài đang học."],
+    ["plan, lesson", "array, number", "null, 0", "Chia step thành bài nhỏ (stepLessons) và bài đang xem."],
     ["onSubmitQuiz", "(answers) => Promise", "bắt buộc", "Gửi đáp án, trả kết quả chấm của máy chủ."],
     ["onExit, onLessonDone, onNextPart, onNextLesson", "() => void", "—", "Điều hướng."],
   ]],
@@ -133,7 +133,7 @@ function ThemeLab() {
   );
 }
 
-// ── Thư viện mở Education Hugo UI ───────────────────────────────────────────
+// ── Thư viện mở Hugo Lab UI ───────────────────────────────────────────
 const UI_CSS = "/ui/edu-ui.css";
 const UI_VERSION = "1.0.0";
 const FONTS = ["Nunito", "Plus Jakarta Sans", "Inter", "system-ui"];
@@ -193,20 +193,20 @@ const UI_COMPONENTS = [
   <button class="eh-btn eh-btn--block">Bắt đầu</button>
 </div>`],
   ["Nhãn", "eh-badge", (
-    <div className="dev-ui-row"><span className="eh-badge">Mới</span><span className="eh-badge eh-badge--success">Đã xong</span><span className="eh-badge eh-badge--warning">Đang học</span><span className="eh-badge eh-badge--danger">Hết hạn</span></div>
+    <div className="dev-ui-row"><span className="eh-badge">Mới</span><span className="eh-badge eh-badge--success">Đã xong</span><span className="eh-badge eh-badge--warning">Đang xem</span><span className="eh-badge eh-badge--danger">Hết hạn</span></div>
   ), `<span class="eh-badge">Mới</span>
 <span class="eh-badge eh-badge--success">Đã xong</span>
-<span class="eh-badge eh-badge--warning">Đang học</span>
+<span class="eh-badge eh-badge--warning">Đang xem</span>
 <span class="eh-badge eh-badge--danger">Hết hạn</span>`],
   ["Ô nhập và công tắc", "eh-input · eh-switch", (
     <div className="dev-ui-col">
       <input className="eh-input" placeholder="Biệt danh của bạn" aria-label="Biệt danh" />
       <input className="eh-input" defaultValue="ab" aria-invalid="true" aria-label="Biệt danh lỗi" />
-      <label className="dev-ui-row"><input type="checkbox" role="switch" className="eh-switch" defaultChecked /> Nhắc học mỗi ngày</label>
+      <label className="dev-ui-row"><input type="checkbox" role="switch" className="eh-switch" defaultChecked /> Nhắc ghé mỗi ngày</label>
     </div>
   ), `<input class="eh-input" placeholder="Biệt danh của bạn">
 <input class="eh-input" aria-invalid="true" value="ab">
-<label><input type="checkbox" role="switch" class="eh-switch" checked> Nhắc học mỗi ngày</label>`],
+<label><input type="checkbox" role="switch" class="eh-switch" checked> Nhắc ghé mỗi ngày</label>`],
   ["Thông báo", "eh-alert", (
     <div className="dev-ui-col">
       <div className="eh-alert eh-alert--success" role="status">Chính xác! +10 XP</div>
@@ -276,7 +276,7 @@ function OpenLibrary() {
     <>
       <section id="ui" className="dev-card">
         <span className="eh-badge eh-badge--success">Miễn phí · MIT</span>
-        <h2>Education Hugo UI</h2>
+        <h2>Hugo Lab UI</h2>
         <ul className="dev-facts" aria-label="Đặc điểm">
           <li><span className="material-symbols-outlined" aria-hidden="true">css</span>Thuần CSS</li>
           <li><span className="material-symbols-outlined" aria-hidden="true">compress</span>2 KB nén</li>
@@ -306,12 +306,12 @@ function OpenLibrary() {
         ))}
         <h3>Hướng dẫn dùng</h3>
         <h3>1. Nạp thư viện</h3>
-        <p>Tải tệp về đặt cạnh mã của bạn (khuyên dùng), hoặc nạp thẳng từ Education Hugo:</p>
+        <p>Tải tệp về đặt cạnh mã của bạn (khuyên dùng), hoặc nạp thẳng từ Hugo Lab:</p>
         <Code>{`<link rel="stylesheet" href="${SITE}${UI_CSS}">`}</Code>
         <h3>2. Dùng class</h3>
         <Code>{`<div class="eh-card">
   <div class="eh-progress" style="--value: .6"></div>
-  <button class="eh-btn eh-btn--block">Học tiếp</button>
+  <button class="eh-btn eh-btn--block">Đi tiếp</button>
 </div>`}</Code>
         <h3>3. Trong React</h3>
         <Code>{`import "./edu-ui.css";
@@ -319,7 +319,7 @@ function OpenLibrary() {
 export function NutHoc({ done, onClick }) {
   return (
     <button className={\`eh-btn \${done ? "eh-btn--success" : ""}\`} onClick={onClick}>
-      {done ? "Đã xong" : "Học tiếp"}
+      {done ? "Đã xong" : "Đi tiếp"}
     </button>
   );
 }`}</Code>
@@ -332,7 +332,7 @@ export function NutHoc({ done, onClick }) {
   );
 }
 
-// ── Tab: framework, ngôn ngữ, kỹ thuật khuyên dùng khi tích hợp Education Hugo ──
+// ── Tab: framework, ngôn ngữ, kỹ thuật khuyên dùng khi tích hợp Hugo Lab ──
 // 12 mascot của gói education-hugo-zodiac (ảnh xem trước công khai ở public/edu/zodiac).
 const ZODIAC_IDS = ["aries", "taurus", "geminus", "cancer", "leo", "virgo", "libra", "scorpius", "sagittarius", "capricornus", "aquarius", "pisces"];
 
@@ -344,9 +344,9 @@ const DEV_TABS = [
   ["license", "Bản quyền", "copyright", "#3c3c3c"],
 ];
 const STACK = [
-  ["Framework", "web", [["React 18+", "Bắt buộc cho thư viện step (peer dependency)"], ["Vite", "Dựng nhanh, tách gói tự động"], ["Next.js", "Đặt component trong \"use client\""], ["HTML thuần", "Đủ cho Education Hugo UI"]]],
+  ["Framework", "web", [["React 18+", "Bắt buộc cho thư viện step (peer dependency)"], ["Vite", "Dựng nhanh, tách gói tự động"], ["Next.js", "Đặt component trong \"use client\""], ["HTML thuần", "Đủ cho Hugo Lab UI"]]],
   ["Ngôn ngữ", "code", [["TypeScript / JavaScript ES2020+", "Thư viện xuất ES module"], ["CSS biến --eh-*", "Đổi giao diện không sửa mã"], ["SQL (SQLite)", "Ô SQL chạy ngay trong trình duyệt"]]],
-  ["Kỹ thuật", "tune", [["React.lazy + Suspense", "Chỉ tải khoá học khi người dùng mở"], ["CSP: 'wasm-unsafe-eval'", "Cần cho ô SQL (WebAssembly)"], ["Key qua biến môi trường", "Không ghi cứng key vào mã nguồn"], ["Đăng ký tên miền", "Key chỉ chạy trên tên miền đã đăng ký"]]],
+  ["Kỹ thuật", "tune", [["React.lazy + Suspense", "Chỉ tải hành trình khi người dùng mở"], ["CSP: 'wasm-unsafe-eval'", "Cần cho ô SQL (WebAssembly)"], ["Key qua biến môi trường", "Không ghi cứng key vào mã nguồn"], ["Đăng ký tên miền", "Key chỉ chạy trên tên miền đã đăng ký"]]],
   ["Trải nghiệm", "accessibility_new", [["prefers-reduced-motion", "Tôn trọng cài đặt giảm chuyển động"], ["Màu + dấu ✓ ✕", "Không chỉ dựa vào màu (người mù màu)"], ["Vùng chạm ≥ 44px", "Theo Apple HIG"]]],
 ];
 
@@ -460,8 +460,8 @@ export default function EduDevelopers() {
     <DevSite>
     <article className="edu-page dev">
       <header className="dev-hero">
-        <p className="dev-eyebrow">Education Hugo · Nhà phát triển</p>
-        <h1 className="edu-page-title">Xây cùng Education Hugo</h1>
+        <p className="dev-eyebrow">Hugo Lab · Nhà phát triển</p>
+        <h1 className="edu-page-title">Xây cùng Hugo Lab</h1>
         <p className="dev-lead">Hai thư viện · một dòng là chạy.</p>
         <Code>{`<link rel="stylesheet" href="${SITE}${UI_CSS}">\n<button class="eh-btn">Bắt đầu</button>`}</Code>
         <div className="dev-tabs" role="tablist" aria-label="Khu nhà phát triển">
@@ -479,7 +479,7 @@ export default function EduDevelopers() {
       <section id="step" className="dev-card dev-step-intro">
         <span className="eh-badge">Dành cho đối tác</span>
         <h2>Thư viện step education-hugo-react</h2>
-        <p>Đưa khoá học Education Hugo vào website của trường hoặc tổ chức bạn: bản đồ chặng, bài học, ô SQL và chấm bài giống hệt <Link to="/learn">bản gốc</Link>. Bài học tải từ máy chủ Hugo Studio và chỉ đọc được bằng <b>key đối tác</b> do admin cấp.</p>
+        <p>Đưa hành trình Hugo Lab vào website của trường hoặc tổ chức bạn: bản đồ chặng, bài chia sẻ, ô SQL và chấm bài giống hệt <Link to="/learn">bản gốc</Link>. Bài chia sẻ tải từ máy chủ Hugo Studio và chỉ đọc được bằng <b>key đối tác</b> do admin cấp.</p>
         <ol className="dev-steps" aria-label="Điều kiện cấp key">
           <li><span className="material-symbols-outlined" aria-hidden="true">badge</span><b>18+</b><small>Đủ năng lực hành vi dân sự</small></li>
           <li><span className="material-symbols-outlined" aria-hidden="true">work</span><b>Có dự án</b><small>Tổ chức hoặc cá nhân, đính kèm trong mail</small></li>
@@ -510,7 +510,7 @@ export default function EduDevelopers() {
         <Locked blocks={partner?.docs?.api} />
         <h3>Mascot 12 cung hoàng đạo</h3>
         <ul className="dev-zodiac" aria-label="12 mascot trong gói education-hugo-zodiac">
-          {ZODIAC_IDS.map((id) => <li key={id}><img src={`/edu/zodiac/${id}.svg`} alt="" width="64" height="64" loading="lazy" /><code>{id}</code></li>)}
+          {ZODIAC_IDS.map((id) => <li key={id}><img src={`/edu/zodiac/3d/${id}.webp`} alt="" width="64" height="64" loading="lazy" /><code>{id}</code></li>)}
         </ul>
         <p>Gói <code>education-hugo-zodiac</code>: SVG tự chuyển động, không phụ thuộc thư viện nào. Hình tải từ máy chủ bằng key, mang dấu riêng của từng key. Thu hồi key là hình ngừng tải ngay.</p>
         <Locked blocks={partner?.docs?.zodiac} />
@@ -527,7 +527,7 @@ export default function EduDevelopers() {
           </details>
         ))}
         <h3>Tuỳ biến theo quy tắc</h3>
-        <p>Thư viện giữ giao diện Education Hugo nguyên vẹn. Chỉ các token dưới đây được đổi, và mỗi token có luật kiểm riêng. Giá trị sai luật bị <b>bỏ qua</b> (giữ mặc định, in cảnh báo ra console), nên bố cục không bao giờ vỡ. Không đổi được: bố cục, mascot, chữ bài học, ghi công Education Hugo.</p>
+        <p>Thư viện giữ giao diện Hugo Lab nguyên vẹn. Chỉ các token dưới đây được đổi, và mỗi token có luật kiểm riêng. Giá trị sai luật bị <b>bỏ qua</b> (giữ mặc định, in cảnh báo ra console), nên bố cục không bao giờ vỡ. Không đổi được: bố cục, mascot, chữ bài chia sẻ, ghi công Hugo Lab.</p>
         <ThemeLab />
         </details>
       </section>
@@ -543,8 +543,8 @@ export default function EduDevelopers() {
             ["event_busy", "Có hạn dùng", "Tối đa 365 ngày · thu hồi có hiệu lực ngay"],
             ["language", "Khoá theo tên miền", "Mỗi lượt dùng đều được ghi nhận"],
             ["speed", "Giới hạn tốc độ", "Đọc 90 · chấm 20 lượt/phút mỗi IP"],
-            ["copyright", "Nội dung có bản quyền", "Không sao chép · luôn ghi công Education Hugo"],
-            ["shield_person", "Không thu dữ liệu học viên", "Tiến độ nằm trên máy học viên"],
+            ["copyright", "Nội dung có bản quyền", "Không sao chép · luôn ghi công Hugo Lab"],
+            ["shield_person", "Không thu dữ liệu người dùng", "Tiến độ nằm trên máy người dùng"],
           ].map(([icon, title, note]) => <li key={icon}><span className="material-symbols-outlined" aria-hidden="true">{icon}</span><b>{title}</b><small>{note}</small></li>)}
         </ul>
         <p className="dev-note">© Hugo Studio · <Link to="/partners">Quy định đối tác</Link> · Giấy phép gói: chỉ dùng với key còn hiệu lực, không phân phối lại, không gỡ ghi công.</p>

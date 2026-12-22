@@ -21,12 +21,6 @@ const SOURCES = {
 
 const q = (question, options, why) => ({ q: question, o: options, a: 0, why });
 
-const DISTRACTORS = [
-  "Bỏ qua kiểm tra để chương trình chạy nhanh hơn.",
-  "Suy ra nguyên nhân chỉ từ một biểu đồ hoặc một phép tính.",
-  "Để dữ liệu đầu vào quyết định cấu trúc chương trình mà không cần quy tắc.",
-];
-
 const LAB_SQL_SETUP = `CREATE TABLE lab_studies (
   id INTEGER PRIMARY KEY,
   code TEXT NOT NULL UNIQUE
@@ -80,35 +74,30 @@ const SQL_EXAMPLES = {
 
 const LOCAL_GUIDES = {
   26: {
-    heading: "Ví dụ framework chạy trên máy tính",
     file: "app/main.py",
     code: "from fastapi import FastAPI\n\napp = FastAPI(title='LabLog')\n\n@app.get('/health')\ndef health():\n    return {'status': 'ok'}",
     run: "python -m pip install fastapi uvicorn\nuvicorn app.main:app --reload",
     check: "Mở http://127.0.0.1:8000/health và /docs; endpoint phải trả JSON status=ok. Ô PyPlayground bên trên chỉ chạy Python thường, không khởi động server.",
   },
   27: {
-    heading: "Ví dụ schema request chạy trên máy tính",
     file: "app/schemas.py",
     code: "from pydantic import BaseModel, Field\n\nclass ObservationIn(BaseModel):\n    participant_code: str\n    focus_score: int = Field(ge=0, le=10)",
     run: "python -m pip install fastapi",
     check: "Thử ObservationIn(participant_code='S01', focus_score=8), sau đó thử điểm 11 và chuỗi rỗng. Pydantic phải từ chối giá trị ngoài schema.",
   },
   28: {
-    heading: "Ví dụ phân trang FastAPI",
     file: "app/main.py",
     code: "from fastapi import FastAPI, Query\n\napp = FastAPI()\n\n@app.get('/observations')\ndef list_observations(\n    limit: int = Query(default=20, ge=1, le=100),\n    offset: int = Query(default=0, ge=0),\n):\n    return {'items': [], 'limit': limit, 'offset': offset}",
     run: "uvicorn app.main:app --reload",
     check: "Gọi /observations?limit=5&offset=0 rồi thử limit=500; schema phải giới hạn request trong khoảng 1–100.",
   },
   29: {
-    heading: "Ví dụ kiểm thử API",
     file: "tests/test_api.py",
     code: "from fastapi.testclient import TestClient\nfrom app.main import app\n\nclient = TestClient(app)\n\ndef test_health():\n    response = client.get('/health')\n    assert response.status_code == 200\n    assert response.json()['status'] == 'ok'",
     run: "python -m pip install 'fastapi[standard]' pytest\npython -m pytest -q",
     check: "Test gọi app trong tiến trình kiểm thử, không cần mở cổng công khai; dùng database tạm cho các test có ghi dữ liệu.",
   },
   35: {
-    heading: "Chạy CLI LabLog trên máy tính",
     file: "lablog/cli.py",
     code: "import argparse\nfrom pathlib import Path\nimport csv\n\ndef build_parser():\n    parser = argparse.ArgumentParser(prog='lablog')\n    commands = parser.add_subparsers(dest='command', required=True)\n    import_data = commands.add_parser('import-data')\n    import_data.add_argument('--file', required=True)\n    import_data.add_argument('--study', required=True)\n    return parser\n\ndef main(argv=None):\n    args = build_parser().parse_args(argv)\n    path = Path(args.file)\n    if path.suffix.lower() != '.csv' or not path.is_file():\n        raise SystemExit('Cần cung cấp tệp CSV tồn tại.')\n    with path.open(newline='', encoding='utf-8') as source:\n        rows = list(csv.DictReader(source))\n    print(f'{args.study}: đọc {len(rows)} dòng')\n\nif __name__ == '__main__':\n    main()",
     run: "python -m lablog.cli import-data --file data/sample.csv --study sleep-focus",
@@ -118,16 +107,16 @@ const LOCAL_GUIDES = {
 
 function quizFor(lesson, title) {
   const choices = (correct, alternatives) => [...new Set([correct, ...alternatives])].slice(0, 4);
-  const common = [lesson.trap, lesson.apply, lesson.debug, ...DISTRACTORS];
+  const common = [lesson.trap, lesson.apply, lesson.debug, lesson.wrongOutput];
   return [
-    q(`${title}: phát biểu nào mô tả đúng mục đích chính?`, choices(lesson.fact, common), lesson.fact),
-    q(`${title}: kết quả đúng cần được diễn giải như thế nào?`, choices(lesson.output, [lesson.wrongOutput, "Không in gì và không báo lỗi.", "Chương trình tự tạo dữ liệu thật."]), lesson.output),
-    q(`Trong tình huống “${lesson.scenario}”, cách làm phù hợp là gì?`, choices(lesson.apply, [lesson.trap, lesson.debug, DISTRACTORS[0]]), lesson.apply),
-    q(`Với ${title}, phát biểu sai nào cần được sửa?`, choices(lesson.trap, [lesson.fact, lesson.apply, lesson.verify]), `Không nên hiểu rằng: ${lesson.trap}`),
-    q(`Cách kiểm tra nào phù hợp nhất cho ${title}?`, choices(lesson.verify, [lesson.trap, lesson.apply, lesson.wrongOutput]), lesson.verify),
-    q(`Nếu gặp lỗi khi áp dụng ${title}, bước gỡ lỗi nào tốt nhất?`, choices(lesson.debug, [lesson.trap, lesson.output, lesson.wrongOutput]), lesson.debug),
-    q(`Giới hạn nào cần nêu khi diễn giải kết quả của ${title}?`, choices(lesson.limit, [lesson.fact, lesson.apply, lesson.output]), lesson.limit),
-    q(`Ca kiểm thử nào giúp xác nhận ${title} hoạt động đúng?`, choices(lesson.test, [lesson.trap, lesson.wrongOutput, lesson.apply]), lesson.test),
+    q(`${title}: ý nào đúng?`, choices(lesson.fact, common), lesson.fact),
+    q(`${title}: chạy đúng thì bạn thấy gì?`, choices(lesson.output, [lesson.wrongOutput, lesson.trap, lesson.debug]), lesson.output),
+    q(`“${lesson.scenario}” — bạn làm gì?`, choices(lesson.apply, [lesson.trap, lesson.debug, lesson.wrongOutput]), lesson.apply),
+    q(`${title}: ý nào SAI?`, choices(lesson.trap, [lesson.fact, lesson.apply, lesson.verify]), `Không nên hiểu rằng: ${lesson.trap}`),
+    q(`${title}: kiểm tra lại bằng cách nào?`, choices(lesson.verify, [lesson.trap, lesson.apply, lesson.wrongOutput]), lesson.verify),
+    q(`${title}: gặp lỗi thì xem gì trước?`, choices(lesson.debug, [lesson.trap, lesson.output, lesson.wrongOutput]), lesson.debug),
+    q(`${title}: kết quả này chưa nói được điều gì?`, choices(lesson.limit, [lesson.fact, lesson.apply, lesson.output]), lesson.limit),
+    q(`${title}: nên thử ca nào để chắc là đúng?`, choices(lesson.test, [lesson.trap, lesson.wrongOutput, lesson.apply]), lesson.test),
   ];
 }
 
@@ -139,16 +128,8 @@ export function createStep(index, lesson) {
   const demo2 = lesson.demo2;
   const localGuide = LOCAL_GUIDES[index];
   const guidedSteps = lesson.guidedSteps || [
-    {
-      title: "Bước 1 — đọc và chạy ví dụ nền",
-      code: demo1,
-      body: `Trước khi bấm **Chạy**, đọc lần lượt từng dòng và dự đoán kết quả. Tập trung vào ý chính: ${lesson.fact}\n\nSau khi chạy, đối chiếu với mục tiêu: ${lesson.output}. Thử đổi một giá trị đầu vào rồi chạy lại để quan sát điều gì thay đổi.`,
-    },
-    {
-      title: "Bước 2 — áp dụng vào tình huống LabLog",
-      code: demo2,
-      body: `Bài toán: ${lesson.scenario}\n\nChạy ví dụ, rồi tự sửa code để tiến gần hơn tới cách làm: ${lesson.apply}\n\n**Tự kiểm tra:** ${lesson.verify}\n\n**Nếu gặp lỗi:** ${lesson.debug}`,
-    },
+    { title: "Chạy thử trước đã", code: demo1, body: `Đoán dòng cuối in ra gì, rồi bấm **Chạy**.\n\n**Bạn sẽ thấy:** ${lesson.output}` },
+    { title: "Đổi một chút", code: demo2, body: `**Chuyện ở LabLog:** ${lesson.scenario}\n\nChạy, sửa **một dòng**, rồi chạy lại.\n\n**Mẹo:** ${lesson.apply}` },
   ];
   return {
     id,
@@ -157,39 +138,32 @@ export function createStep(index, lesson) {
     duration: "45 phút",
     summary: `${title}. ${lesson.fact}`,
     slides: [
-      {
-        section: "intro",
-        title: `Mục tiêu: ${title}`,
-        body: `**Một kiến thức trọng tâm:** ${lesson.fact}\n\nLabLog dùng dữ liệu hoàn toàn giả lập về giờ ngủ và điểm tập trung. Không dùng tên, email hay dữ liệu thật của học sinh.`,
-      },
-      {
-        section: "visual",
-        title: "Chuẩn bị trước khi code",
-        body: `**Mục tiêu:** ${lesson.fact}\n\n**Bài toán LabLog:** ${lesson.scenario}\n\nBạn sẽ làm theo từng bước trong ô Python: đọc code, dự đoán kết quả, bấm **Chạy**, sau đó sửa một phần nhỏ và chạy lại. Có thể nhấn **Ctrl/⌘ + Enter** để chạy nhanh.`,
-      },
+      { section: "intro", title, body: lesson.fact },
+      { section: "visual", title: "Chỗ hay nhầm", body: `**Nhiều bạn nghĩ:** ${lesson.trap}\n\n**Thật ra:** ${lesson.apply}` },
       {
         section: "research",
-        title: "Đọc tài liệu gốc",
-        body: `Tài liệu chính thức giúp kiểm tra hành vi của công cụ; bài học diễn giải lại bằng ví dụ nhỏ, không thay thế tài liệu tham khảo.\n\n> ${author} (n.d.) *${sourceTitle}*. Available at: ${url}`,
+        title: "Muốn đọc thêm",
+        body: `Trang gốc của công cụ, để dành khi bạn cần tra kỹ.\n\n> ${author} (n.d.) *${sourceTitle}*. Available at: ${url}`,
       },
-      {
-        section: "ideate",
-        title: "Đặt câu hỏi trước khi sửa code",
-        body: `Tình huống: **${lesson.scenario}**\n\nThử dự đoán: đầu vào nào có thể làm cách làm trên thất bại? Ghi một ca biên trước khi chọn giải pháp.`,
-      },
+      { section: "ideate", title: "Làm sao biết mình đúng?", body: `**Kiểm lại:** ${lesson.verify}\n\n**Nếu lỗi:** ${lesson.debug}` },
       ...guidedSteps.map((guidedStep, guidedIndex) => ({
         section: "core",
         title: guidedStep.title,
-        body: `${guidedStep.body}\n\n**Cách học:** chạy code một lần chưa sửa; đọc kết quả; thay đổi một dòng; chạy lại và ghi nhận khác biệt.${localGuide && guidedIndex === guidedSteps.length - 1 ? `\n\n**Chạy dự án thật trên máy tính**\n\nTệp \`${localGuide.file}\`:\n\n~~~python\n${localGuide.code}\n~~~\n\nTrong terminal:\n\n~~~bash\n${localGuide.run}\n~~~\n\n**Kiểm tra:** ${localGuide.check}\n\nÔ Python bên trên chạy ví dụ độc lập; lệnh terminal mới chạy ứng dụng LabLog.` : ""}`,
+        body: guidedStep.body,
         py: { code: guidedStep.code },
         ...(guidedIndex === guidedSteps.length - 1 && SQL_EXAMPLES[index] ? { sql: SQL_EXAMPLES[index] } : {}),
       })),
+      ...(localGuide ? [{
+        section: "core",
+        title: "Chạy trên máy của bạn",
+        body: `Tệp \`${localGuide.file}\`:\n\n~~~python\n${localGuide.code}\n~~~\n\nTrong terminal:\n\n~~~bash\n${localGuide.run}\n~~~\n\n**Kiểm tra:** ${localGuide.check}`,
+      }] : []),
       {
         section: "apply",
-        title: "Bước cuối — tự viết và kiểm tra",
-        body: `**Bài làm:** ${lesson.practice}\n\nLàm theo thứ tự:\n\n1. Đọc yêu cầu và viết ra kết quả bạn mong đợi.\n2. Điền code vào ô bên dưới; dùng các ví dụ vừa chạy làm điểm bắt đầu.\n3. Bấm **Chạy**, đọc cả kết quả lẫn thông báo lỗi.\n4. Kiểm tra ca thử: ${lesson.test}\n5. Nếu chưa đúng, xem gợi ý rồi sửa từng lỗi một.\n\n**Gỡ lỗi:** ${lesson.debug}\n\n**Giới hạn cần nhớ:** ${lesson.limit}`,
+        title: "Tới lượt bạn",
+        body: `${lesson.practice}\n\n**Thử thêm:** ${lesson.test}\n\n**Nhớ:** ${lesson.limit}`,
         py: {
-          code: lesson.starter || `# Bài tập: ${lesson.practice}\n# Viết lời giải của bạn bên dưới.`,
+          code: lesson.starter || "# Viết code của bạn ở đây\n",
           solution: lesson.solution,
           hints: [lesson.fact, lesson.apply, lesson.verify],
         },

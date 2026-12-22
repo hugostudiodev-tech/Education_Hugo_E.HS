@@ -1,4 +1,4 @@
-// Education Hugo — điểm vào. API là máy chủ riêng (server/), gọi cùng origin qua rewrite /api trong vercel.json.
+// Hugo Lab — điểm vào. API là máy chủ riêng (server/), gọi cùng origin qua rewrite /api trong vercel.json.
 import React, { Suspense, lazy } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -38,15 +38,18 @@ window.addEventListener("vite:preloadError", (event) => {
   tryChunkReload();
 });
 
+// Phông biểu tượng tải xong mới hiện icon, để không lộ tên tiếng Anh của chúng (cosmos.css).
+window.addEventListener("load", () => document.fonts?.load('24px "Material Symbols Outlined"').finally(() => document.documentElement.classList.add("icons-ready")));
+
 installApiAuthInterceptor();
 liquidPress.start();
 
-// Sáng/Tối: useEduPrefs đặt data-theme; "auto" thì theo máy.
+// Sáng/Tối: useEduPrefs đặt data-theme; "system" thì theo máy; chưa chọn gì là bầu trời đêm.
 const root = document.documentElement;
 const media = window.matchMedia("(prefers-color-scheme: dark)");
 const syncTheme = () => {
   const forced = root.dataset.theme;
-  root.classList.toggle("dark", forced === "dark" || (forced !== "light" && media.matches));
+  root.classList.toggle("dark", forced === "system" ? media.matches : forced !== "light");
 };
 syncTheme();
 media.addEventListener("change", syncTheme);

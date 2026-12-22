@@ -1,7 +1,7 @@
 # packages/persona — Persona Hugo Studio
 
 Danh tính hiển thị **công khai** của một tài khoản Hugo Studio: **biệt danh** + **nhân vật pixel-art**
-(DiceBear "Pixel Art", CC0 1.0). Một bản cho mọi web/app — Education Hugo là nơi dùng đầu tiên,
+(DiceBear "Pixel Art", CC0 1.0). Một bản cho mọi web/app — Hugo Lab là nơi dùng đầu tiên,
 web/app khách thuộc hay ngoài Hugo Studio dùng lại y nguyên. Không chứa tên thật, email, ảnh thật.
 
 | File | Chạy ở | Việc |

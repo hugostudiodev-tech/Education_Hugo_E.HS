@@ -58,7 +58,7 @@ Quy ước chung: **doanh thu** = \`SUM(qty * price)\`; đơn vãng lai có \`cu
 - Đọc *Use The Index, Luke* (Winand) để đi sâu hiệu năng.
 - Mở khoá **Lập trình Web** để nối SQL vào một ứng dụng thật.
 
-Education Hugo luôn đồng hành cùng bạn trong mọi bài tiếp theo.`,
+Hugo Lab luôn đồng hành cùng bạn trong mọi bài tiếp theo.`,
     },
   ],
   quiz: [

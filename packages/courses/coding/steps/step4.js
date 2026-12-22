@@ -10,7 +10,7 @@ export default {
       title: "Từ bộ xương tới gương mặt",
       body: `HTML ở step 3 đã đúng nghĩa nhưng trông như văn bản năm 1995. CSS quyết định **mọi thứ nhìn thấy được**: màu, cỡ chữ, khoảng cách, bố cục, cách trang co giãn trên điện thoại.
 
-Step này không dạy thuộc lòng thuộc tính — dạy **cách CSS suy nghĩ**, để bạn tự tra được thuộc tính nào cũng hiểu.`,
+Step này không bắt nhớ thuộc lòng — mình cùng xem **cách CSS suy nghĩ**, để bạn tự tra được thuộc tính nào cũng hiểu.`,
     },
     {
       section: "intro",

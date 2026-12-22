@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Bảy toán tử số học của Python.
 - **/** và **//** khác nhau thế nào.
 - **%** (chia lấy dư): chẵn lẻ, chia nhóm, đổi phút ra giờ.
@@ -36,7 +36,7 @@ export default {
       title: "Sổ Lớp cần tính gì",
       body: `- 40 bạn xếp thành nhóm 6 người: được mấy nhóm đủ, mấy bạn lẻ? → \`//\` và \`%\`
 - Số thứ tự chẵn ngồi dãy trái, lẻ ngồi dãy phải → \`% 2\`
-- Giờ học 135 phút là mấy giờ mấy phút? → \`// 60\` và \`% 60\`
+- Buổi sinh hoạt 135 phút là mấy giờ mấy phút? → \`// 60\` và \`% 60\`
 - Quỹ lớp gửi tiết kiệm 3 năm lãi kép → \`**\``,
     },
     {
@@ -94,7 +94,7 @@ Bạn lẻ: 4
     {
       section: "apply",
       title: "Bài tập: thời lượng buổi học",
-      body: "Nhập tổng số **giây** của một video bài giảng. In dạng `1 giờ 2 phút 5 giây` (với 3725 giây).",
+      body: "Nhập tổng số **giây** của một video bài chia sẻ. In dạng `1 giờ 2 phút 5 giây` (với 3725 giây).",
       py: {
         code: "giay = int(input())\n",
         stdin: "3725",

@@ -4,7 +4,7 @@ import { EDU_COPY } from "./eduCopy";
 import { partner } from "../config/partner";
 
 /**
- * Đọc chữ Education Hugo theo ngôn ngữ của app (cùng khoá "hugo-language" với Hugo Studio).
+ * Đọc chữ Hugo Lab theo ngôn ngữ của app (cùng khoá "hugo-language" với Hugo Studio).
  * Bộ chữ nằm sẵn trong bundle nên không có lúc nào lộ khoá thô như "a.b.c".
  * Chữ Nôm và mọi ngôn ngữ khác rơi về tiếng Việt.
  */

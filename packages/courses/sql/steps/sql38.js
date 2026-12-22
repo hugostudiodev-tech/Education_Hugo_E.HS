@@ -11,7 +11,7 @@ export default {
     {
       section: "intro",
       title: "Chặng 8: tốt nghiệp",
-      body: "Ba step cuối không dạy cú pháp mới — chúng **ghép** mọi thứ: CTE, window function, JOIN, CASE, ngày giờ. Step này: câu hỏi quan trọng nhất của mọi cửa hàng — **khách có quay lại không?**",
+      body: "Ba step cuối không có cú pháp mới — chúng **ghép** mọi thứ: CTE, window function, JOIN, CASE, ngày giờ. Step này: câu hỏi quan trọng nhất của mọi cửa hàng — **khách có quay lại không?**",
     },
     {
       section: "visual",

@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Mã ứng dụng có thể quên kiểm tra; cơ sở dữ liệu thì **không bao giờ quên**. Ràng buộc là hàng rào cuối cùng: giá âm, số điện thoại trùng, đơn không có giờ — đều bị chặn tại chỗ.",
     },
     {

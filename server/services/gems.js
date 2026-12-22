@@ -1,4 +1,4 @@
-// Ngọc — điểm tiêu được của Education Hugo. Mọi cộng/trừ đi qua đây: một lệnh
+// Ngọc — điểm tiêu được của Hugo Lab. Mọi cộng/trừ đi qua đây: một lệnh
 // có điều kiện (không bao giờ âm) + một dòng sổ GemTxn để đối soát.
 import { GemTxn, Learner } from '../models.js';
 import { fail } from '../lib/limits.js';

@@ -147,7 +147,7 @@ export async function finishLesson(email, lessonId, lesson) {
   const stepDone = (doc.completed || []).includes(lessonId);
   if (!stepDone && !getCoderLessonGate(doc.completed || [], lessonId).unlocked) throw fail(409, 'STEP_LOCKED', 'Step này chưa mở.');
   const have = doc.lessonsDone?.[lessonId] || [];
-  if (!stepDone && lesson > 0 && !have.includes(lesson - 1)) throw fail(409, 'LESSON_ORDER', 'Học bài trước trước đã.');
+  if (!stepDone && lesson > 0 && !have.includes(lesson - 1)) throw fail(409, 'LESSON_ORDER', 'Xem bài trước trước đã.');
   const added = await Learner.updateOne({ email }, { $addToSet: { [`lessonsDone.${lessonId}`]: lesson } });
   const fresh = added.modifiedCount === 1 && !stepDone;
   Activity.create({ email, kind: 'lesson', stepId: lessonId, lesson }).catch(() => {});
@@ -183,7 +183,7 @@ export async function submitQuiz(email, lessonId, answers) {
   const gate = getCoderLessonGate(completed, lessonId);
   if (!gate.unlocked) throw fail(409, gate.code, `Hoàn thành các step trước theo thứ tự. Step đầu tiên còn thiếu: ${gate.missingLessons[0]}.`);
   const need = stepLessons(found.step.slides).length - 1;
-  if ((doc.lessonsDone?.[lessonId] || []).length < need) throw fail(409, 'LESSONS_FIRST', 'Học xong các bài trong step rồi mới làm trắc nghiệm.');
+  if ((doc.lessonsDone?.[lessonId] || []).length < need) throw fail(409, 'LESSONS_FIRST', 'Xem xong các bài trong step rồi mới làm trắc nghiệm.');
 
   const graded = gradeStepQuiz(lessonId, answers);
   if (!graded) throw fail(409, 'STEP_NOT_READY', 'Step này đang được soạn.');

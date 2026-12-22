@@ -7,7 +7,7 @@ import {
 } from "./ui.jsx";
 
 /**
- * /admin — quản trị Education Hugo. Đăng nhập: Face ID / vân tay (passkey) hoặc mã 6 số qua email
+ * /admin — quản trị Hugo Lab. Đăng nhập: Face ID / vân tay (passkey) hoặc mã 6 số qua email
  * (Better Auth ở /api/admin-auth, cookie edu-admin.*). Chỉ email trong ADMIN_EMAILS. Phiên 12 giờ.
  * Thao tác tối mật cần vừa xác thực trong 10 phút — ui.jsx tự hỏi lại khi máy chủ báo REAUTH_REQUIRED.
  * Bố cục: thanh bên nhóm theo chủ đề (iPad/Mac), trên điện thoại là danh sách kiểu Cài đặt iOS → trang con.
@@ -136,7 +136,7 @@ function Login({ onDone }) {
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
           <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-foreground text-background"><Icon name="admin_panel_settings" className="text-[30px]" /></span>
-          <h1 className="text-[24px] font-bold text-foreground">Quản trị Education Hugo</h1>
+          <h1 className="text-[24px] font-bold text-foreground">Quản trị Hugo Lab</h1>
           <p className="mt-1 text-[15px] text-muted-foreground">Chỉ dành cho quản trị viên.</p>
         </div>
         <div className="rounded-2xl border border-border bg-card p-5"><AuthForm onDone={onDone} /></div>
@@ -180,7 +180,7 @@ const isOnline = (d) => Boolean(d) && Date.now() - new Date(d) < 10 * 60_000;
 const touches = (type, d, items) => type === "learner" && (d.op !== "update" || d.fields.includes("lastActiveAt") || items.some((l) => l._id === d.id));
 
 function activityText(a) {
-  if (a.kind === "lesson") return `học xong bài ${a.lesson + 1}`;
+  if (a.kind === "lesson") return `xong bài ${a.lesson + 1}`;
   if (a.kind === "quiz") return `trắc nghiệm ${a.score}% · ${a.passed ? "qua step" : "chưa đạt"}`;
   if (a.kind === "review") return `ôn lại trắc nghiệm ${a.score}%`;
   if (a.kind === "practice") return `ôn sổ câu sai ${a.score}%`;
@@ -208,8 +208,8 @@ function ActivityList({ items, onOpen }) {
   );
 }
 function LearningLine({ learning: n }) {
-  if (!n) return <span className="block text-[13px] text-muted-foreground">Chưa học step nào</span>;
-  return <span className="block text-[13px] text-muted-foreground">{n.passed ? "Vừa qua: " : `Đang học (bài ${n.lessons}/${n.total}): `}<span className="text-foreground">{n.label}</span></span>;
+  if (!n) return <span className="block text-[13px] text-muted-foreground">Chưa ghé step nào</span>;
+  return <span className="block text-[13px] text-muted-foreground">{n.passed ? "Vừa qua: " : `Đang xem (bài ${n.lessons}/${n.total}): `}<span className="text-foreground">{n.label}</span></span>;
 }
 const Toolbar = ({ children }) => <div className="flex flex-wrap items-center gap-2">{children}</div>;
 
@@ -224,13 +224,13 @@ function Overview({ stats, openLearner, go }) {
   });
   const d = stats || {};
   const tiles = [
-    ["Người học", d.learners, "group"], ["Hoạt động 24 giờ", d.active1, "bolt"], ["Hoạt động 7 ngày", d.active7, "calendar_month"],
+    ["Người dùng", d.learners, "group"], ["Hoạt động 24 giờ", d.active1, "bolt"], ["Hoạt động 7 ngày", d.active7, "calendar_month"],
     ["Mới hôm nay", d.newToday, "person_add"], ["Bài đăng 7 ngày", d.posts7, "forum"], ["Ngọc đang lưu hành", d.gemsOut, "diamond"],
     ["Đơn cửa hàng 30 ngày", d.sold30, "shopping_bag"], ["Phiếu đánh giá", d.feedback, "reviews"],
   ];
   const todo = [
     [d.pendingReports, "báo cáo chờ xử lý", "moderation", "flag"],
-    [d.newLessonFb, "góp ý bài học mới", "feedback", "rate_review"],
+    [d.newLessonFb, "góp ý bài chia sẻ mới", "feedback", "rate_review"],
   ].filter(([n]) => n > 0);
   return (
     <div className="space-y-6">
@@ -268,7 +268,7 @@ function Overview({ stats, openLearner, go }) {
             </ul>
           )}
         </Group>
-        <Group title="Hoạt động học trực tiếp">
+        <Group title="Hoạt động trực tiếp">
           {feed.error && <p role="alert" className="p-4 text-destructive">{feed.error}</p>}
           <ActivityList items={feed.items} onOpen={openLearner} />
         </Group>
@@ -284,14 +284,14 @@ function Learners({ openLearner }) {
   useTick();
   const list = useList(`/admin/learners?q=${encodeURIComponent(query)}${filter === "online" ? "&online=1" : ""}`, touches);
   const add = act(async () => {
-    const v = await ask({ title: "Thêm người học", confirm: "Tạo", fields: [
+    const v = await ask({ title: "Thêm người dùng", confirm: "Tạo", fields: [
       { name: "email", label: "Email", type: "email", required: true },
       { name: "name", label: "Tên" }, { name: "nickname", label: "Biệt danh", hint: "2–20 ký tự, chỉ chữ và emoji." },
     ] });
     if (!v) return false;
     await call("/admin/learners", { method: "POST", body: v });
     openLearner(v.email.trim().toLowerCase());
-  }, list.reload, "Đã tạo người học.");
+  }, list.reload, "Đã tạo người dùng.");
   return (
     <div className="space-y-4">
       <Toolbar>
@@ -300,7 +300,7 @@ function Learners({ openLearner }) {
         <Btn tone="primary" icon="person_add" onClick={add}>Thêm</Btn>
       </Toolbar>
       <Group footer={list.items ? `${num(list.items.length)} người${list.items.length >= 200 ? " · 200 người hoạt động gần nhất" : ""}` : null}>
-        <Table list={list} onRow={(l) => openLearner(l.email)} empty="Không tìm thấy ai." head={["Người học", "Đang học", "Step qua", "Ngọc", "Chuỗi", "Hoạt động"]} row={(l) => [
+        <Table list={list} onRow={(l) => openLearner(l.email)} empty="Không tìm thấy ai." head={["Người dùng", "Đang xem", "Step qua", "Ngọc", "Chuỗi", "Hoạt động"]} row={(l) => [
           <span key="n" className="flex items-start gap-2.5"><span className="pt-1.5"><Dot on={isOnline(l.lastActiveAt)} /></span><span className="min-w-0">
             <b>{l.nickname || l.name || "—"}</b> {l.bannedAt && <Badge tone="red">Đã khoá</Badge>}
             <br /><small className="text-muted-foreground">{l.email}</small></span></span>,
@@ -355,21 +355,21 @@ function LearnerDetail({ email, onClose }) {
   }, load, "Đã xoá hồ sơ công khai.");
   const ban = act(async (on) => {
     if (on) {
-      const v = await ask({ title: "Khoá tài khoản?", message: "Người này bị đăng xuất khỏi mọi máy ngay và không học được nữa.", confirm: "Khoá", tone: "danger", fields: [{ name: "reason", label: "Lý do", required: true, maxLength: 200 }] });
+      const v = await ask({ title: "Khoá tài khoản?", message: "Người này bị đăng xuất khỏi mọi máy ngay và không vào được nữa.", confirm: "Khoá", tone: "danger", fields: [{ name: "reason", label: "Lý do", required: true, maxLength: 200 }] });
       if (!v) return false;
       await call(`${path}/ban`, { method: "POST", body: { ban: true, reason: v.reason } });
     } else await call(`${path}/ban`, { method: "POST", body: { ban: false } });
   }, load, "Đã cập nhật.");
   const erase = async () => {
     const v = await ask({ title: "Xoá vĩnh viễn?", tone: "danger", confirm: "Xoá vĩnh viễn",
-      message: `Mọi dữ liệu học của ${email} bị xoá và không khôi phục được.`,
+      message: `Mọi dữ liệu của ${email} bị xoá và không khôi phục được.`,
       fields: [{ name: "confirm", label: "Gõ lại email để xác nhận", match: email, placeholder: email }] });
     if (!v) return;
     try { await call(path, { method: "DELETE", body: { confirm: email } }); toast("Đã xoá tài khoản."); onClose(); } catch (e) { if (!e.cancelled) toast(e.message, "error"); }
   };
   const showPrivate = act(async () => { setPriv(await call(`${path}/private`)); });
   const steps = act(async (ids, done) => {
-    if (!done && !(await confirmAction(`Gỡ ${ids.length} step?`, "Xoá cả bài đã học và điểm của các step này.", "Gỡ"))) return false;
+    if (!done && !(await confirmAction(`Gỡ ${ids.length} step?`, "Xoá cả bài đã xem và điểm của các step này.", "Gỡ"))) return false;
     if (done && ids.length > 1 && !(await confirmAction(`Hoàn tất ${ids.length} step?`, "Không cộng Ngọc, XP hay thưởng chặng — chỉ sửa tiến độ.", "Hoàn tất", "primary"))) return false;
     await call(`${path}/steps`, { method: "POST", body: { stepIds: ids, done } });
   }, load, "Đã cập nhật tiến độ.");
@@ -393,7 +393,7 @@ function LearnerDetail({ email, onClose }) {
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 p-4 text-[14px] sm:grid-cols-3">
             {[["Email", l.email], ["Tên", l.name || "—"], ["Biệt danh", l.nickname || "—"], ["Mã bạn", l.friendCode || "—"],
               ["Ngọc", num(l.gems)], ["Khiên lửa", l.shields ?? 0],
-              ["Chuỗi lửa", `${l.streak?.count ?? 0} ngày${l.streak?.studiedToday ? " · đã học hôm nay" : ""}`],
+              ["Chuỗi lửa", `${l.streak?.count ?? 0} ngày${l.streak?.studiedToday ? " · đã ghé hôm nay" : ""}`],
               ["Hoạt động", ago(l.lastActiveAt)], ["Tạo lúc", fmt(l.createdAt)],
             ].map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[12px] text-muted-foreground">{k}</dt><dd className="break-words text-foreground">{v}</dd></div>)}
           </dl>
@@ -426,10 +426,10 @@ function LearnerDetail({ email, onClose }) {
           </Group>
         )}
 
-        <Group title="Tiến độ học">
+        <Group title="Tiến độ">
           <div className="divide-y divide-border">{d.progress.map((c) => <CourseProgress key={c.key} course={c} current={d.learning?.stepId} onSteps={steps} />)}</div>
         </Group>
-        <Group title="Hoạt động học · 30 ngày"><ActivityList items={d.activity} /></Group>
+        <Group title="Hoạt động · 30 ngày"><ActivityList items={d.activity} /></Group>
         <Group title="Sổ Ngọc">
           {!d.gems.length ? <Empty icon="diamond">Chưa có giao dịch.</Empty> : (
             <ul className="max-h-72 divide-y divide-border overflow-auto text-[14px]">
@@ -484,7 +484,7 @@ function CourseProgress({ course: c, current, onSteps }) {
           const state = s.done ? "done" : s.lessons ? "doing" : "todo";
           return (
             <li key={s.id} className={`flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[14px] ${s.id === current ? "bg-info/10" : ""} ${s.draft ? "opacity-50" : ""}`}>
-              <Badge tone={state === "done" ? "green" : state === "doing" ? "amber" : "gray"}>{state === "done" ? "Đã qua" : state === "doing" ? "Đang học" : "Chưa"}</Badge>
+              <Badge tone={state === "done" ? "green" : state === "doing" ? "amber" : "gray"}>{state === "done" ? "Đã qua" : state === "doing" ? "Đang xem" : "Chưa"}</Badge>
               <span className="min-w-0 flex-1 text-foreground">{s.title}</span>
               <span className="text-[13px] tabular-nums text-muted-foreground">{s.total ? `bài ${s.lessons}/${s.total}` : ""}{s.score ? ` · điểm ${s.score.best}% (${s.score.attempts} lần)` : ""}</span>
               {!s.draft && (
@@ -521,7 +521,7 @@ function MemberLinks() {
   }, list.reload, "Đã gỡ link.");
   return (
     <Group footer="Link member tự gắn vào hồ sơ, mới sửa lên trước. Gỡ link quảng cáo hoặc độc hại.">
-      <Table list={list} empty="Chưa ai gắn link." head={["Người học", "Link", "Sửa lúc", ""]} row={(l) => [
+      <Table list={list} empty="Chưa ai gắn link." head={["Người dùng", "Link", "Sửa lúc", ""]} row={(l) => [
         <span key="n">{l.nickname || "—"}<br /><small className="text-muted-foreground">{l.email}</small></span>,
         <ul key="l" className="space-y-1">{Object.entries(l.links || {}).filter(([, v]) => v).map(([k, v]) => (
           <li key={k} className="flex items-center gap-2"><b className="w-20 shrink-0 capitalize">{k}</b><a className="break-all text-primary hover:underline" href={v} target="_blank" rel="noopener noreferrer nofollow">{v}</a><Btn small tone="danger-plain" onClick={remove(l.email, k)}>Gỡ</Btn></li>
@@ -540,14 +540,14 @@ function Announce() {
   const [busy, setBusy] = useState(false);
   const send = async (e) => {
     e.preventDefault();
-    if (!(await confirmAction("Gửi thông báo?", `“${f.title}” sẽ tới hộp thư và máy của mọi người theo dõi Education Hugo. Không thu hồi được.`, "Gửi", "primary"))) return;
+    if (!(await confirmAction("Gửi thông báo?", `“${f.title}” sẽ tới hộp thư và máy của mọi người theo dõi Hugo Lab. Không thu hồi được.`, "Gửi", "primary"))) return;
     setBusy(true);
     try { const r = await call("/admin/announce", { method: "POST", body: f }); toast(`Đã gửi tới ${num(r.sent)} người.`); setF(empty); }
     catch (err) { if (!err.cancelled) toast(err.message, "error"); } finally { setBusy(false); }
   };
   return (
     <form onSubmit={send} className="max-w-xl space-y-4">
-      <Group footer="Gửi từ tài khoản chính thức Education Hugo.">
+      <Group footer="Gửi từ tài khoản chính thức Hugo Lab.">
         <div className="space-y-3 p-4">
           <Field label={`Tiêu đề · ${f.title.length}/120`}><Input maxLength={120} value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} required /></Field>
           <Field label={`Nội dung · ${f.body.length}/500`}><Textarea rows={4} maxLength={500} value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} required /></Field>
@@ -840,7 +840,7 @@ function Feedback() {
   const mark = (f, status) => act(() => call(`/admin/lesson-feedback/${f._id}`, { method: "POST", body: { status } }), lesson.reload, "Đã cập nhật.");
   return (
     <div className="space-y-6">
-      <Group title="Góp ý bài học">
+      <Group title="Góp ý bài chia sẻ">
         <Table list={lesson} empty="Chưa có góp ý." head={["Lúc", "Bài", "Nội dung", "Trạng thái", ""]} row={(f) => {
           const [tone, text] = FB_STATUS[f.status] || ["gray", f.status];
           return [
@@ -929,7 +929,7 @@ function Security({ me, signOut }) {
 }
 
 const LOG_LABEL = {
-  learner_create: "Tạo người học", learner_update: "Sửa người học", learner_delete: "Xoá người học", step_done: "Hoàn tất step", step_undo: "Gỡ step",
+  learner_create: "Tạo người dùng", learner_update: "Sửa người dùng", learner_delete: "Xoá người dùng", step_done: "Hoàn tất step", step_undo: "Gỡ step",
   gems: "Điều chỉnh Ngọc", ban: "Khoá tài khoản", unban: "Mở khoá", reset_persona: "Xoá hồ sơ công khai", private_view: "Xem dữ liệu riêng tư",
   partner_issue: "Cấp key đối tác", partner_update: "Sửa key đối tác", partner_revoke: "Thu hồi key đối tác", announce: "Gửi thông báo",
   session_revoke: "Đăng xuất một phiên", session_revoke_all: "Đăng xuất mọi phiên khác", article_delete: "Xoá bài viết",
@@ -956,15 +956,15 @@ function Log() {
 // ── Khung trang ───────────────────────────────────────────────────────────────
 // [tiêu đề nhóm, [[id, nhãn, icon, View, mô tả ngắn]]]
 const NAV = [
-  ["", [["home", "Bảng điều khiển", "space_dashboard", Overview, "Số liệu, việc cần xử lý, ai đang học."]]],
-  ["Người học", [
-    ["learners", "Người học", "group", Learners, "Tìm, xem tiến độ, sửa, khoá hoặc xoá tài khoản."],
+  ["", [["home", "Bảng điều khiển", "space_dashboard", Overview, "Số liệu, việc cần xử lý, ai đang xem."]]],
+  ["Người dùng", [
+    ["learners", "Người dùng", "group", Learners, "Tìm, xem tiến độ, sửa, khoá hoặc xoá tài khoản."],
     ["duplicates", "Nghi trùng tài khoản", "content_copy", Duplicates],
     ["links", "Link mạng xã hội", "link", MemberLinks],
   ]],
   ["Nội dung", [
     ["articles", "Bài viết", "article", Articles], ["promo", "Quảng cáo trong app", "campaign", Promos],
-    ["announce", "Gửi thông báo", "notifications", Announce], ["slides", "Slide dạy", "slideshow", Slides, "10 buổi Python cơ bản, mở tab mới để trình chiếu."],
+    ["announce", "Gửi thông báo", "notifications", Announce], ["slides", "Slide chia sẻ", "slideshow", Slides, "10 buổi Python cơ bản, mở tab mới để trình chiếu."],
   ]],
   ["Kinh doanh", [
     ["store", "Cửa hàng", "storefront", Store], ["partners", "Đối tác & key", "key", Partners, "Cấp, gia hạn, thu hồi key và tra mascot rò rỉ."],
@@ -987,7 +987,7 @@ export default function EduAdmin() {
   const [stats, setStats] = useState(null);
   const check = useCallback(() => { call("/admin/me").then(setMe).catch(() => setMe(null)); }, []);
   useEffect(() => {
-    document.title = "Quản trị · Education Hugo";
+    document.title = "Quản trị · Hugo Lab";
     // Sáng/tối theo máy (HIG). Trang học có cài đặt riêng — ở đây chỉ nghe hệ thống.
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => { document.documentElement.classList.toggle("dark", mq.matches); document.documentElement.dataset.theme = mq.matches ? "dark" : "light"; };

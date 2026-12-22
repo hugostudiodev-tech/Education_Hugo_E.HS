@@ -14,18 +14,18 @@ const COPY = {
   vi: {
     badge: "HUGO DEVELOPER",
     promoTitle: "Cùng xây sản phẩm thật",
-    promoBody: "Học, làm và chia sẻ cùng đội Hugo Developer — có mentor kèm 1 tháng.",
+    promoBody: "Khám phá, làm và chia sẻ cùng đội Hugo Developer — có mentor kèm 1 tháng.",
     promoCta: "Tìm hiểu",
     heroTitle: "Hugo Developer",
-    heroBody: "Học cùng nhau, làm dự án thật và chia sẻ kiến thức cùng Education Hugo Studio.",
+    heroBody: "Khám phá cùng nhau, làm dự án thật và chia sẻ kiến thức cùng Hugo Lab Studio.",
     perks: [
-      ["school", "Học và chia sẻ", "Cùng học, cùng hỏi, cùng giảng lại cho nhau. Kiến thức bạn chia sẻ sẽ giúp những bạn đến sau."],
+      ["school", "Cùng chia sẻ", "Cùng khám phá, cùng hỏi, cùng kể lại cho nhau. Kiến thức bạn chia sẻ sẽ giúp những bạn đến sau."],
       ["rocket_launch", "Dự án thật, kiến thức mới", "Tiếp cận công nghệ mới qua các dự án cộng đồng miễn phí của Hugo Studio — sản phẩm có người dùng thật."],
       ["diversity_3", "Mentor đồng hành 1 tháng", "Một mentor kèm bạn trong 30 ngày đầu, hoàn toàn miễn phí: định hướng, review code, gỡ rối."],
       ["volunteer_activism", "Tự nguyện, không thu phí", "Chương trình không trả lương và cũng không thu phí. Thứ bạn nhận về là kinh nghiệm, sản phẩm để giới thiệu và những người bạn cùng chí hướng."],
     ],
     howTitle: "Tham gia thế nào?",
-    how: ["Bấm Đăng ký bên dưới (chỉ một lần).", "Hội đồng Hugo Studio xem danh sách và xây chương trình cho đợt đầu.", "Chúng mình liên hệ bạn qua email tài khoản Education Hugo."],
+    how: ["Bấm Đăng ký bên dưới (chỉ một lần).", "Hội đồng Hugo Studio xem danh sách và xây chương trình cho đợt đầu.", "Chúng mình liên hệ bạn qua email tài khoản Hugo Lab."],
     signup: "Đăng ký tham gia",
     sending: "Đang gửi…",
     done: "Đã đăng ký — chờ thư của chúng mình nhé!",
@@ -38,7 +38,7 @@ const COPY = {
     promoBody: "Learn, build and share with the Hugo Developer team — with a mentor for a month.",
     promoCta: "Learn more",
     heroTitle: "Hugo Developer",
-    heroBody: "Learn together, work on real projects and share knowledge with Education Hugo Studio.",
+    heroBody: "Learn together, work on real projects and share knowledge with Hugo Lab Studio.",
     perks: [
       ["school", "Learn and share", "Learn, ask and teach each other. What you share helps the learners who come after you."],
       ["rocket_launch", "Real projects, fresh skills", "Pick up new technology through Hugo Studio's free community projects — products with real users."],
@@ -46,7 +46,7 @@ const COPY = {
       ["volunteer_activism", "Voluntary and free", "The programme pays no salary and charges no fee. You leave with experience, work to show and friends who share your goals."],
     ],
     howTitle: "How to join",
-    how: ["Tap Sign up below (just once).", "The Hugo Studio board reviews the list and shapes the first cohort.", "We'll reach you at your Education Hugo account email."],
+    how: ["Tap Sign up below (just once).", "The Hugo Studio board reviews the list and shapes the first cohort.", "We'll reach you at your Hugo Lab account email."],
     signup: "Sign up",
     sending: "Sending…",
     done: "You're signed up — watch your inbox!",
@@ -59,7 +59,7 @@ const COPY = {
     promoBody: "与 Hugo Developer 团队一起学习、实践和分享——还有导师陪伴一个月。",
     promoCta: "了解更多",
     heroTitle: "Hugo Developer",
-    heroBody: "与 Education Hugo Studio 一起学习、参与真实项目并分享知识。",
+    heroBody: "与 Hugo Lab Studio 一起学习、参与真实项目并分享知识。",
     perks: [
       ["school", "学习与分享", "一起学、一起问、互相讲解。你分享的知识会帮助后来的同学。"],
       ["rocket_launch", "真实项目，新鲜知识", "通过 Hugo Studio 的免费社区项目接触新技术——这些产品有真实用户。"],
@@ -67,7 +67,7 @@ const COPY = {
       ["volunteer_activism", "自愿参与，不收费用", "本项目不发工资，也不收费用。你收获的是经验、可展示的作品和志同道合的朋友。"],
     ],
     howTitle: "如何加入",
-    how: ["点击下方“报名”（只需一次）。", "Hugo Studio 委员会审阅名单并设计首期项目。", "我们会通过你的 Education Hugo 账户邮箱联系你。"],
+    how: ["点击下方“报名”（只需一次）。", "Hugo Studio 委员会审阅名单并设计首期项目。", "我们会通过你的 Hugo Lab 账户邮箱联系你。"],
     signup: "报名参加",
     sending: "发送中…",
     done: "已报名——请留意邮箱！",
@@ -81,7 +81,7 @@ const useCopy = () => COPY[useEduText().lang] || COPY.vi;
 function Dancers({ ids = [1, 3, 5, 6], size = 72 }) {
   return (
     <div className="edu-dev-dancers" aria-hidden="true">
-      {ids.map((n, i) => <img key={n} src={`/edu/cast-${n}.svg`} alt="" width={size} height={size} style={{ "--i": i }} />)}
+      {ids.map((n, i) => <img key={n} src={`/edu/cast-${n}.webp`} alt="" width={size} height={size} style={{ "--i": i }} />)}
     </div>
   );
 }

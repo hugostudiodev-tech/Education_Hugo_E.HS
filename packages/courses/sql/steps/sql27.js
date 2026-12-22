@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Ô tìm kiếm của app ghép chữ người dùng gõ thẳng vào câu SQL. Gõ đúng một dấu nháy là **thay đổi ý nghĩa câu lệnh** — đó là SQL Injection, lỗ hổng nằm trong OWASP Top 10 suốt hai thập kỷ.",
     },
     {

@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `Step 1 cho bạn thấy **vì sao** cần cơ sở dữ liệu. Step này cho bạn **từ vựng** để nói về nó cho chính xác:
 
 - **Quan hệ** (bảng), **bộ** (hàng), **thuộc tính** (cột), **miền** (tập giá trị hợp lệ).
@@ -67,7 +67,7 @@ Hai tính chất này giải thích nhiều "bất ngờ" mà người mới g�
     {
       section: "research",
       title: "SQL không hoàn toàn \"quan hệ\"",
-      body: `C.J. Date — người viết giáo trình cơ sở dữ liệu được dùng rộng rãi nhất — chỉ ra SQL lệch khỏi lý thuyết ở vài chỗ:
+      body: `C.J. Date — người viết bộ sách cơ sở dữ liệu được dùng rộng rãi nhất — chỉ ra SQL lệch khỏi lý thuyết ở vài chỗ:
 
 - Bảng SQL **cho phép dòng trùng** nếu không khai khoá.
 - SQL có **NULL**, khiến logic thành ba giá trị (đúng / sai / không biết) — step 9.
@@ -80,7 +80,7 @@ Biết những chỗ lệch này giúp bạn tránh lỗi mà trình biên dịc
     {
       section: "research",
       title: "Mười hai quy tắc của Codd",
-      body: `Năm 1985, Codd công bố 12 quy tắc để xét một DBMS có thật sự "quan hệ" không. Ba quy tắc bạn gặp ngay trong khoá này:
+      body: `Năm 1985, Codd công bố 12 quy tắc để xét một DBMS có thật sự "quan hệ" không. Ba quy tắc bạn gặp ngay ở đây:
 
 - **Quy tắc thông tin**: mọi dữ liệu đều biểu diễn bằng giá trị trong bảng.
 - **Quy tắc truy cập bảo đảm**: mọi giá trị đều tới được bằng *tên bảng + khoá chính + tên cột*.
@@ -146,7 +146,7 @@ CREATE TABLE order_items (
 
 Ghi \`item_id = 99\` khi không có món 99 → DBMS từ chối. Đây gọi là **toàn vẹn tham chiếu**.
 
-Lưu ý: SQLite chỉ kiểm khoá ngoại khi bật \`PRAGMA foreign_keys = ON;\` — khoá học luôn bật sẵn.`,
+Lưu ý: SQLite chỉ kiểm khoá ngoại khi bật \`PRAGMA foreign_keys = ON;\` — ở đây luôn bật sẵn.`,
     },
     {
       section: "core",

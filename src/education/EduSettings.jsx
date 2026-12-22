@@ -128,7 +128,7 @@ function DevicePush({ email }) {
 }
 
 /**
- * Cài đặt cá nhân Education Hugo. Lưu trên máy chủ ngay khi đổi, nên máy khác
+ * Cài đặt cá nhân Hugo Lab. Lưu trên máy chủ ngay khi đổi, nên máy khác
  * cùng tài khoản nhận cài đặt mới ở lần mở/quay lại tab tiếp theo.
  */
 /** `embedded`: nằm trong trang Hồ sơ (Hồ sơ + Cài đặt gộp một trang) — bỏ khung và tiêu đề trang. */

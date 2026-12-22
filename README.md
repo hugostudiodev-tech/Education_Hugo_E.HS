@@ -1,4 +1,4 @@
-# Education Hugo
+# Hugo Lab
 
 Khoá học miễn phí cho học sinh, sinh viên mọi ngành — `education.hugowishpax.studio`.
 

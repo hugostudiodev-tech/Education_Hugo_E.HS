@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- **break**: thoát khỏi vòng lặp ngay.
 - **continue**: bỏ qua phần còn lại của lượt này.
 - **while True** + break: vòng lặp có chủ đích.

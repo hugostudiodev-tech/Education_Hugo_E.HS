@@ -1,4 +1,4 @@
-// Máy chủ Education Hugo — Express + MongoDB + Better Auth. Một process (Render free).
+// Máy chủ Hugo Lab — Express + MongoDB + Better Auth. Một process (Render free).
 import express from 'express';
 import { mailStatus } from './lib/notify.js';
 import mongoose from 'mongoose';
@@ -66,9 +66,9 @@ app.use('/api', me);
 app.use('/api', (_req, res) => res.status(404).json({ code: 'NOT_FOUND', error: 'Không có API này.' }));
 
 // Nhắc học theo giờ Việt Nam, phút 0 mỗi giờ.
-cron.schedule('0 * * * *', () => runReminders().catch((error) => console.error('[cron nhắc học]', error.message)), { timezone: 'Asia/Ho_Chi_Minh' });
+cron.schedule('0 * * * *', () => runReminders().catch((error) => console.error('[cron nhắc ghé]', error.message)), { timezone: 'Asia/Ho_Chi_Minh' });
 seedProducts().catch((error) => console.error('[seed cửa hàng]', error.message));
 seedOfficial().catch((error) => console.error('[seed tài khoản chính thức]', error.message));
 
 const PORT = Number(process.env.PORT || 8100);
-app.listen(PORT, () => console.log(`Education Hugo API chạy ở cổng ${PORT}`));
+app.listen(PORT, () => console.log(`Hugo Lab API chạy ở cổng ${PORT}`));

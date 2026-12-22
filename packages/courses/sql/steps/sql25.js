@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Đặt món = **ba** việc: tạo đơn, thêm dòng đơn, trừ tồn kho. Mất điện sau việc thứ hai → có đơn mà kho không trừ. Giao dịch bảo đảm: **cả ba hoặc không gì**.",
     },
     {

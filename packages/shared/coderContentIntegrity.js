@@ -49,7 +49,7 @@ export function auditCoderContent(courses, stages, { maxSlides = 35, visualKeys 
         issues.push(`${at}: phần "${slide?.section}" không hợp lệ.`);
         continue;
       }
-      if (order < last) issues.push(`${at}: phần "${slide.section}" nằm sau phần muộn hơn — sai thứ tự giáo trình.`);
+      if (order < last) issues.push(`${at}: phần "${slide.section}" nằm sau phần muộn hơn — sai thứ tự bộ bài.`);
       last = Math.max(last, order);
       if (!text(slide.title)) issues.push(`${at}: thiếu tiêu đề.`);
       if (!text(slide.body) && !slide.visual && !slide.image && !slide.code) issues.push(`${at}: slide trống.`);
@@ -73,7 +73,7 @@ export function auditCoderContent(courses, stages, { maxSlides = 35, visualKeys 
       questionCount += 1;
       const at = `${path}.quiz[${questionIndex}]`;
       issues.push(...validateQuizQuestion(question, at));
-      if (!text(question?.why)) issues.push(`${at}: thiếu lời giải "why" — người học sai phải biết vì sao.`);
+      if (!text(question?.why)) issues.push(`${at}: thiếu lời giải "why" — người dùng sai phải biết vì sao.`);
       const key = questionKey(question?.q);
       if (!key) return;
       if (questions.has(key)) issues.push(`${at}: đề bài trùng ${questions.get(key)}.`);

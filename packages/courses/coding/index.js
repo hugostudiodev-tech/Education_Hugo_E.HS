@@ -1,4 +1,5 @@
 // Đuôi .js tường minh để server Node import chung (lessonController, chấm trắc nghiệm).
+import { LIVE } from "./live.js";
 import { OUTLINE, STAGES, STEP_IDS } from "./stages.js";
 import step1 from "./steps/step1.js";
 import step2 from "./steps/step2.js";
@@ -47,6 +48,7 @@ export const WEB_COURSES = OUTLINE.map(([stage, title], index) => {
     stage,
     title: `${index + 1}. ${title}`,
     practiceType: "slides",
+    ...(LIVE[id] ? { slides: content.slides.map((slide, i) => ({ ...slide, ...LIVE[id][i] })) } : {}),
     ...(content ? {} : { draft: true, slides: [], quiz: [] }),
   };
 });
@@ -62,7 +64,7 @@ export function getStageBenefits(stageId) {
   const benefits = [
     `${steps.length} step chuyên sâu (${stage.rangeText}) — mỗi step tối đa 35 slide: giới thiệu, minh hoạ, học thuật, lên ý tưởng, kiến thức chính, áp dụng vào dự án, trắc nghiệm`,
     "Trắc nghiệm cuối mỗi step chấm tại máy chủ, đạt từ 60% mới qua",
-    "Chứng nhận hoàn thành chặng ghi vào hồ sơ học tập của bạn",
+    "Dấu mốc hoàn thành chặng ghi vào hồ sơ của bạn",
   ];
   if (STAGE_REWARDS[stage.id]) benefits.push(`Thưởng hoàn thành chặng +${STAGE_REWARDS[stage.id].toLocaleString("vi-VN")} Ngọc`);
   benefits.push("Sở hữu vĩnh viễn + nhận mọi cập nhật nội dung sau này");

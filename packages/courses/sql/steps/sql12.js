@@ -74,7 +74,7 @@ Một tính chất quan trọng: hàm gộp **bỏ qua NULL** (trừ COUNT(*)). 
     {
       section: "core",
       title: "Không trộn cột thường với hàm gộp",
-      body: "Câu dưới **cố ý sai** về ý nghĩa: `name` đứng cạnh `MAX(price)` mà không GROUP BY. PostgreSQL báo lỗi; SQLite có ngoại lệ riêng (lấy dòng có MAX) nhưng đừng dựa vào nó — step 13 dạy cách đúng.",
+      body: "Câu dưới **cố ý sai** về ý nghĩa: `name` đứng cạnh `MAX(price)` mà không GROUP BY. PostgreSQL báo lỗi; SQLite có ngoại lệ riêng (lấy dòng có MAX) nhưng đừng dựa vào nó — step 13 có cách đúng.",
       sql: { query: "SELECT name, MAX(price) FROM menu_items;" },
     },
     {

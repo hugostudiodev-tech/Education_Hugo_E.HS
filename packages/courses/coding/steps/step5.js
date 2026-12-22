@@ -51,7 +51,7 @@ Chưa đụng tới giao diện — step 6 mới nối dữ liệu này lên tra
     {
       section: "research",
       title: "Hàm là công cụ trừu tượng hoá",
-      body: `Trong giáo trình kinh điển của MIT, Abelson và Sussman coi việc **đặt tên cho một phép tính** là công cụ mạnh nhất để kiểm soát độ phức tạp: dùng hàm mà không cần nhớ bên trong nó làm gì.
+      body: `Trong cuốn sách kinh điển của MIT, Abelson và Sussman coi việc **đặt tên cho một phép tính** là công cụ mạnh nhất để kiểm soát độ phức tạp: dùng hàm mà không cần nhớ bên trong nó làm gì.
 
 Hàm **thuần** (pure) — cùng đầu vào luôn ra cùng đầu ra, không sửa gì bên ngoài — dễ kiểm tra và dễ ghép nối nhất. Các hàm xử lý dữ liệu của Nhịp sẽ viết theo kiểu này.
 
@@ -104,12 +104,12 @@ Dữ liệu từ ô nhập **luôn là chuỗi**. Muốn tính toán thì ép t�
       title: "Chuỗi và template literal",
       body: `~~~js
 const name = "Lan";
-const text = "  Học Coding vui lắm  ";
+const text = "  Vọc Coding vui lắm  ";
 
-text.trim()                 // "Học Coding vui lắm"
+text.trim()                 // "Vọc Coding vui lắm"
 text.includes("Coding")     // true
-text.trim().slice(0, 7)     // "Học Cod"
-text.toUpperCase()          // "  HỌC CODING VUI LẮM  "
+text.trim().slice(0, 7)     // "Vọc Cod"
+text.toUpperCase()          // "  VỌC CODING VUI LẮM  "
 \`Xin chào \${name}!\`        // "Xin chào Lan!"
 ~~~
 
@@ -197,7 +197,7 @@ rtf.format(-5, "minute");   // "5 phút trước"
         content: `const ME = "lan.code";
 
 const posts = [
-  { id: 1, author: "lan.code", text: "Hôm nay mình bắt đầu học Coding!", createdAt: "2026-10-27T08:00:00", likes: 3, likedByMe: false },
+  { id: 1, author: "lan.code", text: "Hôm nay mình bắt đầu Coding!", createdAt: "2026-10-27T08:00:00", likes: 3, likedByMe: false },
   { id: 2, author: "minh.dev", text: "CSS flexbox cứu cả buổi chiều.", createdAt: "2026-10-27T09:10:00", likes: 5, likedByMe: true },
   { id: 3, author: "lan.code", text: "Box model: content, padding, border, margin.", createdAt: "2026-10-27T09:45:00", likes: 1, likedByMe: false },
 ];`,

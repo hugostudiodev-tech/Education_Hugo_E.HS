@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "INNER JOIN làm **mất** dòng không khớp: món chưa ai gọi, đơn vãng lai. Báo cáo \"mọi món kể cả món ế\" cần LEFT JOIN. Và JOIN sai cách là doanh thu **nhân đôi** mà không ai báo lỗi.",
     },
     {

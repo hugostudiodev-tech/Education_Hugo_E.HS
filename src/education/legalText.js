@@ -1,4 +1,4 @@
-// Văn bản pháp lý của Education Hugo bằng ba ngôn ngữ (vi/en/zh) — giao diện ngôn ngữ nào hiện bản đó.
+// Văn bản pháp lý của Hugo Lab bằng ba ngôn ngữ (vi/en/zh) — giao diện ngôn ngữ nào hiện bản đó.
 // Ba bản phải cùng nội dung; bản tiếng Anh là bản gốc. Mọi khẳng định ở đây phải khớp với hệ thống thật:
 // sửa luồng dữ liệu (thêm nhà cung cấp, đổi thời hạn lưu, thêm loại dữ liệu) thì sửa văn bản này.
 // Đổi nội dung đáng kể → cập nhật UPDATED và báo người học (push/hộp thông báo).
@@ -9,13 +9,13 @@ export const CONTACT = "contact@hugowishpax.studio";
 const EN = {
   terms: {
     title: "Terms of Use",
-    lead: "These Terms govern your use of Education Hugo, the free learning service operated by Hugo Studio at education.hugowishpax.studio. By creating an account or continuing to use the service, you accept them in full. If you do not, please refrain from using Education Hugo.",
+    lead: "These Terms govern your use of Hugo Lab, the free learning service operated by Hugo Studio at education.hugowishpax.studio. By creating an account or continuing to use the service, you accept them in full. If you do not, please refrain from using Hugo Lab.",
     sections: [
       {
         h: "1. Who we are",
         p: [
-          "Education Hugo is a free community learning project operated by Hugo Studio. It charges no tuition or access fee and may receive voluntary donations to support the project. Donations are received personally by Lê Gia Huy and used only to cover running costs such as servers and domain names; they are not payment for any service and give no gems, perks or other benefits in the app. It has its own accounts, servers and data. You may sign in with Google, Discord or a passkey; signing in with Google or Discord only shares your name, email and profile picture with us, and nothing else from those accounts.",
-          "Hugo Studio is the personal, non-profit project name of Lê Gia Huy, a student at the University of Greenwich (Vietnam); it is not a business. Education Hugo was conceived and built by him as a non-profit contribution to the community. Its source code, lessons, characters and artwork belong to the author unless stated otherwise; do not copy or republish them without permission.",
+          "Hugo Lab is a free community learning project operated by Hugo Studio. It charges no tuition or access fee and may receive voluntary donations to support the project. Donations are received personally by Lê Gia Huy and used only to cover running costs such as servers and domain names; they are not payment for any service and give no gems, perks or other benefits in the app. It has its own accounts, servers and data. You may sign in with Google, Discord or a passkey; signing in with Google or Discord only shares your name, email and profile picture with us, and nothing else from those accounts.",
+          "Hugo Studio is the personal, non-profit project name of Lê Gia Huy, a student at the University of Greenwich (Vietnam); it is not a business. Hugo Lab was conceived and built by him as a non-profit contribution to the community. Its source code, lessons, characters and artwork belong to the author unless stated otherwise; do not copy or republish them without permission.",
           `Questions about these Terms may be addressed to ${CONTACT}.`,
         ],
       },
@@ -57,7 +57,7 @@ const EN = {
       {
         h: "7. Ads and user input",
         p: [
-          "The Ads page contains programmes, events and notices posted only by Education Hugo administrators. Learners cannot publish posts, comments or friend requests; they may only view notices and add or remove a like.",
+          "The Ads page contains programmes, events and notices posted only by Hugo Lab administrators. Learners cannot publish posts, comments or friend requests; they may only view notices and add or remove a like.",
           "Information you submit through your profile, lesson feedback or support forms must be lawful, accurate and must not contain another person's personal information without permission.",
         ],
       },
@@ -72,7 +72,7 @@ const EN = {
       {
         h: "9. Availability and changes",
         p: [
-          "Education Hugo runs on free-tier infrastructure and is provided on an “as is” and “as available” basis. We strive for continuity but do not guarantee uninterrupted or error-free operation, and features may degrade gracefully when free quotas are exhausted.",
+          "Hugo Lab runs on free-tier infrastructure and is provided on an “as is” and “as available” basis. We strive for continuity but do not guarantee uninterrupted or error-free operation, and features may degrade gracefully when free quotas are exhausted.",
           "We may modify, add or withdraw features and amend these Terms. Material changes will be announced in the service before they take effect; continued use thereafter constitutes acceptance.",
         ],
       },
@@ -93,7 +93,7 @@ const EN = {
 
   privacy: {
     title: "Privacy Policy",
-    lead: "This Policy explains what personal data Education Hugo processes, why, with whom it is shared and how you may exercise control over it. We collect only what the service genuinely needs and never sell personal data or display third-party behavioural advertising.",
+    lead: "This Policy explains what personal data Hugo Lab processes, why, with whom it is shared and how you may exercise control over it. We collect only what the service genuinely needs and never sell personal data or display third-party behavioural advertising.",
     sections: [
       {
         h: "1. Controller",
@@ -105,13 +105,13 @@ const EN = {
         h: "2. Data we process",
         list: [
           "Account data — your email address, display name and profile picture from Google or Discord sign-in; for passkeys, a public key and device label (the biometric itself never leaves your device).",
-          "Social links — optional links to your Facebook, Instagram, TikTok, GitHub or YouTube profile that you choose to add; they are shown publicly on your Education Hugo profile and you can remove them at any time.",
+          "Social links — optional links to your Facebook, Instagram, TikTok, GitHub or YouTube profile that you choose to add; they are shown publicly on your Hugo Lab profile and you can remove them at any time.",
           "Private profile — your date of birth and province/city (required), and your interests and gender (optional, you may skip). We use them to verify your age and protect learners under 16, to suggest friends of a similar age, nearby or with shared interests (gender is never used for friend suggestions). If you choose Lesbian, Gay, Bisexual or Transgender, this is sensitive personal data: we record it only with your separate explicit consent, never use it for suggestions or statistics shown to anyone, and you can change or delete it anytime, to suggest suitable projects and events, and for aggregate statistics. They stay private by default; in Settings you can switch each item to public so it appears on your profile (a public date of birth shows only the day and month). We never ask for your street address.",
           "Profile identity (Persona) — nickname, pixel-art character and short introduction. These are used within your own account; your real name, email and photograph are not displayed on the Ads page.",
           "Learning data — completed steps and lessons, quiz answers, scores and number of attempts, a learning activity log (each lesson finished and quiz attempt, with its time), your mistake book (which quiz questions you last answered wrong), daily quest progress, last active time, streak calendar, XP, daily goals and personal settings. SQL exercises run entirely inside your browser; what you type there is kept only on your device as a draft and is never sent to us.",
           "Friend challenges — who challenged whom, the step quiz and each side's score. Only the two friends in a challenge see it: your opponent sees your nickname, character and score, and sees your score only after finishing their own attempt.",
           "Store data — items you have bought, the badge you wear, remaining Streak Shields and Double XP time, together with the gem transactions that paid for them.",
-          "Feedback — your ratings and comments in the Education Hugo survey, and the reports and support requests you send; you can review all of them under Profile › Feedback history.",
+          "Feedback — your ratings and comments in the Hugo Lab survey, and the reports and support requests you send; you can review all of them under Profile › Feedback history.",
           "Interaction data — likes you add to administrator notices. For learners aged 14–15, we also store the parent or guardian phone number and the learner's confirmation of permission.",
           "Device and notification data — push subscriptions with the device language, notifications delivered to your inbox, and technical security records such as IP address and user agent, used to detect abuse.",
           "Performance metrics — anonymous page-speed and error measurements that contain no identifier of you.",
@@ -124,7 +124,7 @@ const EN = {
           "To keep the service safe: rate limiting, abuse detection, moderation and the handling of reports (legitimate interest and legal obligation).",
           "To support learners: administrators review progress and activity to help when you are stuck, correct progress errors and improve course content (performance of our agreement and legitimate interest).",
           "To send study reminders, streak alerts and account notices — only where you have enabled notifications, and always adjustable in Profile (consent).",
-          "To send a limited number of emails: a welcome message, account and security notices, streak milestones and, once a month between the 1st and the 7th, a trilingual letter inviting voluntary feedback and support for Education Hugo. Every non-essential email can be switched off with the email setting in Profile; security and account notices remain (consent and legitimate interest).",
+          "To send a limited number of emails: a welcome message, account and security notices, streak milestones and, once a month between the 1st and the 7th, a trilingual letter inviting voluntary feedback and support for Hugo Lab. Every non-essential email can be switched off with the email setting in Profile; security and account notices remain (consent and legitimate interest).",
         ],
         p: ["We do not use your data for advertising, we do not build marketing profiles, and we do not make decisions producing legal effects about you by automated means alone."],
       },
@@ -158,13 +158,13 @@ const EN = {
       {
         h: "7. Your rights",
         p: [
-          `You may access, correct or delete your personal data, request a copy of it in a portable format, withdraw consent to notifications, and object to or restrict certain processing. Most controls live in Profile; you can delete your Education Hugo account and all its learning data under Settings → "Delete Education Hugo account" (to also revoke access, remove Education Hugo under Connected apps in your Google or Discord account), and any other request may be sent to ${CONTACT}. We will respond within the time limits set by law and may first verify your identity.`,
+          `You may access, correct or delete your personal data, request a copy of it in a portable format, withdraw consent to notifications, and object to or restrict certain processing. Most controls live in Profile; you can delete your Hugo Lab account and all its learning data under Settings → "Delete Hugo Lab account" (to also revoke access, remove Hugo Lab under Connected apps in your Google or Discord account), and any other request may be sent to ${CONTACT}. We will respond within the time limits set by law and may first verify your identity.`,
         ],
       },
       {
         h: "8. Learners under 18",
         p: [
-          "Education Hugo is intended for people aged 14 and over. A learner aged 14–15 must provide a parent or guardian phone number and confirm permission; this number is private and used only to evidence or verify guardian involvement and to handle safety or data-rights requests. We never disclose a minor's real identity publicly. A parent or guardian may contact us to review or delete the minor's data.",
+          "Hugo Lab is intended for people aged 14 and over. A learner aged 14–15 must provide a parent or guardian phone number and confirm permission; this number is private and used only to evidence or verify guardian involvement and to handle safety or data-rights requests. We never disclose a minor's real identity publicly. A parent or guardian may contact us to review or delete the minor's data.",
         ],
       },
       {
@@ -188,7 +188,7 @@ const EN = {
 
   guidelines: {
     title: "User Conduct Guidelines",
-    lead: "These Guidelines apply to profile information, lesson feedback, support requests and other information you submit to Education Hugo. They form part of the Terms of Use.",
+    lead: "These Guidelines apply to profile information, lesson feedback, support requests and other information you submit to Hugo Lab. They form part of the Terms of Use.",
     sections: [
       {
         h: "Be kind and constructive",
@@ -227,44 +227,44 @@ const EN = {
 const VI = {
   terms: {
     title: "Điều khoản sử dụng",
-    lead: "Điều khoản này điều chỉnh việc bạn sử dụng Education Hugo — dịch vụ học tập miễn phí do Hugo Studio vận hành tại education.hugowishpax.studio. Khi tạo tài khoản hoặc tiếp tục sử dụng dịch vụ, bạn chấp nhận toàn bộ Điều khoản. Nếu không đồng ý, vui lòng không sử dụng Education Hugo.",
+    lead: "Điều khoản này điều chỉnh việc bạn sử dụng Hugo Lab — dịch vụ chia sẻ kiến thức miễn phí do Hugo Studio vận hành tại education.hugowishpax.studio. Khi tạo tài khoản hoặc tiếp tục sử dụng dịch vụ, bạn chấp nhận toàn bộ Điều khoản. Nếu không đồng ý, vui lòng không sử dụng Hugo Lab.",
     sections: [
       { h: "1. Chúng tôi là ai", p: [
-        "Education Hugo là dự án học tập cộng đồng miễn phí do Hugo Studio vận hành. Dự án không thu học phí hay phí truy cập và có thể nhận khoản ủng hộ tự nguyện để duy trì hoạt động. Khoản ủng hộ do cá nhân Lê Gia Huy nhận và chỉ dùng để trả chi phí vận hành như máy chủ, tên miền; đây không phải tiền mua dịch vụ và không đổi được Ngọc, đặc quyền hay lợi ích nào trong app. Dự án có tài khoản, máy chủ và dữ liệu riêng. Bạn có thể đăng nhập bằng Google, Discord hoặc passkey; đăng nhập bằng Google hay Discord chỉ chia sẻ cho chúng tôi tên, email và ảnh đại diện, không kèm dữ liệu nào khác của các tài khoản đó.",
-        "Hugo Studio là tên dự án cá nhân, phi lợi nhuận của Lê Gia Huy, sinh viên Đại học Greenwich (Việt Nam), không phải doanh nghiệp. Education Hugo do Lê Gia Huy lên ý tưởng và xây dựng như một dự án phi lợi nhuận đóng góp cho cộng đồng. Mã nguồn, bài học, nhân vật và hình ảnh thuộc quyền của tác giả, trừ khi ghi khác; không sao chép hay đăng lại khi chưa được phép.",
+        "Hugo Lab là dự án chia sẻ cộng đồng miễn phí do Hugo Studio vận hành. Dự án không thu học phí hay phí truy cập và có thể nhận khoản ủng hộ tự nguyện để duy trì hoạt động. Khoản ủng hộ do cá nhân Lê Gia Huy nhận và chỉ dùng để trả chi phí vận hành như máy chủ, tên miền; đây không phải tiền mua dịch vụ và không đổi được Ngọc, đặc quyền hay lợi ích nào trong app. Dự án có tài khoản, máy chủ và dữ liệu riêng. Bạn có thể đăng nhập bằng Google, Discord hoặc passkey; đăng nhập bằng Google hay Discord chỉ chia sẻ cho chúng tôi tên, email và ảnh đại diện, không kèm dữ liệu nào khác của các tài khoản đó.",
+        "Hugo Studio là tên dự án cá nhân, phi lợi nhuận của Lê Gia Huy, sinh viên Đại học Greenwich (Việt Nam), không phải doanh nghiệp. Hugo Lab do Lê Gia Huy lên ý tưởng và xây dựng như một dự án phi lợi nhuận đóng góp cho cộng đồng. Mã nguồn, bài chia sẻ, nhân vật và hình ảnh thuộc quyền của tác giả, trừ khi ghi khác; không sao chép hay đăng lại khi chưa được phép.",
         `Mọi câu hỏi về Điều khoản xin gửi tới ${CONTACT}.`,
       ] },
       { h: "2. Điều kiện sử dụng", p: [
-        "Bạn phải từ đủ 14 tuổi để có tài khoản. Người học 14–15 tuổi phải cung cấp số điện thoại cha mẹ hoặc người giám hộ hợp pháp và xác nhận đã được cho phép tạo tài khoản. Người học 16–17 tuổi vẫn nên sử dụng dịch vụ với sự biết và đồng ý của cha mẹ hoặc người giám hộ.",
+        "Bạn phải từ đủ 14 tuổi để có tài khoản. Người dùng 14–15 tuổi phải cung cấp số điện thoại cha mẹ hoặc người giám hộ hợp pháp và xác nhận đã được cho phép tạo tài khoản. Người dùng 16–17 tuổi vẫn nên sử dụng dịch vụ với sự biết và đồng ý của cha mẹ hoặc người giám hộ.",
         "Mỗi người chỉ được có một tài khoản, không tạo tài khoản thay người khác và không mạo danh bất kỳ ai.",
       ] },
       { h: "3. Tài khoản của bạn", p: [
         "Bạn đăng nhập bằng Google, Discord hoặc bằng khoá truy cập (Face ID, vân tay hoặc mã PIN của thiết bị). Bạn có trách nhiệm giữ an toàn thiết bị và thông tin đăng nhập, và chịu trách nhiệm cho mọi hoạt động dưới tài khoản của mình. Hãy báo ngay cho chúng tôi nếu nghi ngờ có truy cập trái phép.",
-        "Khoá học và tài khoản đều miễn phí, tài khoản không hết hạn. Chúng tôi có thể đóng tài khoản vi phạm Điều khoản này.",
+        "Hành trình và tài khoản đều miễn phí, tài khoản không hết hạn. Chúng tôi có thể đóng tài khoản vi phạm Điều khoản này.",
       ] },
       { h: "4. Ngọc, XP và chuỗi lửa", p: [
         "Ngọc, XP, chuỗi lửa, mốc thưởng và thứ hạng thi đua là tính năng tạo động lực trong dịch vụ. Chúng không có giá trị tiền tệ, không quy đổi được thành tiền mặt và không tạo ra quyền sở hữu nào. Quy tắc của chúng do máy chủ của chúng tôi tính toán, và có thể được điều chỉnh để giữ công bằng.",
         "Mọi hành vi kiếm Ngọc, XP hoặc tiến độ bằng tự động hoá, nộp bài bằng script, khai thác lỗi hay thông đồng đều bị cấm. Chúng tôi có thể thu hồi số dư có được trái phép và tạm khoá các tài khoản liên quan.",
       ] },
       { h: "5. Cửa hàng vật phẩm", p: [
-        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; Khiên lửa tự phá băng ngày bạn lỡ học vào 8 giờ sáng hôm sau, giữ tối đa năm khiên. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
+        "Bạn có thể đổi Ngọc lấy vật phẩm trong Cửa hàng. Mỗi vật phẩm có tác dụng ngay khi mua thành công: huy hiệu được đeo lên thẻ thành viên và hồ sơ công khai; Nhân đôi XP nhân đôi XP thi đua trong số giờ ghi trên vật phẩm, mua thêm thì cộng dồn vào thời gian còn lại; Khiên lửa tự phá băng ngày bạn lỡ hẹn vào 8 giờ sáng hôm sau, giữ tối đa năm khiên. Giá, số lượng còn lại và mô tả được hiển thị trước khi bạn xác nhận.",
         "Vật phẩm thuộc về cá nhân bạn, không chuyển nhượng, bán lại hay đổi thành tiền. Giao dịch đã hoàn tất là cuối cùng; nếu vì lý do kỹ thuật mà vật phẩm không áp dụng được, giao dịch bị huỷ và Ngọc được hoàn tự động. Chúng tôi có thể đổi giá, ngừng bán hoặc thay đổi số lượng bất cứ lúc nào mà không ảnh hưởng tới vật phẩm bạn đang có.",
       ] },
-      { h: "6. Nội dung khoá học và sở hữu trí tuệ", p: [
-        "Bài học, trắc nghiệm, hình minh hoạ, nhân vật, mã nguồn mẫu và bản thân giáo trình là tác phẩm của Hugo Studio và được bảo hộ quyền tác giả. Ảnh thực tế trong bài được dùng theo giấy phép Creative Commons ghi công ngay dưới mỗi ảnh, và công cụ SQLite chạy bài tập SQL thuộc phạm vi công cộng. Bạn được dùng nội dung để tự học; không được cào, đăng lại, bán hoặc sao chép có hệ thống khi chưa có văn bản cho phép.",
-        "Mã bạn viết khi làm theo bài học thuộc về bạn. Tài nguyên của bên thứ ba được dùng theo giấy phép riêng và được ghi công tại nơi xuất hiện (ví dụ phong cách nhân vật pixel của DiceBear theo CC0, hoạt cảnh lửa “Spiro Streak” theo CC BY 4.0).",
+      { h: "6. Nội dung hành trình và sở hữu trí tuệ", p: [
+        "Bài chia sẻ, trắc nghiệm, hình minh hoạ, nhân vật, mã nguồn mẫu và bộ bài là tác phẩm của Hugo Studio và được bảo hộ quyền tác giả. Ảnh thực tế trong bài được dùng theo giấy phép Creative Commons ghi công ngay dưới mỗi ảnh, và công cụ SQLite chạy bài tập SQL thuộc phạm vi công cộng. Bạn được dùng nội dung để tự tìm hiểu; không được cào, đăng lại, bán hoặc sao chép có hệ thống khi chưa có văn bản cho phép.",
+        "Mã bạn viết khi làm theo bài chia sẻ thuộc về bạn. Tài nguyên của bên thứ ba được dùng theo giấy phép riêng và được ghi công tại nơi xuất hiện (ví dụ phong cách nhân vật pixel của DiceBear theo CC0, hoạt cảnh lửa “Spiro Streak” theo CC BY 4.0).",
       ] },
       { h: "7. Ads và dữ liệu người dùng nhập", p: [
-        "Trang Ads chỉ hiển thị chương trình, sự kiện và thông báo do quản trị viên Education Hugo đăng. Người học không thể đăng bài, bình luận hay kết bạn; chỉ có thể xem và thêm hoặc bỏ lượt thích.",
-        "Thông tin bạn gửi qua hồ sơ, góp ý bài học hoặc biểu mẫu hỗ trợ phải hợp pháp, chính xác và không chứa dữ liệu cá nhân của người khác khi chưa được phép.",
+        "Trang Ads chỉ hiển thị chương trình, sự kiện và thông báo do quản trị viên Hugo Lab đăng. Người dùng không thể đăng bài, bình luận hay kết bạn; chỉ có thể xem và thêm hoặc bỏ lượt thích.",
+        "Thông tin bạn gửi qua hồ sơ, góp ý bài chia sẻ hoặc biểu mẫu hỗ trợ phải hợp pháp, chính xác và không chứa dữ liệu cá nhân của người khác khi chưa được phép.",
       ] },
       { h: "8. Kiểm duyệt và xử lý vi phạm", p: [
-        "Thông tin hồ sơ, góp ý và yêu cầu hỗ trợ có thể được rà soát để bảo vệ dịch vụ và người học. Thông báo của Admin có thể được sửa hoặc gỡ bất cứ lúc nào.",
-        "Để hỗ trợ việc học và giữ dữ liệu chính xác, quản trị viên xem được tiến độ và hoạt động học của bạn, và có thể đánh dấu hoàn tất hoặc gỡ step, sửa thông tin tài khoản, điều chỉnh Ngọc hoặc đóng tài khoản — chẳng hạn để sửa lỗi kỹ thuật, khôi phục tiến độ bị mất hoặc xử lý vi phạm. Mọi thao tác của quản trị viên đều được ghi vào nhật ký kiểm tra nội bộ.",
+        "Thông tin hồ sơ, góp ý và yêu cầu hỗ trợ có thể được rà soát để bảo vệ dịch vụ và người dùng. Thông báo của Admin có thể được sửa hoặc gỡ bất cứ lúc nào.",
+        "Để hỗ trợ bạn và giữ dữ liệu chính xác, quản trị viên xem được tiến độ và hoạt động của bạn, và có thể đánh dấu hoàn tất hoặc gỡ step, sửa thông tin tài khoản, điều chỉnh Ngọc hoặc đóng tài khoản — chẳng hạn để sửa lỗi kỹ thuật, khôi phục tiến độ bị mất hoặc xử lý vi phạm. Mọi thao tác của quản trị viên đều được ghi vào nhật ký kiểm tra nội bộ.",
         "Vi phạm nghiêm trọng hoặc lặp lại có thể dẫn tới đặt lại biệt danh hoặc nhân vật, thu hồi Ngọc/XP có được trái phép, hoặc tạm khoá hay chấm dứt tài khoản. Khi có thể, chúng tôi sẽ cho bạn biết đã xử lý gì và vì sao.",
       ] },
       { h: "9. Tính sẵn sàng và thay đổi", p: [
-        "Education Hugo chạy trên hạ tầng gói miễn phí và được cung cấp “nguyên trạng” và “trong phạm vi sẵn có”. Chúng tôi cố gắng duy trì liên tục nhưng không bảo đảm dịch vụ không gián đoạn hay không lỗi, và một số tính năng có thể tạm giảm khi hết hạn mức miễn phí.",
+        "Hugo Lab chạy trên hạ tầng gói miễn phí và được cung cấp “nguyên trạng” và “trong phạm vi sẵn có”. Chúng tôi cố gắng duy trì liên tục nhưng không bảo đảm dịch vụ không gián đoạn hay không lỗi, và một số tính năng có thể tạm giảm khi hết hạn mức miễn phí.",
         "Chúng tôi có thể sửa, thêm hoặc ngừng tính năng và sửa đổi Điều khoản. Thay đổi quan trọng sẽ được thông báo trong dịch vụ trước khi có hiệu lực; tiếp tục sử dụng sau đó nghĩa là bạn chấp nhận.",
       ] },
       { h: "10. Trách nhiệm", p: [
@@ -277,30 +277,30 @@ const VI = {
   },
   privacy: {
     title: "Chính sách quyền riêng tư",
-    lead: "Chính sách này giải thích Education Hugo xử lý dữ liệu cá nhân nào, vì sao, chia sẻ với ai và bạn kiểm soát chúng thế nào. Chúng tôi chỉ thu thập những gì dịch vụ thật sự cần, không bao giờ bán dữ liệu cá nhân hay hiển thị quảng cáo hành vi của bên thứ ba.",
+    lead: "Chính sách này giải thích Hugo Lab xử lý dữ liệu cá nhân nào, vì sao, chia sẻ với ai và bạn kiểm soát chúng thế nào. Chúng tôi chỉ thu thập những gì dịch vụ thật sự cần, không bao giờ bán dữ liệu cá nhân hay hiển thị quảng cáo hành vi của bên thứ ba.",
     sections: [
       { h: "1. Bên kiểm soát dữ liệu", p: [
         `Bên kiểm soát dữ liệu cá nhân được mô tả ở đây là cá nhân Lê Gia Huy, hoạt động dưới tên dự án cá nhân, phi lợi nhuận Hugo Studio (không phải doanh nghiệp). Yêu cầu liên quan tới dữ liệu của bạn xin gửi tới ${CONTACT}. Chúng tôi xử lý dữ liệu cá nhân theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, gồm Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực từ 01/01/2026), Nghị định 13/2023/NĐ-CP và văn bản thay thế (nếu có).`,
       ] },
       { h: "2. Dữ liệu chúng tôi xử lý", list: [
         "Dữ liệu tài khoản — email, tên hiển thị và ảnh đại diện từ đăng nhập Google hoặc Discord; với khoá truy cập: khoá công khai và tên thiết bị (dữ liệu sinh trắc học không bao giờ rời khỏi thiết bị của bạn).",
-        "Liên kết mạng xã hội — link tới trang Facebook, Instagram, TikTok, GitHub hoặc YouTube mà bạn tự chọn thêm (không bắt buộc); hiển thị công khai trên hồ sơ Education Hugo và bạn xoá được bất cứ lúc nào.",
-        "Hồ sơ riêng tư — ngày sinh và tỉnh/thành phố (bắt buộc), sở thích và giới tính (không bắt buộc, có thể bỏ qua). Dùng để xác minh tuổi và bảo vệ người học dưới 16 tuổi, gợi ý bạn bè cùng độ tuổi, cùng khu vực hoặc cùng sở thích (giới tính không dùng để gợi ý bạn bè). Nếu bạn chọn Lesbian, Gay, Bisexual hoặc Transgender, đây là dữ liệu cá nhân nhạy cảm: chỉ được ghi khi bạn đồng ý riêng và rõ ràng, không dùng để gợi ý hay thống kê hiển thị cho bất kỳ ai, và bạn sửa hoặc xoá được bất cứ lúc nào, gợi ý dự án và sự kiện phù hợp, và thống kê tổng hợp. Mặc định riêng tư; trong Cài đặt bạn có thể bật công khai từng mục để hiện trên hồ sơ (ngày sinh công khai chỉ hiện ngày và tháng). Chúng tôi không hỏi số nhà hay địa chỉ đường.",
+        "Liên kết mạng xã hội — link tới trang Facebook, Instagram, TikTok, GitHub hoặc YouTube mà bạn tự chọn thêm (không bắt buộc); hiển thị công khai trên hồ sơ Hugo Lab và bạn xoá được bất cứ lúc nào.",
+        "Hồ sơ riêng tư — ngày sinh và tỉnh/thành phố (bắt buộc), sở thích và giới tính (không bắt buộc, có thể bỏ qua). Dùng để xác minh tuổi và bảo vệ người dùng dưới 16 tuổi, gợi ý bạn bè cùng độ tuổi, cùng khu vực hoặc cùng sở thích (giới tính không dùng để gợi ý bạn bè). Nếu bạn chọn Lesbian, Gay, Bisexual hoặc Transgender, đây là dữ liệu cá nhân nhạy cảm: chỉ được ghi khi bạn đồng ý riêng và rõ ràng, không dùng để gợi ý hay thống kê hiển thị cho bất kỳ ai, và bạn sửa hoặc xoá được bất cứ lúc nào, gợi ý dự án và sự kiện phù hợp, và thống kê tổng hợp. Mặc định riêng tư; trong Cài đặt bạn có thể bật công khai từng mục để hiện trên hồ sơ (ngày sinh công khai chỉ hiện ngày và tháng). Chúng tôi không hỏi số nhà hay địa chỉ đường.",
         "Danh tính hồ sơ (Persona) — biệt danh, nhân vật pixel và lời giới thiệu ngắn. Các thông tin này được dùng trong tài khoản của bạn; tên thật, email và ảnh của bạn không hiển thị trên trang Ads.",
-        "Dữ liệu học tập — step và bài đã học, câu trả lời, điểm và số lần làm trắc nghiệm, nhật ký hoạt động học (mỗi bài học xong và mỗi lần làm trắc nghiệm, kèm thời điểm), sổ câu sai (các câu trắc nghiệm bạn làm sai ở lần gần nhất), tiến độ nhiệm vụ ngày, thời điểm hoạt động gần nhất, lịch chuỗi lửa, XP, mục tiêu ngày và cài đặt cá nhân. Bài tập SQL chạy hoàn toàn trong trình duyệt; những gì bạn gõ ở đó chỉ lưu nháp trên thiết bị của bạn và không bao giờ gửi về chúng tôi.",
+        "Dữ liệu tiến độ — step và bài đã xem, câu trả lời, điểm và số lần làm trắc nghiệm, nhật ký hoạt động (mỗi bài chia sẻ xong và mỗi lần làm trắc nghiệm, kèm thời điểm), sổ câu sai (các câu trắc nghiệm bạn làm sai ở lần gần nhất), tiến độ nhiệm vụ ngày, thời điểm hoạt động gần nhất, lịch chuỗi lửa, XP, mục tiêu ngày và cài đặt cá nhân. Bài tập SQL chạy hoàn toàn trong trình duyệt; những gì bạn gõ ở đó chỉ lưu nháp trên thiết bị của bạn và không bao giờ gửi về chúng tôi.",
         "Thách đấu bạn bè — ai thách ai, step được chọn và điểm của mỗi bên. Chỉ hai người trong thách đấu thấy: đối thủ thấy biệt danh, nhân vật và điểm của bạn, và chỉ thấy điểm sau khi tự làm xong bài.",
         "Dữ liệu Cửa hàng — vật phẩm đã mua, huy hiệu đang đeo, số Khiên lửa và thời gian Nhân đôi XP còn lại, cùng các giao dịch Ngọc đã thanh toán.",
-        "Phản hồi — điểm và góp ý của bạn trong khảo sát Education Hugo, các báo cáo và yêu cầu hỗ trợ bạn gửi; bạn xem lại được tất cả ở Hồ sơ › Lịch sử phản hồi.",
-        "Dữ liệu tương tác — lượt thích bạn đặt trên thông báo của Admin. Với người học 14–15 tuổi, chúng tôi còn lưu số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép.",
+        "Phản hồi — điểm và góp ý của bạn trong khảo sát Hugo Lab, các báo cáo và yêu cầu hỗ trợ bạn gửi; bạn xem lại được tất cả ở Hồ sơ › Lịch sử phản hồi.",
+        "Dữ liệu tương tác — lượt thích bạn đặt trên thông báo của Admin. Với người dùng 14–15 tuổi, chúng tôi còn lưu số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép.",
         "Dữ liệu thiết bị và thông báo — đăng ký nhận thông báo đẩy kèm ngôn ngữ thiết bị, thông báo trong hộp thư, và bản ghi bảo mật kỹ thuật như địa chỉ IP và user agent dùng để phát hiện lạm dụng.",
         "Số đo hiệu năng — số đo tốc độ trang và lỗi ẩn danh, không chứa định danh nào của bạn.",
       ] },
       { h: "3. Vì sao chúng tôi xử lý", list: [
-        "Để cung cấp dịch vụ bạn yêu cầu: đăng nhập, bài học, tiến độ, chuỗi lửa, Cửa hàng và lượt thích Ads (thực hiện thoả thuận với bạn).",
+        "Để cung cấp dịch vụ bạn yêu cầu: đăng nhập, bài chia sẻ, tiến độ, chuỗi lửa, Cửa hàng và lượt thích Ads (thực hiện thoả thuận với bạn).",
         "Để giữ an toàn cho dịch vụ: giới hạn tần suất, phát hiện lạm dụng, kiểm duyệt và xử lý báo cáo (lợi ích chính đáng và nghĩa vụ pháp lý).",
-        "Để hỗ trợ người học: quản trị viên xem tiến độ và hoạt động học để giúp khi bạn gặp khó, sửa lỗi tiến độ và cải thiện nội dung khoá học (thực hiện thoả thuận với bạn và lợi ích chính đáng).",
-        "Để gửi nhắc học, cảnh báo chuỗi lửa và thông báo tài khoản — chỉ khi bạn bật thông báo, và luôn chỉnh được trong Hồ sơ (sự đồng ý).",
-        "Để gửi một số ít email: thư chào mừng, thông báo tài khoản và bảo mật, mốc chuỗi lửa, và mỗi tháng một lần trong khoảng ngày 01–07, một lá thư ba ngôn ngữ mời bạn tự nguyện góp ý và ủng hộ Education Hugo. Mọi email không thiết yếu đều tắt được bằng công tắc email trong Hồ sơ; thông báo bảo mật và tài khoản vẫn được gửi (sự đồng ý và lợi ích chính đáng).",
+        "Để hỗ trợ người dùng: quản trị viên xem tiến độ và hoạt động để giúp khi bạn gặp khó, sửa lỗi tiến độ và cải thiện nội dung hành trình (thực hiện thoả thuận với bạn và lợi ích chính đáng).",
+        "Để gửi nhắc ghé, cảnh báo chuỗi lửa và thông báo tài khoản — chỉ khi bạn bật thông báo, và luôn chỉnh được trong Hồ sơ (sự đồng ý).",
+        "Để gửi một số ít email: thư chào mừng, thông báo tài khoản và bảo mật, mốc chuỗi lửa, và mỗi tháng một lần trong khoảng ngày 01–07, một lá thư ba ngôn ngữ mời bạn tự nguyện góp ý và ủng hộ Hugo Lab. Mọi email không thiết yếu đều tắt được bằng công tắc email trong Hồ sơ; thông báo bảo mật và tài khoản vẫn được gửi (sự đồng ý và lợi ích chính đáng).",
       ], p: ["Chúng tôi không dùng dữ liệu của bạn cho quảng cáo, không lập hồ sơ tiếp thị và không đưa ra quyết định có hệ quả pháp lý đối với bạn chỉ bằng phương tiện tự động."] },
       { h: "4. Nhà cung cấp dịch vụ", p: ["Chúng tôi dùng một số ít bên xử lý, mỗi bên chỉ được xử lý dữ liệu theo chỉ dẫn của chúng tôi:"], list: [
         "MongoDB Atlas (cơ sở dữ liệu), Render (máy chủ ứng dụng), Vercel (lưu trữ web) và Cloudflare (phân phối và bảo vệ mạng).",
@@ -313,20 +313,20 @@ const VI = {
         "Bản xem trước liên kết được dựng trong trình duyệt của bạn từ chính địa chỉ đó. Khi bài đăng có liên kết ảnh, ảnh được tải trực tiếp từ máy chủ lưu nó; YouTube chỉ được gọi khi bạn bấm phát, qua tên miền tăng cường quyền riêng tư. Vì vậy các bên thứ ba này có thể nhận địa chỉ IP của bạn theo chính sách riêng của họ. Hugo chỉ lưu chữ và địa chỉ, không bao giờ lưu bản sao nội dung đa phương tiện.",
       ] },
       { h: "6. Thời hạn lưu trữ", list: [
-        "Dữ liệu tài khoản, Persona và học tập được lưu chừng nào tài khoản còn tồn tại.",
-        "Thông báo trong hộp thư tự xoá sau 90 ngày; bản ghi bảo mật sau 180 ngày; số đo hiệu năng ẩn danh và nhật ký hoạt động học sau 30 ngày; thách đấu bạn bè sau 7 ngày.",
+        "Dữ liệu tài khoản, Persona và tiến độ được lưu chừng nào tài khoản còn tồn tại.",
+        "Thông báo trong hộp thư tự xoá sau 90 ngày; bản ghi bảo mật sau 180 ngày; số đo hiệu năng ẩn danh và nhật ký hoạt động sau 30 ngày; thách đấu bạn bè sau 7 ngày.",
         "Lượt thích trên thông báo của Admin được giữ đến khi bạn bỏ thích hoặc xoá tài khoản.",
         "Câu trả lời khảo sát và lịch sử phản hồi được giữ chừng nào tài khoản còn tồn tại, để bạn luôn xem lại được.",
         "Khi bạn xoá tài khoản, dữ liệu cá nhân được xoá hoặc ẩn danh không thể khôi phục, trừ phần pháp luật buộc chúng tôi lưu giữ.",
       ] },
       { h: "7. Quyền của bạn", p: [
-        `Bạn có quyền truy cập, chỉnh sửa hoặc xoá dữ liệu cá nhân, yêu cầu bản sao ở định dạng có thể chuyển, rút lại sự đồng ý nhận thông báo, và phản đối hoặc hạn chế một số hoạt động xử lý. Phần lớn công cụ nằm trong Hồ sơ; bạn tự xoá tài khoản Education Hugo cùng toàn bộ dữ liệu học ở Cài đặt → "Xoá tài khoản Education Hugo" (muốn thu hồi quyền truy cập, gỡ Education Hugo trong mục Ứng dụng đã kết nối của tài khoản Google hoặc Discord), và mọi yêu cầu khác xin gửi tới ${CONTACT}. Chúng tôi trả lời trong thời hạn luật định và có thể xác minh danh tính của bạn trước.`,
+        `Bạn có quyền truy cập, chỉnh sửa hoặc xoá dữ liệu cá nhân, yêu cầu bản sao ở định dạng có thể chuyển, rút lại sự đồng ý nhận thông báo, và phản đối hoặc hạn chế một số hoạt động xử lý. Phần lớn công cụ nằm trong Hồ sơ; bạn tự xoá tài khoản Hugo Lab cùng toàn bộ dữ liệu ở Cài đặt → "Xoá tài khoản Hugo Lab" (muốn thu hồi quyền truy cập, gỡ Hugo Lab trong mục Ứng dụng đã kết nối của tài khoản Google hoặc Discord), và mọi yêu cầu khác xin gửi tới ${CONTACT}. Chúng tôi trả lời trong thời hạn luật định và có thể xác minh danh tính của bạn trước.`,
       ] },
-      { h: "8. Người học dưới 18 tuổi", p: [
-        "Education Hugo dành cho người từ 14 tuổi. Người học 14–15 tuổi phải cung cấp số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép; số này là dữ liệu riêng tư, chỉ dùng để chứng minh hoặc xác minh sự tham gia của người giám hộ và xử lý yêu cầu an toàn hoặc quyền dữ liệu. Chúng tôi không công khai danh tính thật của người chưa thành niên. Cha mẹ hoặc người giám hộ có thể liên hệ để xem lại hoặc xoá dữ liệu của trẻ.",
+      { h: "8. Người dùng dưới 18 tuổi", p: [
+        "Hugo Lab dành cho người từ 14 tuổi. Người dùng 14–15 tuổi phải cung cấp số điện thoại cha mẹ/người giám hộ và xác nhận đã được cho phép; số này là dữ liệu riêng tư, chỉ dùng để chứng minh hoặc xác minh sự tham gia của người giám hộ và xử lý yêu cầu an toàn hoặc quyền dữ liệu. Chúng tôi không công khai danh tính thật của người chưa thành niên. Cha mẹ hoặc người giám hộ có thể liên hệ để xem lại hoặc xoá dữ liệu của trẻ.",
       ] },
       { h: "9. Lưu trữ trên thiết bị của bạn", p: [
-        "Chúng tôi dùng một cookie phiên thật sự cần thiết để giữ bạn đăng nhập, và bộ nhớ cục bộ của trình duyệt cho những tiện ích như ngôn ngữ, âm thanh, vị trí đang học, khoá học đang chọn, nháp bài tập SQL và tiến độ khi học thử. Chúng tôi không dùng cookie quảng cáo hay theo dõi xuyên trang, nên không cần hộp thoại xin đồng ý cookie cho chúng.",
+        "Chúng tôi dùng một cookie phiên thật sự cần thiết để giữ bạn đăng nhập, và bộ nhớ cục bộ của trình duyệt cho những tiện ích như ngôn ngữ, âm thanh, vị trí đang xem, hành trình đang chọn, nháp bài tập SQL và tiến độ khi xem thử. Chúng tôi không dùng cookie quảng cáo hay theo dõi xuyên trang, nên không cần hộp thoại xin đồng ý cookie cho chúng.",
       ] },
       { h: "10. Bảo mật và chuyển dữ liệu", p: [
         "Dữ liệu được mã hoá khi truyền qua HTTPS và được lưu với kiểm soát truy cập và nhật ký kiểm tra. Vì các nhà cung cấp hoạt động quốc tế, dữ liệu có thể được xử lý ngoài Việt Nam; chúng tôi chỉ dùng nhà cung cấp có biện pháp bảo vệ phù hợp. Không hệ thống nào bất khả xâm phạm; nếu sự cố ảnh hưởng tới bạn, chúng tôi sẽ thông báo cho bạn và cơ quan có thẩm quyền theo quy định.",
@@ -336,14 +336,14 @@ const VI = {
   },
   guidelines: {
     title: "Quy tắc sử dụng",
-    lead: "Quy tắc này áp dụng cho thông tin hồ sơ, góp ý bài học, yêu cầu hỗ trợ và mọi thông tin bạn gửi tới Education Hugo. Quy tắc là một phần của Điều khoản sử dụng.",
+    lead: "Quy tắc này áp dụng cho thông tin hồ sơ, góp ý bài chia sẻ, yêu cầu hỗ trợ và mọi thông tin bạn gửi tới Hugo Lab. Quy tắc là một phần của Điều khoản sử dụng.",
     sections: [
       { h: "Tử tế và mang tính xây dựng", list: [
-        "Góp ý về bài học hoặc vấn đề, đừng nhắm vào cá nhân. Lời lẽ lịch sự giúp chúng tôi xử lý nhanh hơn.",
+        "Góp ý về bài chia sẻ hoặc vấn đề, đừng nhắm vào cá nhân. Lời lẽ lịch sự giúp chúng tôi xử lý nhanh hơn.",
         "Cấm quấy rối, bắt nạt, đe doạ, phát ngôn thù ghét và phân biệt đối xử dưới mọi hình thức.",
       ] },
       { h: "An toàn và phù hợp", list: [
-        "Không nội dung tình dục, bạo lực ghê rợn, nội dung khuyến khích tự gây hại, hay bất cứ gì không phù hợp với một cộng đồng có người học từ 14 tuổi.",
+        "Không nội dung tình dục, bạo lực ghê rợn, nội dung khuyến khích tự gây hại, hay bất cứ gì không phù hợp với một cộng đồng có thành viên từ 14 tuổi.",
         "Không đăng thông tin cá nhân của người khác — tên thật, địa chỉ, số điện thoại, email hay ảnh — khi chưa có sự đồng ý rõ ràng của họ, và không bao giờ đăng dữ liệu nhạy cảm của chính bạn.",
         "Biệt danh, nhân vật và lời giới thiệu không được xúc phạm, gây hiểu lầm hay mạo danh người hoặc tổ chức khác.",
       ] },
@@ -363,11 +363,11 @@ const VI = {
 const ZH = {
   terms: {
     title: "使用条款",
-    lead: "本条款适用于你使用 Education Hugo——由 Hugo Studio 在 education.hugowishpax.studio 运营的免费学习服务。创建账户或继续使用本服务，即表示你完全接受本条款。如不同意，请勿使用 Education Hugo。",
+    lead: "本条款适用于你使用 Hugo Lab——由 Hugo Studio 在 education.hugowishpax.studio 运营的免费学习服务。创建账户或继续使用本服务，即表示你完全接受本条款。如不同意，请勿使用 Hugo Lab。",
     sections: [
       { h: "1. 我们是谁", p: [
-        "Education Hugo 是由 Hugo Studio 运营的免费社区学习项目，不收取学费或访问费，并可接受用于维持项目的自愿捐助。捐助由 Lê Gia Huy 个人接收，仅用于支付服务器、域名等运营成本；捐助不是任何服务的费用，也不会换取应用内的宝石、特权或其他权益。项目拥有独立的账户、服务器和数据。你可以使用 Google、Discord 或通行密钥登录；使用 Google 或 Discord 登录时，我们只会获得你的姓名、邮箱和头像，不会获得这些账户的其他数据。",
-        "Hugo Studio 是格林威治大学（越南）学生 Lê Gia Huy 的个人非营利项目名称，并非企业。Education Hugo 由 Lê Gia Huy 构思并开发，是一个回馈社区的非营利项目。除另有说明外，源代码、课程、角色和美术作品归作者所有；未经许可不得复制或转载。",
+        "Hugo Lab 是由 Hugo Studio 运营的免费社区学习项目，不收取学费或访问费，并可接受用于维持项目的自愿捐助。捐助由 Lê Gia Huy 个人接收，仅用于支付服务器、域名等运营成本；捐助不是任何服务的费用，也不会换取应用内的宝石、特权或其他权益。项目拥有独立的账户、服务器和数据。你可以使用 Google、Discord 或通行密钥登录；使用 Google 或 Discord 登录时，我们只会获得你的姓名、邮箱和头像，不会获得这些账户的其他数据。",
+        "Hugo Studio 是格林威治大学（越南）学生 Lê Gia Huy 的个人非营利项目名称，并非企业。Hugo Lab 由 Lê Gia Huy 构思并开发，是一个回馈社区的非营利项目。除另有说明外，源代码、课程、角色和美术作品归作者所有；未经许可不得复制或转载。",
         `有关本条款的问题，请发送至 ${CONTACT}。`,
       ] },
       { h: "2. 使用资格", p: [
@@ -391,7 +391,7 @@ const ZH = {
         "你在跟随课程时编写的代码归你所有。第三方素材按其各自许可使用，并在出现处注明（例如 DiceBear 的像素角色风格采用 CC0，“Spiro Streak”火焰动画采用 CC BY 4.0）。",
       ] },
       { h: "7. Ads 与用户输入", p: [
-        "Ads 页面仅包含由 Education Hugo 管理员发布的项目、活动与通知。学员不能发布帖子、评论或好友请求，只能查看通知并点赞或取消点赞。",
+        "Ads 页面仅包含由 Hugo Lab 管理员发布的项目、活动与通知。学员不能发布帖子、评论或好友请求，只能查看通知并点赞或取消点赞。",
         "你通过个人资料、课程反馈或支持表单提交的信息必须合法、准确，未经许可不得包含他人的个人信息。",
       ] },
       { h: "8. 审核与处理", p: [
@@ -400,7 +400,7 @@ const ZH = {
         "严重或屡次违规可能导致重置昵称或角色、收回不正当获得的 宝石 或 XP，或暂停、终止账户。在可行时，我们会告知你所采取的措施及原因。",
       ] },
       { h: "9. 可用性与变更", p: [
-        "Education Hugo 运行在免费层基础设施上，按“现状”和“现有”提供。我们力求服务连续，但不保证不中断或无错误；免费额度用尽时，部分功能可能暂时降级。",
+        "Hugo Lab 运行在免费层基础设施上，按“现状”和“现有”提供。我们力求服务连续，但不保证不中断或无错误；免费额度用尽时，部分功能可能暂时降级。",
         "我们可以修改、新增或撤回功能并修订本条款。重大变更会在生效前于服务内公告；此后继续使用即表示接受。",
       ] },
       { h: "10. 责任", p: [
@@ -413,7 +413,7 @@ const ZH = {
   },
   privacy: {
     title: "隐私政策",
-    lead: "本政策说明 Education Hugo 处理哪些个人数据、为何处理、与谁共享，以及你如何控制这些数据。我们只收集服务真正需要的数据，从不出售个人数据，也不展示第三方行为广告。",
+    lead: "本政策说明 Hugo Lab 处理哪些个人数据、为何处理、与谁共享，以及你如何控制这些数据。我们只收集服务真正需要的数据，从不出售个人数据，也不展示第三方行为广告。",
     sections: [
       { h: "1. 数据控制者", p: [
         `本文所述个人数据的控制者为个人 Lê Gia Huy，以个人非营利项目名称 Hugo Studio 运营（并非企业）。有关你数据的请求请发送至 ${CONTACT}。我们依据越南有关个人数据保护的法律处理个人数据，包括《2025 年个人数据保护法》（2026 年 1 月 1 日起施行）、第 13/2023/NĐ-CP 号法令及其后续法规。`,
@@ -424,7 +424,7 @@ const ZH = {
         "学习数据——已完成的 step 和课程、测验答案、分数与作答次数、学习活动日志（每节完成的课程和每次测验及其时间）、错题本（你最近一次答错的测验题）、每日任务进度、最近活跃时间、连胜日历、XP、每日目标和个人设置。SQL 练习完全在你的浏览器中运行；你在其中输入的内容仅作为草稿保存在你的设备上，绝不会发送给我们。",
         "好友挑战——谁向谁发起挑战、所选 step 的测验以及双方的分数。只有挑战中的两位好友可以看到：对手能看到你的昵称、角色和分数，且只有在自己完成答题后才能看到你的分数。",
         "商店数据——你购买的道具、佩戴的徽章、剩余的火焰护盾和双倍 XP 时间，以及相应的 宝石 交易记录。",
-        "反馈——你在 Education Hugo 问卷中的评分和意见，以及你提交的举报和支持请求；你可在“个人资料 › 反馈记录”中查看全部内容。",
+        "反馈——你在 Hugo Lab 问卷中的评分和意见，以及你提交的举报和支持请求；你可在“个人资料 › 反馈记录”中查看全部内容。",
         "互动数据——你对管理员通知添加的点赞。对于 14–15 岁学员，我们还保存父母或监护人电话号码及学员已获许可的确认。",
         "私密资料——出生日期和省/市（必填），兴趣和性别（选填，可跳过）。用于核实年龄并保护 16 岁以下的学习者、推荐年龄相近、同地区或兴趣相同的好友（性别不用于推荐好友）。如你选择女同性恋、男同性恋、双性恋或跨性别，这属于敏感个人数据：仅在你单独明确同意后记录，不用于推荐或向任何人展示的统计，你可以随时修改或删除、推荐合适的项目和活动，以及汇总统计。默认私密；你可以在设置中逐项开启公开，使其显示在个人资料上（公开的出生日期只显示月和日）。我们不询问门牌或街道地址。",
         "设备与通知数据——附带设备语言的推送订阅、收件箱中的通知，以及用于发现滥用的技术安全记录，如 IP 地址和用户代理。",
@@ -435,7 +435,7 @@ const ZH = {
         "保障服务安全：频率限制、滥用检测、内容审核和举报处理（正当利益和法定义务）。",
         "支持学员：管理员查看学习进度和活动，以便在你遇到困难时提供帮助、更正进度错误并改进课程内容（履行与你的约定和正当利益）。",
         "发送学习提醒、连胜提醒和账户通知——仅在你开启通知时发送，并可随时在个人资料中调整（同意）。",
-        "发送少量电子邮件：欢迎信、账户与安全通知、连胜里程碑，以及每月 1 日至 7 日之间一封三语信件，邀请你自愿提供反馈并支持 Education Hugo。所有非必要邮件都可通过个人资料中的邮件开关关闭；安全和账户通知仍会发送（同意和正当利益）。",
+        "发送少量电子邮件：欢迎信、账户与安全通知、连胜里程碑，以及每月 1 日至 7 日之间一封三语信件，邀请你自愿提供反馈并支持 Hugo Lab。所有非必要邮件都可通过个人资料中的邮件开关关闭；安全和账户通知仍会发送（同意和正当利益）。",
       ], p: ["我们不将你的数据用于广告，不建立营销画像，也不会仅凭自动化手段作出对你产生法律效果的决定。"] },
       { h: "4. 服务提供方", p: ["我们依赖少数处理方，每一方都只能按照我们的指示处理数据："], list: [
         "MongoDB Atlas（数据库）、Render（应用服务器）、Vercel（网页托管）和 Cloudflare（网络分发与防护）。",
@@ -455,10 +455,10 @@ const ZH = {
         "你删除账户后，个人数据将被删除或不可逆地匿名化，法律要求我们保留的除外。",
       ] },
       { h: "7. 你的权利", p: [
-        `你可以访问、更正或删除个人数据，索取可携带格式的副本，撤回对通知的同意，并反对或限制某些处理。大部分控制项位于个人资料中；你可以在 设置 →「删除 Education Hugo 账户」中删除 Education Hugo 账户及全部学习数据（如需同时撤销授权，请在 Google 或 Discord 账户的已连接应用中移除 Education Hugo），其他请求可发送至 ${CONTACT}。我们将在法定期限内答复，并可能先核实你的身份。`,
+        `你可以访问、更正或删除个人数据，索取可携带格式的副本，撤回对通知的同意，并反对或限制某些处理。大部分控制项位于个人资料中；你可以在 设置 →「删除 Hugo Lab 账户」中删除 Hugo Lab 账户及全部学习数据（如需同时撤销授权，请在 Google 或 Discord 账户的已连接应用中移除 Hugo Lab），其他请求可发送至 ${CONTACT}。我们将在法定期限内答复，并可能先核实你的身份。`,
       ] },
       { h: "8. 未满 18 岁的学员", p: [
-        "Education Hugo 面向 14 岁及以上人群。14–15 岁学员必须提供父母或监护人电话号码并确认已获许可；该号码为私密数据，仅用于证明或核实监护人参与，以及处理安全或数据权利请求。我们绝不公开未成年人的真实身份。父母或监护人可联系我们查看或删除未成年人的数据。",
+        "Hugo Lab 面向 14 岁及以上人群。14–15 岁学员必须提供父母或监护人电话号码并确认已获许可；该号码为私密数据，仅用于证明或核实监护人参与，以及处理安全或数据权利请求。我们绝不公开未成年人的真实身份。父母或监护人可联系我们查看或删除未成年人的数据。",
       ] },
       { h: "9. 存储在你设备上的数据", p: [
         "我们使用一个严格必要的会话 Cookie 来保持你的登录状态，并使用浏览器本地存储保存语言、声音偏好、学习位置、所选课程、SQL 练习草稿和访客进度等便利信息。我们不使用广告或跨站跟踪 Cookie，因此无需为此弹出 Cookie 同意提示。",
@@ -471,7 +471,7 @@ const ZH = {
   },
   guidelines: {
     title: "用户行为准则",
-    lead: "本准则适用于个人资料信息、课程反馈、支持请求以及你提交给 Education Hugo 的其他信息，是使用条款的组成部分。",
+    lead: "本准则适用于个人资料信息、课程反馈、支持请求以及你提交给 Hugo Lab 的其他信息，是使用条款的组成部分。",
     sections: [
       { h: "友善且具建设性", list: [
         "反馈请针对课程或问题本身，而不是针对个人。礼貌的措辞能帮助我们更快处理。",
@@ -513,7 +513,7 @@ EN.partners = {
     },
     {
       h: "2. How to apply",
-      p: [`Send an email to ${CONTACT} with the subject “Education Hugo partner key”, including:`],
+      p: [`Send an email to ${CONTACT} with the subject “Hugo Lab partner key”, including:`],
       list: [
         "Your full name, date of birth, and — for an organisation — its name and your role in it.",
         "A description of your project or system, with links (website, repository, introduction) or attachments.",
@@ -533,7 +533,7 @@ EN.partners = {
     {
       h: "4. Use of the content",
       list: [
-        "The lessons are written by Education Hugo. You may display them only through the library or the API, with the Education Hugo attribution intact.",
+        "The lessons are written by Hugo Lab. You may display them only through the library or the API, with the Hugo Lab attribution intact.",
         "You may not copy, store, export, translate, resell or redistribute the lessons outside the library, or present them as your own work.",
         "You may customise only the design tokens documented on the Developers page; the layout, mascots and lesson text may not be altered.",
         "Learner progress stays in each learner's browser. You are responsible for your own learners' data and for complying with the law that applies to your project.",
@@ -554,20 +554,20 @@ EN.partners = {
 };
 VI.partners = {
   title: "Quy định đối tác",
-  lead: "Hugo Studio là hệ thống dự án cá nhân do Hugo Wishpax Le phát triển. Thư viện step (education-hugo-react và REST API bài học) được cấp miễn phí cho đối tác được chấp thuận theo Quy định này. Gửi đơn không đồng nghĩa với việc được cấp key: mỗi đơn được xét riêng, Hugo Studio toàn quyền chấp thuận hoặc từ chối.",
+  lead: "Hugo Studio là hệ thống dự án cá nhân do Hugo Wishpax Le phát triển. Thư viện step (education-hugo-react và REST API bài chia sẻ) được cấp miễn phí cho đối tác được chấp thuận theo Quy định này. Gửi đơn không đồng nghĩa với việc được cấp key: mỗi đơn được xét riêng, Hugo Studio toàn quyền chấp thuận hoặc từ chối.",
   sections: [
     {
       h: "1. Điều kiện được chấp thuận",
       p: ["Đối tác chỉ được chấp thuận khi đáp ứng đủ cả ba điều kiện sau:"],
       list: [
         "Từ đủ 18 tuổi trở lên và có đầy đủ năng lực hành vi dân sự để tự xác lập, thực hiện thoả thuận. Người đứng đơn thay mặt tổ chức phải là người có thẩm quyền đại diện tổ chức đó.",
-        "Đã có hệ thống dự án của tổ chức hoặc dự án cá nhân (trường, trung tâm, câu lạc bộ, sản phẩm, website) để tích hợp bài học, và đính kèm thông tin dự án trong mail.",
+        "Đã có hệ thống dự án của tổ chức hoặc dự án cá nhân (trường, trung tâm, câu lạc bộ, sản phẩm, website) để tích hợp bài chia sẻ, và đính kèm thông tin dự án trong mail.",
         "Trong mail phải thông báo rõ thời gian xin sử dụng, gồm ngày bắt đầu và ngày kết thúc.",
       ],
     },
     {
       h: "2. Cách gửi đơn",
-      p: [`Gửi mail tới ${CONTACT} với tiêu đề “Xin key đối tác Education Hugo”, gồm:`],
+      p: [`Gửi mail tới ${CONTACT} với tiêu đề “Xin key đối tác Hugo Lab”, gồm:`],
       list: [
         "Họ tên, ngày sinh; nếu là tổ chức thì ghi tên tổ chức và vai trò của bạn.",
         "Mô tả hệ thống / dự án kèm đường dẫn (website, kho mã, bài giới thiệu) hoặc tệp đính kèm.",
@@ -587,16 +587,16 @@ VI.partners = {
     {
       h: "4. Sử dụng nội dung",
       list: [
-        "Bài học do Education Hugo tự biên soạn. Chỉ được hiển thị qua thư viện hoặc API, giữ nguyên ghi công Education Hugo.",
-        "Không sao chép, lưu trữ, xuất ra, dịch, bán lại hay phân phối lại bài học ngoài thư viện, và không nhận là sản phẩm của mình.",
-        "Chỉ được tuỳ biến các token giao diện ghi trên trang Nhà phát triển; không đổi bố cục, mascot hay chữ bài học.",
-        "Tiến độ học viên nằm trong trình duyệt của học viên. Đối tác tự chịu trách nhiệm về dữ liệu học viên của mình và tuân thủ pháp luật áp dụng cho dự án của mình.",
+        "Bài chia sẻ do Hugo Lab tự biên soạn. Chỉ được hiển thị qua thư viện hoặc API, giữ nguyên ghi công Hugo Lab.",
+        "Không sao chép, lưu trữ, xuất ra, dịch, bán lại hay phân phối lại bài chia sẻ ngoài thư viện, và không nhận là sản phẩm của mình.",
+        "Chỉ được tuỳ biến các token giao diện ghi trên trang Nhà phát triển; không đổi bố cục, mascot hay chữ bài chia sẻ.",
+        "Tiến độ người dùng nằm trong trình duyệt của người dùng. Đối tác tự chịu trách nhiệm về dữ liệu người dùng của mình và tuân thủ pháp luật áp dụng cho dự án của mình.",
       ],
     },
     {
       h: "5. Tạm ngưng và thu hồi",
       p: [
-        "Hugo Studio có thể tạm ngưng hoặc thu hồi key bất cứ lúc nào, không cần báo trước, khi đối tác vi phạm Quy định này, thông tin trong đơn không đúng sự thật, hoặc thư viện bị dùng theo cách gây hại cho học viên hay cho Hugo Studio. Key cũng tự ngừng khi hết thời hạn.",
+        "Hugo Studio có thể tạm ngưng hoặc thu hồi key bất cứ lúc nào, không cần báo trước, khi đối tác vi phạm Quy định này, thông tin trong đơn không đúng sự thật, hoặc thư viện bị dùng theo cách gây hại cho người dùng hay cho Hugo Studio. Key cũng tự ngừng khi hết thời hạn.",
         "Thư viện và API được cung cấp miễn phí và “nguyên trạng”, không cam kết luôn hoạt động. Hugo Studio có thể thay đổi, ngừng cung cấp, hoặc sửa Quy định này; bản hiện hành luôn đăng tại trang này.",
       ],
     },
@@ -621,7 +621,7 @@ ZH.partners = {
     },
     {
       h: "2. 如何申请",
-      p: [`发送邮件至 ${CONTACT}，主题为“Education Hugo 合作伙伴密钥”，内容包括：`],
+      p: [`发送邮件至 ${CONTACT}，主题为“Hugo Lab 合作伙伴密钥”，内容包括：`],
       list: [
         "姓名、出生日期；机构申请须写明机构名称及你的职务。",
         "项目或系统的介绍，附链接（网站、代码仓库、介绍页）或附件。",
@@ -641,7 +641,7 @@ ZH.partners = {
     {
       h: "4. 内容使用",
       list: [
-        "课程由 Education Hugo 自行编写，只能通过库或 API 展示，并须保留 Education Hugo 署名。",
+        "课程由 Hugo Lab 自行编写，只能通过库或 API 展示，并须保留 Hugo Lab 署名。",
         "不得在库之外复制、存储、导出、翻译、转售或再分发课程，也不得将其冒充为自己的作品。",
         "只能自定义开发者页面列出的界面令牌；不得修改布局、吉祥物或课程文字。",
         "学员进度保存在学员自己的浏览器中。合作伙伴自行负责其学员数据，并遵守其项目适用的法律。",

@@ -1,4 +1,4 @@
-// Xoá tài khoản Education Hugo (Chính sách quyền riêng tư mục 6–7, Luật BVDLCN 2025): xoá mọi dữ liệu gắn email,
+// Xoá tài khoản Hugo Lab (Chính sách quyền riêng tư mục 6–7, Luật BVDLCN 2025): xoá mọi dữ liệu gắn email,
 // gỡ email khỏi dữ liệu của người khác (bạn bè, tim, bình chọn), ẩn danh nhật ký admin.
 // Tài khoản đăng nhập Hugo Studio (bảng user/session) là dịch vụ riêng, không xoá ở đây.
 import {

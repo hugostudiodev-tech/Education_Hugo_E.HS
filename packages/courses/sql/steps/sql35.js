@@ -10,7 +10,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: "Chỉ mục thường tìm ra **vị trí** dòng rồi còn phải đọc bảng. Ba kỹ thuật dưới đây cắt bớt việc đó, hoặc làm chỉ mục nhỏ hơn nhiều.",
     },
     {

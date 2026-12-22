@@ -10,7 +10,7 @@ export default {
       title: "Từ \"đăng được\" tới \"quản lý được\"",
       body: `Nhịp đã có **C** (Create — đăng bài) và **R** (Read — bảng tin). Một sản phẩm thật còn cần **U** (Update — sửa lỗi chính tả) và **D** (Delete — gỡ bài lỡ đăng).
 
-Hai thao tác này nguy hiểm hơn hẳn: chúng **thay đổi dữ liệu đã có**. Nếu kiểm tra sai, bất kỳ ai cũng sửa/xoá được bài của người khác — lỗi phân quyền đứng **số 1** trong OWASP Top 10. Step này dạy cách viết U và D sao cho lỗi đó không thể xảy ra.`,
+Hai thao tác này nguy hiểm hơn hẳn: chúng **thay đổi dữ liệu đã có**. Nếu kiểm tra sai, bất kỳ ai cũng sửa/xoá được bài của người khác — lỗi phân quyền đứng **số 1** trong OWASP Top 10. Step này cùng viết U và D sao cho lỗi đó không thể xảy ra.`,
     },
     {
       section: "intro",

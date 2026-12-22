@@ -10,7 +10,7 @@ export default {
       title: "Từ \"chạy được\" sang \"bảo trì được\"",
       body: `Nhịp đã an toàn và đủ tính năng. Nhưng mã đang nằm phẳng: 12 tệp \`.php\` ở gốc, ai gõ \`/config.php\` là tải được tệp cấu hình, và mỗi liên kết viết cứng \`post.php?id=5\`.
 
-Chặng 5 đưa Nhịp từ "chạy được" sang "bảo trì được và đáng dùng". Step đầu tiên là **cấu trúc**: nơi nào để tệp gì, ai được truy cập nơi nào, và mọi yêu cầu đi vào bằng **một cửa**. Đây là bước refactor lớn nhất khoá học — chức năng không đổi, nhưng mã sạch hẳn.`,
+Chặng 5 đưa Nhịp từ "chạy được" sang "bảo trì được và đáng dùng". Step đầu tiên là **cấu trúc**: nơi nào để tệp gì, ai được truy cập nơi nào, và mọi yêu cầu đi vào bằng **một cửa**. Đây là bước refactor lớn nhất hành trình — chức năng không đổi, nhưng mã sạch hẳn.`,
     },
     {
       section: "intro",
@@ -214,7 +214,7 @@ Nhưng **không phải thứ gì cũng vào Git**. Tệp \`.gitignore\`:
       title: "Nhịp có cần Composer?",
       body: `**Composer** là trình quản lý thư viện của PHP: khai báo phụ thuộc trong \`composer.json\`, chạy \`composer install\`, và dùng **autoload** để khỏi \`require\` từng tệp.
 
-Nhịp **cố ý không dùng thư viện ngoài** — phù hợp mục tiêu học và giảm **A03 Software Supply Chain Failures** (mỗi phụ thuộc là một rủi ro bạn kế thừa). Khi dự án lớn hơn và cần, ví dụ, thư viện gửi email hay xử lý ảnh mạnh hơn GD, lúc đó mới thêm Composer.
+Nhịp **cố ý không dùng thư viện ngoài** — phù hợp mục tiêu tìm hiểu và giảm **A03 Software Supply Chain Failures** (mỗi phụ thuộc là một rủi ro bạn kế thừa). Khi dự án lớn hơn và cần, ví dụ, thư viện gửi email hay xử lý ảnh mạnh hơn GD, lúc đó mới thêm Composer.
 
 Nếu thêm: \`vendor/\` vào \`.gitignore\`, và dùng autoload PSR-4 thay cho danh sách \`require\` trong \`bootstrap.php\`. Nguyên tắc: **thêm phụ thuộc khi lợi ích rõ ràng hơn rủi ro**, không thêm cho vui.`,
     },
@@ -393,7 +393,7 @@ Thumbs.db
     { kind: "multi", q: "Những gì KHÔNG nên đưa vào Git?", o: ["config.php (mật khẩu)", "Ảnh người dùng tải lên", "config.sample.php", "vendor/"], a: [0, 1, 3], why: "config.sample.php được theo dõi để người khác biết cần điền gì." },
     { kind: "bug", q: ".htaccess sau khiến tệp tĩnh cũng bị đẩy qua PHP. Thiếu dòng nào?", lines: ["RewriteEngine On", "RewriteCond %{REQUEST_FILENAME} -f", "RewriteRule ^ index.php [L]"], a: 1, why: "Điều kiện phải là !-f (và !-d): chỉ đẩy qua PHP khi KHÔNG phải tệp/thư mục thật." },
     { q: "route_param('id') lấy giá trị từ đâu?", o: ["$_GET['id']", "$_POST['id']", "Phần {id} trong đường dẫn khớp bởi router", "Cookie"], a: 2, why: "Router bắt {id} thành nhóm (?<id>...) rồi lưu vào route_params." },
-    { q: "Vì sao Nhịp cố ý không dùng thư viện Composer?", o: ["Composer tốn tiền", "Giảm rủi ro chuỗi cung ứng (A03) và phù hợp mục tiêu học; thêm khi lợi ích rõ", "PHP không hỗ trợ", "Để chạy nhanh hơn"], a: 1, why: "Mỗi phụ thuộc là rủi ro kế thừa; chỉ thêm khi cần thật." },
+    { q: "Vì sao Nhịp cố ý không dùng thư viện Composer?", o: ["Composer tốn tiền", "Giảm rủi ro chuỗi cung ứng (A03) và phù hợp mục tiêu tìm hiểu; thêm khi lợi ích rõ", "PHP không hỗ trợ", "Để chạy nhanh hơn"], a: 1, why: "Mỗi phụ thuộc là rủi ro kế thừa; chỉ thêm khi cần thật." },
     { kind: "blank", q: "Điền hàm dựng đường dẫn tới tài nguyên tĩnh trong public/.", code: '<link rel="stylesheet" href="<?= ______(\'css/style.css\') ?>">', a: "asset", why: "asset() thêm base_path cho tệp tĩnh; url() cho các tuyến." },
     { q: "Cùng đường dẫn /post/5, GET và POST khác nhau thế nào trong Nhịp?", o: ["Không khác", "GET xem bài, POST thêm câu trả lời", "GET nhanh hơn", "POST xoá bài"], a: 1, why: "Bảng tuyến phân biệt theo phương thức: hai tuyến cùng mẫu, khác việc." },
   ],

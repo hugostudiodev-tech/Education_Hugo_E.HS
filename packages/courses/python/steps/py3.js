@@ -8,7 +8,7 @@ export default {
   slides: [
     {
       section: "intro",
-      title: "Step này dạy gì",
+      title: "Trong step này có gì",
       body: `- Bốn kiểu dữ liệu cơ bản: **int**, **float**, **str**, **bool**.
 - Xem kiểu của một giá trị bằng **type()**.
 - **Đổi kiểu**: int(), float(), str().

@@ -152,20 +152,20 @@
     --accent:              211 100% 62%;
     --accent-foreground:   0 0% 100%;
 
-    --background:          240 18% 7%;
+    --background:          252 78% 9%;
     --foreground:          240 15% 95%;
 
-    --card:                240 18% 10%;
+    --card:                251 63% 19%;
     --card-foreground:     240 15% 95%;
 
     --popover:             240 18% 11%;
     --popover-foreground:  240 15% 94%;
 
-    --muted:               240 15% 14%;
+    --muted:               252 58% 26%;
     --muted-foreground:    240 8% 62%;
 
     /* Borders */
-    --border:              240 12% 22%;
+    --border:              252 45% 34%;
     --input:               240 12% 18%;
     --ring:                224 84% 64%;
 

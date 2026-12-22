@@ -52,12 +52,12 @@ function applyOgImage(html, img) {
       .replace('href="/favicon/favicon.svg"', 'href="/edu/buddy-learn.svg"')
       .replace('href="/favicon/apple-touch-icon.png"', 'href="/edu/apple-touch-icon.png"')
       .replace('href="/manifest.webmanifest"', 'href="/edu.webmanifest"')
-      .replace(/<meta name="theme-color" content="#ffffff"/, '<meta name="theme-color" content="#29cdff"')
+      .replace(/<meta name="theme-color" content="#ffffff"/, '<meta name="theme-color" content="#0c0528"')
       // Khối JSON-LD của Hugo Studio (danh tính www) không thuộc trang này.
       .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
     for (const [attr, name, value] of [
       ["property", "og:title", seo.title], ["property", "og:description", seo.description],
-      ["property", "og:url", url], ["property", "og:site_name", "Education Hugo"],
+      ["property", "og:url", url], ["property", "og:site_name", "Hugo Lab"],
       ["property", "og:locale", OG_LOCALE[code]], ["property", "og:image:alt", seo.imageAlt],
       ["name", "twitter:title", seo.title], ["name", "twitter:description", seo.description],
       ["name", "twitter:image:alt", seo.imageAlt],
@@ -67,7 +67,7 @@ function applyOgImage(html, img) {
     html = applyOgImage(html, image);
     const provider = { "@type": "Organization", name: "Hugo Studio", url: ORIGIN };
     const schema = [
-      { "@context": "https://schema.org", "@type": "WebSite", name: "Education Hugo", url: eduUrl("vi"), inLanguage: EDU_LANGS.map((l) => l.code), publisher: provider },
+      { "@context": "https://schema.org", "@type": "WebSite", name: "Hugo Lab", url: eduUrl("vi"), inLanguage: EDU_LANGS.map((l) => l.code), publisher: provider },
       {
         "@context": "https://schema.org", "@type": "Course", "@id": `${url}#course`,
         name: seo.h1, description: seo.description, url, image: image.url, inLanguage: "vi",
@@ -78,7 +78,7 @@ function applyOgImage(html, img) {
         syllabusSections: stages.map((stage) => ({ "@type": "Syllabus", name: stage.title, description: stage.learn.join("; ") })),
       },
       // Trang chủ liệt kê mọi khoá (mỗi khoá có trang riêng /courses/:id).
-      { "@context": "https://schema.org", "@type": "ItemList", name: "Education Hugo courses", itemListElement: CATALOG.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${EDU_ORIGIN}/courses/${c.id}`, name: c.title[code] || c.title.vi })) },
+      { "@context": "https://schema.org", "@type": "ItemList", name: "Hugo Lab courses", itemListElement: CATALOG.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${EDU_ORIGIN}/courses/${c.id}`, name: c.title[code] || c.title.vi })) },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: seo.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ];
     html = html.replace("</head>", `${schema.map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join("\n")}\n</head>`);
@@ -113,11 +113,11 @@ function applyOgImage(html, img) {
       .replace('href="/favicon/favicon.svg"', 'href="/edu/buddy-learn.svg"')
       .replace('href="/favicon/apple-touch-icon.png"', 'href="/edu/apple-touch-icon.png"')
       .replace('href="/manifest.webmanifest"', 'href="/edu.webmanifest"')
-      .replace(/<meta name="theme-color" content="#ffffff"/, '<meta name="theme-color" content="#29cdff"')
+      .replace(/<meta name="theme-color" content="#ffffff"/, '<meta name="theme-color" content="#0c0528"')
       .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
     for (const [attr, name, value] of [
       ["property", "og:title", title], ["property", "og:description", description], ["property", "og:url", url],
-      ["property", "og:site_name", "Education Hugo"], ["property", "og:locale", OG_LOCALE.vi], ["property", "og:image:alt", course.title.vi],
+      ["property", "og:site_name", "Hugo Lab"], ["property", "og:locale", OG_LOCALE.vi], ["property", "og:image:alt", course.title.vi],
       ["name", "twitter:title", title], ["name", "twitter:description", description], ["name", "twitter:image:alt", course.title.vi],
     ]) {
       html = html.replace(new RegExp(`<meta ${attr}="${name}" content="[\\s\\S]*?" />`), `<meta ${attr}="${name}" content="${escAttr(value)}" />`);
@@ -135,7 +135,7 @@ function applyOgImage(html, img) {
         syllabusSections: course.stages.map((s) => ({ "@type": "Syllabus", name: s.title, description: (s.intro?.learn || []).join("; "), timeRequired: `PT${s.to - s.from}H` })),
       },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Education Hugo", item: `${EDU_ORIGIN}/` },
+        { "@type": "ListItem", position: 1, name: "Hugo Lab", item: `${EDU_ORIGIN}/` },
         { "@type": "ListItem", position: 2, name: copy.courses.title, item: `${EDU_ORIGIN}/learn` },
         { "@type": "ListItem", position: 3, name: course.title.vi, item: url },
       ] },
@@ -143,7 +143,7 @@ function applyOgImage(html, img) {
     html = html.replace("</head>", `${schema.map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join("\n")}\n</head>`);
     const body =
       `<div id="seo-static" style="max-width:52rem;margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 1.25rem;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',system-ui,sans-serif;line-height:1.6">` +
-      `<p><a href="${EDU_ORIGIN}/">Education Hugo</a> › ${escAttr(course.title.vi)}</p>` +
+      `<p><a href="${EDU_ORIGIN}/">Hugo Lab</a> › ${escAttr(course.title.vi)}</p>` +
       `<h1>${escAttr(course.title.vi)}</h1><p>${escAttr(description)}</p>` +
       `<p>${course.outline.length} step · ${course.stages.length} chặng · ≈${course.hours} giờ · miễn phí</p>` +
       course.stages.map((s) => `<h2>${escAttr(s.title)}</h2>` + (s.intro?.tagline ? `<p>${escAttr(s.intro.tagline)}</p>` : "") +

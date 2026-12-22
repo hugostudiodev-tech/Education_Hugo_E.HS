@@ -2,6 +2,7 @@ import { useState } from "react";
 import { asset } from "../../../config/partner";
 import { playEduSound } from "../../../education/eduSound";
 import { useEduText } from "../../../education/eduText";
+import { MeteorGuess } from "./LessonGames";
 import "./sqlPlayground.css";
 
 /**
@@ -21,7 +22,7 @@ let seq = 0;
 const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const write = (key, value) => { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* riêng tư */ } };
 
-function runPython(code, stdin, timeout, quiet = false) {
+export function runPython(code, stdin, timeout, quiet = false) {
   worker ||= new Worker(asset("/edu/py/worker.js"));
   const id = ++seq;
   return new Promise((resolve) => {
@@ -43,7 +44,7 @@ function runPython(code, stdin, timeout, quiet = false) {
 
 const norm = (text = "") => text.split("\n").map((line) => line.trimEnd()).join("\n").trim();
 
-export default function PyPlayground({ id = "", code = "", stdin = "", solution, hints = [] }) {
+export default function PyPlayground({ id = "", code = "", stdin = "", solution, hints = [], guess, onScore }) {
   const { t } = useEduText();
   const draftKey = id ? `${DRAFT}${id}` : null;
   const [text, setText] = useState(() => (draftKey && read(draftKey)) || code);
@@ -70,6 +71,7 @@ export default function PyPlayground({ id = "", code = "", stdin = "", solution,
       const want = await runPython(solution, stdin, 3000, true);
       if (!mine.error && !mine.timeout && norm(mine.out) === norm(want.out)) {
         setSolved(true);
+        onScore?.(true, "solve");
         if (draftKey) write(`${draftKey}.ok`, "1");
         playEduSound("success");
       } else {
@@ -107,6 +109,7 @@ export default function PyPlayground({ id = "", code = "", stdin = "", solution,
           <textarea value={input} rows={Math.max(1, input.split("\n").length)} spellCheck={false} onChange={(event) => setInput(event.target.value)} />
         </label>
       )}
+      {guess && onScore && !out && <MeteorGuess options={guess} seed={id} onScore={onScore} />}
       <div className="sql-play-bar">
         <button type="button" className="edu-btn" disabled={busy} onClick={run}>{busy ? t(warm ? "pyPlay.running" : "pyPlay.loading") : t(solution ? "pyPlay.grade" : "pyPlay.run")}</button>
         <button type="button" className="edu-btn edu-btn--ghost" onClick={reset}>{t("pyPlay.reset")}</button>

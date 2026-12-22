@@ -26,7 +26,7 @@ export function installApiAuthInterceptor() {
       if (res.status === 401 && new URL(url, window.location.origin).pathname === "/api/me") clearMemberSession();
       return res;
     } catch (error) {
-      noteServer(false, 0);
+      if (error?.name !== "AbortError") noteServer(false, 0); // tự huỷ khi rời trang không phải máy chủ hỏng
       throw error;
     }
   };

@@ -14,7 +14,7 @@ const visibleAd = { byAdmin: true, parentKey: null, removed: null, audience: { $
 const view = (me) => ({ title: 1, mascot: 1, text: 1, likeCount: 1, createdAt: 1, likes: { $elemMatch: { $eq: me } } });
 const present = (posts, me) => posts.map((post) => ({
   key: String(post._id),
-  author: { name: 'Education Hugo', mascot: post.mascot || 'cast-1', admin: true },
+  author: { name: 'Hugo Lab', mascot: post.mascot || 'cast-1', admin: true },
   title: post.title || undefined,
   text: post.text,
   likeCount: post.likeCount,

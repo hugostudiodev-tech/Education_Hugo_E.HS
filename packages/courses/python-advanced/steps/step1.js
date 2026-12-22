@@ -46,12 +46,12 @@ function makeAdmissionStep() {
       {
         section: "intro",
         title: "Chào mừng tới Python nâng cao",
-        body: `Khoá học gồm **40 bài, 8 chặng**. Dự án xuyên suốt là **LabLog**: nhập CSV giả lập → kiểm tra dữ liệu → lưu SQLite → mở API → phân tích → xuất báo cáo có giới hạn kết luận.\n\nDành cho người đã học Python cơ bản. Bài này gồm giới thiệu dự án và bài kiểm tra đầu vào **30 câu**, chấm trên 100%. Cần đạt **từ 60% (18/30 câu)**; được thi lại không giới hạn.`,
+        body: `Hành trình gồm **40 bài, 8 chặng**. Dự án xuyên suốt là **LabLog**: nhập CSV giả lập → kiểm tra dữ liệu → lưu SQLite → mở API → phân tích → xuất báo cáo có giới hạn kết luận.\n\nDành cho người đã quen Python cơ bản. Bài này gồm giới thiệu dự án và bài kiểm tra đầu vào **30 câu**, chấm trên 100%. Cần đạt **từ 60% (18/30 câu)**; được thi lại không giới hạn.`,
       },
       {
         section: "visual",
         title: "Sản phẩm cần hoàn thành",
-        body: `Cuối khoá, bạn bàn giao một dự án chạy được trên máy cá nhân:\n\n1. CSV mẫu giả lập có từ điển dữ liệu.\n2. SQLite có schema, ràng buộc và truy vấn.\n3. API có kiểm tra đầu vào, phân trang và test.\n4. Báo cáo tái lập được, trích dẫn nguồn và nêu giới hạn.\n\nPyPlayground chạy ví dụ Python nhỏ. FastAPI và database tệp sẽ chạy trên máy tính theo hướng dẫn của từng bài, không chạy trong ô trình duyệt.`,
+        body: `Cuối hành trình, bạn bàn giao một dự án chạy được trên máy cá nhân:\n\n1. CSV mẫu giả lập có từ điển dữ liệu.\n2. SQLite có schema, ràng buộc và truy vấn.\n3. API có kiểm tra đầu vào, phân trang và test.\n4. Báo cáo tái lập được, trích dẫn nguồn và nêu giới hạn.\n\nPyPlayground chạy ví dụ Python nhỏ. FastAPI và database tệp sẽ chạy trên máy tính theo hướng dẫn của từng bài, không chạy trong ô trình duyệt.`,
         py: {
           code: "observations = [\n    {'code': 'S01', 'focus': 8},\n    {'code': 'S02', 'focus': 6},\n    {'code': 'S03', 'focus': 9},\n]\nmean_focus = sum(row['focus'] for row in observations) / len(observations)\nprint(f'{len(observations)} dòng giả lập; điểm tập trung trung bình = {mean_focus:.1f}')",
         },
@@ -64,7 +64,7 @@ function makeAdmissionStep() {
       {
         section: "ideate",
         title: "Cách làm bài kiểm tra",
-        body: `Bài kiểm tra lấy kiến thức Python cơ bản: kiểu dữ liệu, điều kiện, vòng lặp, list/dict, hàm, lỗi, tệp CSV và class.\n\n- 30 câu, mỗi câu có trọng số bằng nhau; điểm hiển thị theo phần trăm.\n- Đạt khi điểm từ 60% trở lên; với 30 câu là **ít nhất 18 câu đúng**.\n- Thi lại không giới hạn. Kết quả được lưu vào tài khoản để mở bài 2.\n- Cần đăng nhập để lưu kết quả và bảo vệ thứ tự bài học.`,
+        body: `Bài kiểm tra lấy kiến thức Python cơ bản: kiểu dữ liệu, điều kiện, vòng lặp, list/dict, hàm, lỗi, tệp CSV và class.\n\n- 30 câu, mỗi câu có trọng số bằng nhau; điểm hiển thị theo phần trăm.\n- Đạt khi điểm từ 60% trở lên; với 30 câu là **ít nhất 18 câu đúng**.\n- Thi lại không giới hạn. Kết quả được lưu vào tài khoản để mở bài 2.\n- Cần đăng nhập để lưu kết quả và bảo vệ thứ tự bài chia sẻ.`,
       },
       {
         section: "core",

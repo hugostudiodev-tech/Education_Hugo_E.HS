@@ -73,8 +73,8 @@ Tệp \`htdocs/nhip/hello.php\` có địa chỉ \`http://localhost/nhip/hello.p
     },
     {
       section: "research",
-      title: "Vì sao học trên localhost trước",
-      body: `Các khoá nhập môn lớn như CS50 (Harvard) đều cho người học chạy máy chủ **ngay trên máy mình** trước khi đưa lên Internet. Lý do:
+      title: "Vì sao thử trên localhost trước",
+      body: `Các khoá nhập môn lớn như CS50 (Harvard) đều cho người mới chạy máy chủ **ngay trên máy mình** trước khi đưa lên Internet. Lý do:
 
 - **Vòng phản hồi ngắn**: sửa tệp, tải lại trang, thấy kết quả trong một giây.
 - **An toàn**: lỗi của bạn không lộ ra ngoài, không ai tấn công được máy chủ thử nghiệm.
@@ -105,7 +105,7 @@ Quy tắc của chặng: **mọi thứ người dùng gửi lên đều được
       section: "ideate",
       title: "Chọn bản XAMPP nào",
       body: `- **Windows**: tải bản mới nhất trên trang Apache Friends (năm 2026 là 8.5.x, 8.4.x, 8.3.x — số đầu là phiên bản PHP). Chọn bản **8.4** nếu không có yêu cầu gì khác: đủ mới, đã ổn định.
-- **macOS**: Apache Friends đã ngừng ra bản mới cho macOS; bản cuối là **8.2.4** (PHP 8.2), tải ở mục *More Downloads → XAMPP Mac OS X* trên SourceForge. Mọi bài trong khoá này chạy được trên PHP 8.2.
+- **macOS**: Apache Friends đã ngừng ra bản mới cho macOS; bản cuối là **8.2.4** (PHP 8.2), tải ở mục *More Downloads → XAMPP Mac OS X* trên SourceForge. Mọi bài ở đây chạy được trên PHP 8.2.
 - **Linux**: dùng gói của bản phân phối (\`apache2\`, \`php\`, \`mariadb-server\`, \`phpmyadmin\`).
 
 Thay thế tương đương: **MAMP** (macOS/Windows), **Laragon** (Windows). Tên thư mục gốc có thể khác (\`htdocs\` hoặc \`www\`) nhưng mọi thứ còn lại giống hệt.`,
@@ -216,7 +216,7 @@ Nếu bạn thấy nguyên mã PHP hiện trên trang, nghĩa là bạn đang m�
     {
       section: "core",
       title: "Tài khoản root không mật khẩu",
-      body: `XAMPP cài sẵn tài khoản MySQL **\`root\` với mật khẩu rỗng**, và phpMyAdmin tự đăng nhập bằng nó. Trên máy cá nhân, chỉ bạn truy cập được, điều này chấp nhận được để học.
+      body: `XAMPP cài sẵn tài khoản MySQL **\`root\` với mật khẩu rỗng**, và phpMyAdmin tự đăng nhập bằng nó. Trên máy cá nhân, chỉ bạn truy cập được, điều này chấp nhận được để thử.
 
 Ghi nhớ ba điều cho các chặng sau:
 
@@ -287,7 +287,7 @@ $time = date('H:i, d/m/Y');
       body: `1. Chép cả thư mục \`nhip/\` của chặng 1 vào \`htdocs/\` (giữ \`hello.php\` vừa tạo).
 2. Mở \`http://localhost/nhip/\` — Apache tự chọn \`index.html\`.
 3. Đăng thử một bài: bản mẫu chặng 1 vẫn chạy, vì HTML/CSS/JS chạy được trên mọi máy chủ web.
-4. Mở *DevTools → Network*, tải lại trang: mỗi tệp (\`style.css\`, \`app.js\`) là một yêu cầu HTTP có mã **200**. Đây là cùng một luồng bạn học ở step 2, giờ do Apache trên máy bạn trả lời.`,
+4. Mở *DevTools → Network*, tải lại trang: mỗi tệp (\`style.css\`, \`app.js\`) là một yêu cầu HTTP có mã **200**. Đây là cùng một luồng bạn gặp ở step 2, giờ do Apache trên máy bạn trả lời.`,
     },
     {
       section: "apply",

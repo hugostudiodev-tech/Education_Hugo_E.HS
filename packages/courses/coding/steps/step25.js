@@ -30,7 +30,7 @@ Viết tài liệu cũng là một **phép thử thiết kế**: nếu một tí
       visual: "diataxis",
       body: `Khung **Diátaxis** chia tài liệu theo nhu cầu người đọc:
 
-- **Tutorial** — *học*: dắt tay người mới làm xong một việc đầu tiên. ("Cài Nhịp và đăng bài đầu tiên.")
+- **Tutorial** — *làm quen*: dắt tay người mới làm xong một việc đầu tiên. ("Cài Nhịp và đăng bài đầu tiên.")
 - **How-to** — *làm*: các bước giải quyết một việc cụ thể. (\`DEPLOY.md\`)
 - **Reference** — *tra cứu*: mô tả chính xác, khô khan. (Danh sách tuyến, lược đồ CSDL.)
 - **Explanation** — *hiểu*: vì sao thiết kế thế này. (\`SECURITY.md\`, các slide "research".)
@@ -56,7 +56,7 @@ Lỗi phổ biến: trộn lẫn — nhét lý thuyết vào hướng dẫn cài
     {
       section: "research",
       title: "Chuẩn viết tài liệu",
-      body: `**Diátaxis** (Procida) là khung tổ chức tài liệu kỹ thuật được nhiều dự án lớn (Django, Gatsby…) áp dụng: tách bốn loại theo trục *học/làm* và *thực hành/lý thuyết*.
+      body: `**Diátaxis** (Procida) là khung tổ chức tài liệu kỹ thuật được nhiều dự án lớn (Django, Gatsby…) áp dụng: tách bốn loại theo trục *làm quen/làm việc* và *thực hành/lý thuyết*.
 
 **Markdown** (Gruber, 2004) là ngôn ngữ đánh dấu nhẹ, chuẩn hoá thành **CommonMark**; GitHub dùng biến thể **GitHub Flavored Markdown** (thêm bảng, checklist, khối mã có tô màu). Nó là định dạng tài liệu mặc định của mọi kho mã.
 
@@ -174,7 +174,7 @@ Mẹo: coi tài liệu là **một phần của việc "xong"**. Một tính nă
       body: "Viết `README.md` ở gốc dự án. Đây là bản của Nhịp — bạn điều chỉnh theo những gì mình đã làm.",
       code: { file: "nhip/README.md", lang: "md", content: `# Nhịp
 
-> Mạng xã hội chia sẻ bài viết ngắn — dự án học tập của khoá **Coding** (Hugo Studio).
+> Mạng xã hội chia sẻ bài viết ngắn — dự án của hành trình **Coding** (Hugo Studio).
 
 Nhịp cho phép đăng ký, đăng bài, trả lời lồng nhau, thả tim, theo dõi, gắn hashtag,
 nhắc tên và nhận thông báo. Xây bằng **PHP thuần + MySQL**, không thư viện ngoài.
