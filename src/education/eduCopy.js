@@ -462,7 +462,7 @@ export const EDU_COPY = {
     },
     map: {
       robot: "CRUD robot waiting", owl: "Security owl waiting", 
-      youLearn: "You'll learn", challenge: "Challenge", grade: "Current grade:", stageSteps: "Stage {n} · {done}/{total} steps",
+      youLearn: "What we'll explore", challenge: "Challenge", grade: "Current grade:", stageSteps: "Stage {n} · {done}/{total} steps",
       stageAbout: "What stage {n} covers", percent: "{p}% complete", soon: "Coming soon", start: "Start", review: "Review", xp: "+{n} XP",
       done: " — done", locked: " — locked", finishDone: "Project complete", finishGoal: "Finish line: project complete", exclusive: "Made by Hugo Studio",
     },
@@ -796,7 +796,7 @@ export const EDU_COPY = {
     },
     map: {
       robot: "CRUD 机器人在等你", owl: "安全守门猫头鹰在等你", 
-      youLearn: "你将学到", challenge: "挑战", grade: "当前评级：", stageSteps: "第 {n} 阶段 · {done}/{total} 个 step",
+      youLearn: "一起探索", challenge: "挑战", grade: "当前评级：", stageSteps: "第 {n} 阶段 · {done}/{total} 个 step",
       stageAbout: "第 {n} 阶段学什么", percent: "完成 {p}%", soon: "即将上线", start: "开始", review: "复习", xp: "+{n} XP",
       done: "——已完成", locked: "——未解锁", finishDone: "项目完成", finishGoal: "终点：完成项目", exclusive: "Hugo Studio 出品",
     },

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { asset } from "../../../config/partner";
 import { BookOpen, Check, Code2, Database, Flag, GraduationCap, Lightbulb, Lock, NotebookPen, PenLine, Rocket, ShieldCheck, Sparkles, Star, Users, X } from "lucide-react";
@@ -75,41 +76,28 @@ function Walker({ landed }) {
   return <span className="cmap-hero" aria-hidden="true"><HeroLive id={hero.active} item={hero.wear[hero.active]} live={live} /></span>;
 }
 
-/** Bảng chi tiết chặng — mở từ nút tròn "!". */
+/** Bảng chi tiết chặng — mở từ nút tròn "!". Gắn thẳng vào .edu để nằm trên thanh menu và rương quà. */
 function StageSheet({ unit, assessment, onClose }) {
   const { t } = useEduText();
-  // Đóng = chạy hoạt cảnh trượt xuống (CSS .is-closing) rồi mới gỡ bảng.
-  const [closing, setClosing] = useState(false);
-  const close = useCallback(() => setClosing(true), []);
   useEffect(() => {
-    if (!closing) return undefined;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(onClose, reduce ? 0 : 220);
-    return () => window.clearTimeout(timer);
-  }, [closing, onClose]);
-  useEffect(() => {
-    const onKey = (event) => event.key === "Escape" && close();
+    const onKey = (event) => event.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [close]);
-  const step = (i) => ({ style: { "--i": i } });
-
-  return (
-    <div className={`cmap-sheet-backdrop${closing ? " is-closing" : ""}`} role="presentation" onClick={close}>
-      <div className={`cmap-sheet cmap-tone-${toneOf(unit)}`} role="dialog" aria-modal="true" aria-labelledby="cmap-sheet-title" onClick={(event) => event.stopPropagation()}>
-        <button type="button" className="cmap-sheet-close" onClick={close} aria-label={t("common.close")}><X aria-hidden="true" /></button>
-        <small {...step(0)}>{t("common.stage", { n: unit.phaseNumber })} · {unit.rangeText}</small>
-        <h2 id="cmap-sheet-title" {...step(1)}>{unit.title.replace(/^CODE \d+ · /, "")}</h2>
-        <p className="cmap-sheet-tagline" {...step(2)}>{unit.intro?.tagline}</p>
-        <h3 {...step(3)}>{t("map.youLearn")}</h3>
-        <ul {...step(3)}>{(unit.intro?.learn || []).map((item, i) => <li key={item} {...step(i)}>{item}</li>)}</ul>
-        {unit.intro?.challenge && (<><h3 {...step(5)}>{t("map.challenge")}</h3><p {...step(6)}>{unit.intro.challenge}</p></>)}
-        {unit.intro?.promise && <p className="cmap-sheet-promise" {...step(7)}>{unit.intro.promise}</p>}
-        {assessment.breakdown.attempts > 0 && (
-          <p className="cmap-sheet-grade" {...step(8)}>{t("map.grade")} <b>{assessment.score}/100 · {assessment.gradeLabel}</b></p>
-        )}
+  }, [onClose]);
+  const { tagline, learn = [], challenge, promise } = unit.intro || {};
+  return createPortal(
+    <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="stage-title" onClick={onClose}>
+      <div className="sheet-in stage-sheet" onClick={(event) => event.stopPropagation()}>
+        <small>{t("common.stage", { n: unit.phaseNumber })} · {unit.rangeText}</small>
+        <h2 id="stage-title">{unit.title.replace(/^CODE \d+ · /, "")}</h2>
+        {tagline && <p>{tagline}</p>}
+        <ul aria-label={t("map.youLearn")}>{learn.map((item, i) => <li key={item} style={{ "--i": i }}><Art name="star" />{item}</li>)}</ul>
+        {challenge && <p className="stage-note"><Art name="bug" /><span><b>{t("map.challenge")}</b>{challenge}</span></p>}
+        {promise && <p className="stage-note is-gold"><Art name="chest-shut" /><span>{promise}</span></p>}
+        {assessment.breakdown.attempts > 0 && <small>{t("map.grade")} <b>{assessment.score}/100</b></small>}
+        <button type="button" className="edu-btn" onClick={onClose}>{t("common.close")}</button>
       </div>
-    </div>
+    </div>, document.querySelector(".edu") || document.body,
   );
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
@@ -72,7 +72,8 @@ export function SkyRail({ box, at, trip, onArrive }) {
   const live = useRef(null);
   const arrive = useRef(onArrive);
   arrive.current = onArrive;
-  useLayoutEffect(() => {
+  // Không dùng useLayoutEffect: lúc đó ref của khung cha chưa gắn, mở app với tiến độ đã lưu là mất ống và mất nhân vật.
+  useEffect(() => {
     const map = box.current;
     if (!map) return undefined;
     const measure = () => {
