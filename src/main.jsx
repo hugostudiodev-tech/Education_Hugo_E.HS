@@ -11,7 +11,7 @@ import { installApiAuthInterceptor } from "./services/api/core/authInterceptor";
 import { liquidPress } from "./lib/liquidGlass/LiquidPressEngine";
 import { queryClient } from "./lib/queryClient";
 import { isStandalone, subscribeDisplayMode } from "./config/platform";
-import ErrorBoundary, { tryChunkReload } from "./components/ErrorBoundary";
+import ErrorBoundary from "./components/ErrorBoundary";
 import StatusScreen from "./components/system/StatusScreen";
 import ServerStatusBanner from "./components/system/ServerStatusBanner";
 import PWAUpdatePrompt from "./components/ui/PWAUpdatePrompt";
@@ -30,13 +30,6 @@ const syncStandaloneMode = () => {
 };
 syncStandaloneMode();
 subscribeDisplayMode(syncStandaloneMode);
-
-// Bản mới vừa deploy: file JS cũ đã bị thay → tải lại sang bản mới thay vì báo lỗi.
-// (Tên sự kiện đúng của Vite là "vite:preloadError" — tên cũ "vite:preload-error" không bao giờ chạy.)
-window.addEventListener("vite:preloadError", (event) => {
-  event.preventDefault();
-  tryChunkReload();
-});
 
 // Phông biểu tượng tải xong mới hiện icon, để không lộ tên tiếng Anh của chúng (cosmos.css).
 window.addEventListener("load", () => document.fonts?.load('24px "Material Symbols Outlined"').finally(() => document.documentElement.classList.add("icons-ready")));

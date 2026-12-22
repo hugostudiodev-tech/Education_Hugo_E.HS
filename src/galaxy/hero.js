@@ -10,14 +10,20 @@ function stage(canvas) {
   return { gl, scene, eye };
 }
 
+// Mở WebGL và dịch shader là phần nặng nhất khi đổi trang: giữ lại một sân khấu vừa dùng (cả nhân vật) để trang sau lấy ra vẽ ngay.
+let spare = null;
+const strike = (s) => { s.scene.traverse((o) => o.geometry?.dispose()); s.gl.dispose(); s.gl.forceContextLoss(); };
+
 /** Returns { act(pose, ms), hop, knock, wear, stop }. `act` with ms falls back to the resting pose afterwards. */
-export function liveHero(canvas, { id, item, still = false, turn = 0 }) {
-  const { gl, scene, eye } = stage(canvas), m = buildMascot(id), started = performance.now(); let rest = { gesture: "rest", mood: "happy" }, now = rest, until = 0, raf = 0, last = started, seen = true, face = turn, dead = false;
-  dress(m, item); scene.add(m);
+export function liveHero(host, { id, item, still = false, turn = 0, onReady }) {
+  const set = spare && !spare.gl.getContext().isContextLost() ? spare : stage(document.createElement("canvas")); spare = null;
+  if (set.id !== id) { set.m?.removeFromParent(); set.m?.traverse((o) => o.geometry?.dispose()); set.m = buildMascot(id); set.id = id; set.scene.add(set.m); }
+  const { gl, scene, eye, m } = set, canvas = gl.domElement, started = performance.now(); let rest = { gesture: "rest", mood: "happy" }, now = rest, until = 0, raf = 0, last = started, seen = true, face = turn, dead = false;
+  dress(m, item); host.append(canvas);
   const size = () => { const w = canvas.clientWidth || 120, h = canvas.clientHeight || 120; gl.setSize(w, h, false); eye.aspect = w / h; eye.updateProjectionMatrix(); };
   const draw = (at) => {
     raf = 0; if (dead) return; const t = (at - started) / 1000, dt = Math.min(0.033, (at - last) / 1000 || 0.016); last = at; if (until && at > until) { now = rest; until = 0; }
-    const goal = now.turn ?? (now.walk ? 0.75 : turn); face += (goal - face) * (1 - Math.exp(-9 * dt)); m.rotation.y = face; perform(m, t, dt, now); gl.render(scene, eye);
+    const goal = now.turn ?? (now.walk ? 0.75 : turn); face += (goal - face) * (1 - Math.exp(-9 * dt)); m.rotation.y = face; perform(m, t, dt, now); gl.render(scene, eye); if (onReady) { onReady(); onReady = null; }
     if (!still && seen && !document.hidden) raf = requestAnimationFrame(draw);
   };
   const go = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(draw); } };
@@ -27,7 +33,7 @@ export function liveHero(canvas, { id, item, still = false, turn = 0 }) {
   return {
     act(pose, ms) { now = { ...rest, ...pose }; if (ms) until = performance.now() + ms; else { rest = now; until = 0; } go(); },
     hop: (h) => { if (!still) jump(m, h); go(); }, knock: (v) => { kick(m, v); go(); }, wear(x) { dress(m, x); go(); },
-    stop() { dead = true; cancelAnimationFrame(raf); watch.disconnect(); fit.disconnect(); document.removeEventListener("visibilitychange", wakeUp); scene.traverse((o) => o.geometry?.dispose()); gl.dispose(); gl.forceContextLoss(); },
+    stop() { dead = true; cancelAnimationFrame(raf); watch.disconnect(); fit.disconnect(); document.removeEventListener("visibilitychange", wakeUp); canvas.remove(); if (spare) strike(set); else spare = set; },
   };
 }
 

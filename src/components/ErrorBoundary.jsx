@@ -3,27 +3,19 @@ import { reportIncident } from '../lib/incident';
 import StatusScreen from './system/StatusScreen';
 
 const CHUNK_ERROR_PATTERN = /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|unable to preload css|loading (css )?chunk|is not a valid javascript mime type|expected a javascript.*module script/i;
-const RELOAD_FLAG = 'chunk_reload_attempted';
-// componentDidMount can't clear the guard: the boundary mounts (Suspense
-// fallback) before the lazy chunk fails, so a cleared flag meant reload loops.
-const RELOAD_COOLDOWN_MS = 60_000;
-const HARD_RESET_FLAG = 'chunk_hard_reset_attempted';
+const RELOAD_FLAG = 'chunk_reload';
+const RELOAD_WINDOW_MS = 60_000;
 
-/**
- * Tải lại thường không cứu được khi chính service worker hay bộ nhớ đệm giữ
- * index.html cũ: trang tải lại vẫn trỏ vào file JS đã bị thay sau deploy, và
- * Safari báo "Importing a module script failed" lần nữa. Lần thứ hai thì gỡ
- * service worker, xoá cache rồi mới tải lại — một lần mỗi phiên.
- */
+const dropCaches = async () => {
+  try { await Promise.all((await window.caches?.keys?.() || []).map((key) => window.caches.delete(key))); } catch { /* ignore */ }
+};
+/** Gỡ cả service worker rồi tải lại: đường cuối khi xoá bộ nhớ đệm vẫn chưa ra bản mới. */
 async function hardResetAndReload() {
   try {
     const registrations = await navigator.serviceWorker?.getRegistrations?.() || [];
     await Promise.all(registrations.map((registration) => registration.unregister()));
   } catch { /* ignore */ }
-  try {
-    const keys = await window.caches?.keys?.() || [];
-    await Promise.all(keys.map((key) => window.caches.delete(key)));
-  } catch { /* ignore */ }
+  await dropCaches();
   window.location.reload();
 }
 
@@ -31,20 +23,18 @@ export function isChunkLoadError(error) {
   return CHUNK_ERROR_PATTERN.test(error?.message || '');
 }
 
-/** Tải lại sang bản mới: lần 1 tải lại thường, lần 2 xoá service worker + cache. Hết lượt → false. */
+/**
+ * Tải lại sang bản mới. Service worker giữ index.html cũ (trỏ vào file JS đã bị thay sau deploy), nên phải xoá bộ nhớ đệm
+ * TRƯỚC khi tải lại. Đếm theo 60 giây chứ không theo phiên: app cài trên máy mở cả ngày qua nhiều lần deploy vẫn tự cứu được.
+ * Hai lượt trong 60 giây mà chưa xong → false.
+ */
 export function tryChunkReload() {
-  let last = 0;
-  try { last = Number(sessionStorage.getItem(RELOAD_FLAG) || 0); } catch { /* ignore */ }
-  if (Date.now() - last > RELOAD_COOLDOWN_MS) {
-    try { sessionStorage.setItem(RELOAD_FLAG, String(Date.now())); } catch { /* ignore */ }
-    window.location.reload();
-    return true;
-  }
-  let hardResetDone = true;
-  try { hardResetDone = sessionStorage.getItem(HARD_RESET_FLAG) === '1'; } catch { /* ignore */ }
-  if (hardResetDone) return false;
-  try { sessionStorage.setItem(HARD_RESET_FLAG, '1'); } catch { /* ignore */ }
-  hardResetAndReload();
+  let last = {};
+  try { last = JSON.parse(sessionStorage.getItem(RELOAD_FLAG)) || {}; } catch { /* ignore */ }
+  const tries = Date.now() - (last.at || 0) < RELOAD_WINDOW_MS ? last.tries : 0;
+  if (tries >= 2) return false;
+  try { sessionStorage.setItem(RELOAD_FLAG, JSON.stringify({ tries: tries + 1, at: Date.now() })); } catch { return false; } // không nhớ được thì đừng tải lại mãi
+  if (tries) hardResetAndReload(); else dropCaches().then(() => window.location.reload());
   return true;
 }
 

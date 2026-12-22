@@ -133,6 +133,9 @@ export default function EduShell({ view, learner, signedIn, children }) {
   const nav = NAV.map((item) => ({ ...item, label: t(`nav.${item.key}`), to: signedIn || item.to === "/learn" ? item.to : "/login" }));
 
   const inbox = useEduInbox(signedIn);
+  // Chạm là tab sáng ngay, không chờ trang mới dựng xong.
+  const [tapped, setTapped] = useState(null);
+  useEffect(() => setTapped(null), [location.pathname]);
   return (
     <div className={`edu-app edu-view-${view}`}>
       <aside className="edu-side">
@@ -162,7 +165,7 @@ export default function EduShell({ view, learner, signedIn, children }) {
 
       <nav className="edu-tabs" aria-label="Hugo Lab">
         {nav.map((item) => (
-          <NavLink key={item.key} to={item.to} className={({ isActive }) => (isActive && item.to !== "/login" ? "is-active" : "")} aria-label={item.label}>
+          <NavLink key={item.key} to={item.to} onClick={() => item.to !== location.pathname && setTapped(item.to)} className={({ isActive }) => ((tapped ? tapped === item.to : isActive) && item.to !== "/login" ? "is-active" : "")} aria-label={item.label}>
             <AnimIcon name={item.icon} size={24} />
             <small>{item.label}</small>
           </NavLink>

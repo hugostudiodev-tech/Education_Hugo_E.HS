@@ -232,3 +232,10 @@
   .edu .lesson-buddy-art, .edu .lesson-player-body.is-check .lesson-buddy-art { width: 52px; height: 52px; }
   .edu .lesson-player-body { gap: 10px; padding-bottom: 10px; }
 }
+
+/* Điện thoại: kính mờ phải tính lại từng khung khi cuộn, nên thanh trên và thanh dưới dùng nền gần đặc. */
+@media (max-width: 1099px) {
+  .edu-top { background: color-mix(in srgb, var(--edu-page-bg) 95%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .edu-tabs { background: color-mix(in srgb, var(--edu-card) 97%, transparent); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.edu-tabs a { touch-action: manipulation; }

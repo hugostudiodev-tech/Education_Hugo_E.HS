@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { API_BASE } from "../config/apiBase";
 import { heartsNow } from "../../packages/shared/gamePlay.js";
 import { notify } from "../lib/notify";
+import { readCache, writeCache } from "../lib/offlineCache";
 import { GemIcon, gemText } from "./gems";
 import { Art } from "./hero";
 import { HeartBar, buyItem, setPlay, usePlay } from "./playStore";
@@ -21,7 +22,7 @@ export function EduStore({ learner, onLearnerUpdate }) {
   const play = usePlay();
   const { tools } = play, { hearts } = heartsNow(play, Date.now());
   const balance = Number(learner?.gems) || 0;
-  const [items, setItems] = useState(null);
+  const [items, setItems] = useState(() => readCache("store"));
   const [perks, setPerks] = useState(null);
   const [open, setOpen] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -32,7 +33,7 @@ export function EduStore({ learner, onLearnerUpdate }) {
   const [bye, setBye] = useState(false);
   const leave = () => { setBye(true); playEduSound("whoosh"); setTimeout(() => navigate("/learn"), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 520); };
   const [page, setPage] = useState(0);
-  const load = useCallback(() => fetch(`${API_BASE}/store`, { credentials: "include" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("store")))).then((d) => { setItems(d.items); setPerks(d.perks); setPlay(d.perks.play); }).catch(() => setItems([])), []);
+  const load = useCallback(() => fetch(`${API_BASE}/store`, { credentials: "include" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("store")))).then((d) => { setItems(d.items); writeCache("store", d.items); setPerks(d.perks); setPlay(d.perks.play); }).catch(() => setItems((cur) => cur || [])), []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { const m = window.matchMedia("(min-width: 700px) and (min-aspect-ratio: 1/1)"), on = () => setWide(m.matches); m.addEventListener("change", on); return () => m.removeEventListener("change", on); }, []);
   useEffect(() => { playEduSound("whoosh"); document.documentElement.classList.add("is-gaming"); return () => document.documentElement.classList.remove("is-gaming"); }, []);

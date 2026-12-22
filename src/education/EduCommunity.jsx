@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { notify } from "../lib/notify";
+import { readCache, writeCache } from "../lib/offlineCache";
 import { API_BASE } from "../config/apiBase";
 import { useEduText } from "./eduText";
 import AnimIcon from "../components/icons/animated/AnimIcon";
@@ -112,12 +113,13 @@ function Ad({ post, onChange }) {
 
 export default function EduCommunity() {
   const { t } = useEduText();
-  const [posts, setPosts] = useState(null);
+  const [posts, setPosts] = useState(() => readCache("posts"));
   const [more, setMore] = useState(false);
   const load = useCallback(async (before) => {
     try {
       const data = await call(before ? `?before=${encodeURIComponent(before)}` : "");
       setPosts((current) => before ? [...(current || []), ...data.posts] : data.posts);
+      if (!before) writeCache("posts", data.posts);
       setMore(data.more);
     } catch {
       setPosts((current) => current || []);

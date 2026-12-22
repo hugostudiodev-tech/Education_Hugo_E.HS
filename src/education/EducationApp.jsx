@@ -38,6 +38,7 @@ const PAGES = {
   devTeam: () => import("./EduDeveloperTeam.jsx"),
   practice: () => import("./EduPractice.jsx"),
   crew: () => import("./EduCrew.jsx"),
+  store: () => import("./EduStore"),
 };
 const EduLanding = lazy(PAGES.landing);
 // Vỏ app (thanh điều hướng, cửa hàng, cài đặt…) + màn mừng chuỗi lửa chỉ tải khi cần: khách ở trang chủ không phải tải chúng.
@@ -46,7 +47,7 @@ const EduShell = shellPart("default");
 const EduInstallGate = shellPart("EduInstallGate");
 const EduProfile = shellPart("EduProfile");
 const EduSettingsPage = shellPart("EduSettingsPage");
-const EduStore = lazy(() => import("./EduStore").then((m) => ({ default: m.EduStore })));
+const EduStore = lazy(() => PAGES.store().then((m) => ({ default: m.EduStore })));
 const StreakCelebration = lazy(() => PAGES.streak().then((m) => ({ default: m.StreakCelebration })));
 
 /** Nghe sự kiện mốc chuỗi lửa (EduStreak phát) — giữ ở đây để không kéo cả EduStreak vào gói đầu. */
@@ -92,6 +93,13 @@ const VIEW_OF = [[/^\/(learn|courses)/, "learn"], [/^\/(practice|crew)/, "practi
   [/^\/(ads|community)/, "community"], [/^\/store/, "store"]];
 function ShellLayout({ learner, signedIn }) {
   const { pathname } = useLocation();
+  // Trang đầu yên rồi thì tải sẵn các trang trên thanh điều hướng, từng trang một: bấm là có ngay, và bản mới lên giữa chừng cũng không thiếu file.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return undefined;
+    let gone = false;
+    const timer = setTimeout(async () => { for (const id of ["hub", ...(signedIn ? ["practice", "community", "friends", "store"] : [])]) { if (gone) return; await PAGES[id]().catch(() => {}); } }, 1500);
+    return () => { gone = true; clearTimeout(timer); };
+  }, [signedIn]);
   const view = VIEW_OF.find(([re]) => re.test(pathname))?.[1] || "learn";
   return (
     <EduShell view={view} learner={learner} signedIn={signedIn}>

@@ -12,24 +12,22 @@ const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").match
  * `live.current` có act/hop/knock để màn chơi điều khiển.
  */
 export function HeroLive({ id, item, live, turn = 0, className = "" }) {
-  const canvas = useRef(null);
+  const host = useRef(null);
   const [on, setOn] = useState(false);
   const inner = useRef(null);
   useEffect(() => {
     let gone = false;
     setOn(false);
     import("../galaxy/hero.js").then(({ liveHero }) => {
-      if (gone || !canvas.current) return;
-      try { inner.current = liveHero(canvas.current, { id, item, turn, still: calm() }); } catch { return; }
+      if (gone || !host.current) return;
+      try { inner.current = liveHero(host.current, { id, item, turn, still: calm(), onReady: () => !gone && setOn(true) }); } catch { return; }
       if (live) live.current = inner.current;
-      setOn(true);
     }).catch(() => {});
     return () => { gone = true; inner.current?.stop(); inner.current = null; if (live) live.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- đổi đồ thì mặc lại ở dưới, không dựng lại nhân vật
   }, [id]);
   useEffect(() => { inner.current?.wear(item); }, [item]);
-  // Khung vẽ mới cho mỗi nhân vật: WebGL đã đóng thì không mở lại được trên khung cũ.
-  return <span className={`hero-live ${className}`} aria-hidden="true"><canvas key={id} ref={canvas} className={on ? "is-on" : ""} />{!on && <img src={`/edu/zodiac/3d/${id}.webp`} alt="" />}</span>;
+  return <span ref={host} className={`hero-live${on ? " is-on" : ""} ${className}`} aria-hidden="true">{!on && <img src={`/edu/zodiac/3d/${id}.webp`} alt="" />}</span>;
 }
 
 /** Ảnh một nhân vật (kèm đồ) cho danh sách. */

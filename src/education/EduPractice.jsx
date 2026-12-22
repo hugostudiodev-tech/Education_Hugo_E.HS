@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { API_BASE } from "../config/apiBase";
 import { notify } from "../lib/notify";
+import { readCache, writeCache } from "../lib/offlineCache";
 import { playEduSound } from "./eduSound";
 import { GemIcon } from "./gems";
 import { localizeStepTitle, useEduText } from "./eduText";
@@ -38,20 +39,20 @@ async function api(path, body) {
 export default function EduPractice({ learner, onLearnerUpdate }) {
   const { t, lang } = useEduText();
   const navigate = useNavigate();
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(() => readCache("practice"));
   const [failed, setFailed] = useState(false);
-  const [friends, setFriends] = useState([]);
-  const [me, setMe] = useState(null);
+  const [social, setSocial] = useState(() => readCache("social"));
+  const all = Array.isArray(social?.friends) ? social.friends : [], friends = all.filter((f) => !f.me), me = all.find((f) => f.me) || null;
   const [versus, setVersus] = useState(null);
   const [run, setRun] = useState(null);
   const [game, setGame] = useState(null);
   const [busy, setBusy] = useState(false);
   const stepTitle = (item) => localizeStepTitle(item.title, item.index, lang, item.course);
 
-  const load = useCallback(() => api("/practice").then((next) => { setData(next); setFailed(false); }).catch(() => setFailed(true)), []);
+  const load = useCallback(() => api("/practice").then((next) => { setData(next); writeCache("practice", next); setFailed(false); }).catch(() => setFailed(!readCache("practice"))), []);
   useEffect(() => { load(); loadPlay(); }, [load]);
   useEffect(() => {
-    api("/social").then((s) => { setFriends((s.friends || []).filter((f) => !f.me)); setMe((s.friends || []).find((f) => f.me) || null); }).catch(() => {});
+    api("/social").then((s) => { setSocial(s); writeCache("social", s); }).catch(() => {});
   }, []);
 
   const act = async (fn) => {
