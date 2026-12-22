@@ -23,9 +23,10 @@ export const dayChest = (day) => ({ gems: CHEST_GEMS, tool: TOOLS[turn(day) % TO
 export function dayView(day, rows, got = []) {
   const plays = rows.filter((r) => r.kind === "game" || r.kind === "challenge");
   const count = {
-    lessons: new Set(rows.filter((r) => r.kind === "lesson").map((r) => `${r.stepId}:${r.lesson}`)).size,
+    // Trắc nghiệm cuối step cũng là một bài; đúng hết là 3 sao (như màn cuối bài).
+    lessons: new Set(rows.filter((r) => r.kind === "lesson" || (r.kind === "quiz" && r.passed)).map((r) => `${r.stepId}:${r.lesson ?? "quiz"}`)).size,
     games: plays.length,
-    stars: rows.filter((r) => r.kind === "lesson" && r.score >= 3).length,
+    stars: rows.filter((r) => (r.kind === "lesson" ? r.score >= 3 : (r.kind === "quiz" || r.kind === "review") && r.score >= 100)).length,
   };
   const list = dayQuests(day).map((q) => ({ ...q, done: Math.min(q.goal, q.id === "pick" ? plays.filter((r) => r.game === q.game).length : count[q.id]), got: got.includes(q.id) }));
   return { day, list, chest: { ...dayChest(day), ready: list.every((q) => q.got), got: got.includes("chest") } };

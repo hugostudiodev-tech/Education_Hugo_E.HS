@@ -139,7 +139,7 @@ export async function submitQuiz(email, lessonId, answers) {
     best: Math.max(Number(prev.best || 0), graded.score), firstTry: prev.firstTry ?? graded.score,
     last: graded.score, attempts: Number(prev.attempts || 0) + 1, at: new Date().toISOString(),
   } } });
-  Activity.create({ email, kind: 'quiz', stepId: lessonId, score: graded.score, passed: graded.passed }).catch(() => {});
+  await Activity.create({ email, kind: 'quiz', stepId: lessonId, score: graded.score, passed: graded.passed }).catch(() => {});
   noteMistakes(email, lessonId, graded.review);
   if (!graded.passed) {
     return { code: 'QUIZ_BELOW_PASS', ...graded, passPercent: PASS_PERCENT, error: `Đạt ${graded.score}%, cần từ ${PASS_PERCENT}%. Ôn lại phần chưa vững rồi làm lại.` };

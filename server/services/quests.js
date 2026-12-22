@@ -14,7 +14,7 @@ async function read(email) {
   const { day: today } = clockIn(new Date(), zone);
   // Ngày chỉ đi tới: đổi múi giờ lùi lại không mở được chuỗi ngày thêm lần nữa.
   const day = doc.quests?.day > today ? doc.quests.day : today;
-  const rows = await Activity.find({ email, createdAt: { $gte: dayStartIn(today, zone) } }).select('kind stepId lesson score game').lean();
+  const rows = await Activity.find({ email, createdAt: { $gte: dayStartIn(today, zone) } }).select('kind stepId lesson score passed game').lean();
   return { doc, today: dayView(day, rows, doc.quests?.day === day ? doc.quests.got : []) };
 }
 const view = ({ doc, today }) => ({ today, trail: trailView(doc) });

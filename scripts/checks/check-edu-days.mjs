@@ -43,6 +43,9 @@ assert.equal(v.chest.ready, false);
 assert.equal(dayView(day, all, v.list.map((q) => q.id)).chest.ready, true);
 for (let n = 0; n < 40; n += 1) assert.ok(dayQuests(new Date(Date.UTC(2026, 11, 1 + n)).toISOString().slice(0, 10)).every((q) => q.goal > 0 && (q.id !== "pick" || q.game)));
 
+v = dayView(day, [{ kind: "quiz", stepId: "step1", score: 100, passed: true }, { kind: "quiz", stepId: "step2", score: 40, passed: false }]);
+assert.deepEqual([v.list[0].done, v.list[3].done], [1, 1]);
+
 // 3. Chuỗi thử thách: 30 chặng, dữ liệu cũ thiếu trường không làm sập, hết đường thì không còn gì để nhận.
 assert.equal(TRAIL.length, 30);
 assert.deepEqual(trailView({}), { at: 0, done: 0, ready: false });
