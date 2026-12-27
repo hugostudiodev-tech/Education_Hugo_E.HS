@@ -3,6 +3,7 @@
  * sẻ Zalo/Facebook chỉ đọc HTML). Chữ lấy từ src/education/eduCopy.js và
  * packages/courses/catalog.js — cùng nguồn với trang thật. React thay #root khi chạy.
  * Ra: dist/seo-{vi,en,zh}.html, dist/seo-course-<id>.html, sitemap.xml, robots.txt
+ * Dữ liệu có nhãn dùng LearningResource, không dùng Course: đây là ghi chép cá nhân để chia sẻ, không phải khoá đào tạo.
  * (middleware.js đổi "/", "/en", "/zh", "/courses/<id>" sang các file seo-*).
  */
 import fs from "node:fs";
@@ -69,16 +70,14 @@ function applyOgImage(html, img) {
     const schema = [
       { "@context": "https://schema.org", "@type": "WebSite", name: "Hugo Lab", url: eduUrl("vi"), inLanguage: EDU_LANGS.map((l) => l.code), publisher: provider },
       {
-        "@context": "https://schema.org", "@type": "Course", "@id": `${url}#course`,
+        "@context": "https://schema.org", "@type": "LearningResource", "@id": `${url}#bai`,
         name: seo.h1, description: seo.description, url, image: image.url, inLanguage: "vi",
         isAccessibleForFree: true, educationalLevel: "Beginner", provider,
         teaches: stages.flatMap((stage) => stage.learn),
-        offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "VND" },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT20H" },
-        syllabusSections: stages.map((stage) => ({ "@type": "Syllabus", name: stage.title, description: stage.learn.join("; ") })),
+        learningResourceType: ["Ghi chép", "Bài thực hành"], keywords: seo.keywords,
       },
       // Trang chủ liệt kê mọi khoá (mỗi khoá có trang riêng /courses/:id).
-      { "@context": "https://schema.org", "@type": "ItemList", name: "Hugo Lab courses", itemListElement: CATALOG.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${EDU_ORIGIN}/courses/${c.id}`, name: c.title[code] || c.title.vi })) },
+      { "@context": "https://schema.org", "@type": "ItemList", name: "Hugo Lab", itemListElement: CATALOG.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${EDU_ORIGIN}/courses/${c.id}`, name: c.title[code] || c.title.vi })) },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: seo.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ];
     html = html.replace("</head>", `${schema.map((item) => `<script type="application/ld+json">${JSON.stringify(item)}</script>`).join("\n")}\n</head>`);
@@ -86,8 +85,7 @@ function applyOgImage(html, img) {
       `<div id="seo-static" style="max-width:52rem;margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 1.25rem;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',system-ui,sans-serif;line-height:1.6">` +
       `<h1>${escAttr(seo.h1)}</h1><p>${escAttr(seo.lead)}</p>` +
       `<ul>${copy.landing.ways.map((way) => `<li><b>${escAttr(way.title)}</b> — ${escAttr(way.body)}</li>`).join("")}</ul>` +
-      `<h2>${escAttr(seo.learnTitle)}</h2>` +
-      stages.map((stage) => `<h3>${escAttr(stage.code)} · ${escAttr(stage.title)}</h3><ul>${stage.learn.map((item) => `<li>${escAttr(item)}</li>`).join("")}</ul>`).join("") +
+      stages.map((stage) => `<h2>${escAttr(stage.title)}</h2><ul>${stage.learn.map((item) => `<li>${escAttr(item)}</li>`).join("")}</ul>`).join("") +
       `<h2>${escAttr(seo.faqTitle)}</h2>` +
       seo.faq.map(([q, a]) => `<h3>${escAttr(q)}</h3><p>${escAttr(a)}</p>`).join("") +
       `<h2>${escAttr(copy.courses.title)}</h2><ul>${CATALOG.map((c) => `<li><a href="${EDU_ORIGIN}/courses/${c.id}">${escAttr(c.title[code] || c.title.vi)}</a> — ${escAttr(c.tagline[code] || c.tagline.vi)}</li>`).join("")}</ul>` +
@@ -126,13 +124,10 @@ function applyOgImage(html, img) {
     const provider = { "@type": "Organization", name: "Hugo Studio", url: ORIGIN };
     const schema = [
       {
-        "@context": "https://schema.org", "@type": "Course", "@id": `${url}#course`, name: course.title.vi, description, url, image: image.url,
+        "@context": "https://schema.org", "@type": "LearningResource", "@id": `${url}#bai`, name: course.title.vi, description, url, image: image.url,
         inLanguage: "vi", isAccessibleForFree: true, educationalLevel: "Beginner", provider, keywords: course.keywords,
-        numberOfCredits: course.outline.length, timeRequired: `PT${course.hours}H`,
+        learningResourceType: ["Ghi chép", "Bài thực hành"], timeRequired: `PT${course.hours}H`,
         teaches: course.stages.flatMap((s) => s.intro?.learn || []),
-        offers: { "@type": "Offer", category: "Free", price: 0, priceCurrency: "VND", availability: "https://schema.org/InStock" },
-        hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: `PT${course.hours}H` },
-        syllabusSections: course.stages.map((s) => ({ "@type": "Syllabus", name: s.title, description: (s.intro?.learn || []).join("; "), timeRequired: `PT${s.to - s.from}H` })),
       },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Hugo Lab", item: `${EDU_ORIGIN}/` },
@@ -166,3 +161,8 @@ function applyOgImage(html, img) {
     `</urlset>\n`);
   fs.writeFileSync(path.join(DIST, "robots.txt"),
     `User-agent: *\nAllow: /\nDisallow: /api\nDisallow: /progress\nDisallow: /store\nDisallow: /settings\nDisallow: /profile\n\nSitemap: ${EDU_ORIGIN}/sitemap.xml\n`);
+  // Bản tóm tắt cho trợ lý hỏi đáp, cùng chữ với trang.
+  fs.writeFileSync(path.join(DIST, "llms.txt"), EDU_LANGS.map(({ code }) => {
+    const { seo } = EDU_COPY[code];
+    return `# ${seo.h1} | Hugo Lab\n\n> ${seo.description}\n\n${seo.lead}\n\n${CATALOG.map((c) => `- [${c.title[code] || c.title.vi}](${EDU_ORIGIN}/courses/${c.id}): ${c.tagline[code] || c.tagline.vi}`).join("\n")}\n\n${seo.faq.map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}`;
+  }).join("\n\n") + `\n\nHugo Studio: ${ORIGIN}/\n`);
