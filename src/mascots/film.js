@@ -1,4 +1,5 @@
 // The opening film: plays by itself on the first visit, can be skipped from the first second, comes back from the friend's menu.
+const CUT = "73ce2c82"; // tools/sync.sh writes the films' fingerprint here, so no cache can serve an old film under new subtitles
 const SEEN = "hugo-film-seen", T = {
   vi: { skip: "Bỏ qua", on: "Bật tiếng", off: "Tắt tiếng", name: "Phim mở đầu", by: "Giọng đọc" },
   en: { skip: "Skip", on: "Sound on", off: "Mute", name: "Opening film", by: "Voices" },
@@ -53,7 +54,7 @@ export function playFilm(site) {
   playing ||= new Promise((done) => {
     const lang = pageLang(), t = T[lang], lines = [...STORY, [50.9, 56.2, ENDING[site]]], back = document.activeElement;
     const host = document.createElement("div"), root = host.attachShadow({ mode: "open" }), shape = innerHeight > innerWidth ? "tall" : "wide";
-    root.innerHTML = `<style>${CSS}</style><dialog aria-label="${t.name} · elevenlabs.io"><video playsinline preload="auto" poster="/mascots/film-${shape}.jpg" src="/mascots/film-${shape}.mp4"></video><div class="end"></div><small>${t.by}: elevenlabs.io</small><p aria-live="off"></p><div class="row"><button type="button" class="sound"></button><button type="button" class="skip" autofocus>${t.skip}</button></div><i></i></dialog>`;
+    root.innerHTML = `<style>${CSS}</style><dialog aria-label="${t.name} · elevenlabs.io"><video playsinline preload="auto" poster="/mascots/film-${shape}.jpg?v=${CUT}" src="/mascots/film-${shape}.mp4?v=${CUT}"></video><div class="end"></div><small>${t.by}: elevenlabs.io</small><p aria-live="off"></p><div class="row"><button type="button" class="sound"></button><button type="button" class="skip" autofocus>${t.skip}</button></div><i></i></dialog>`;
     document.body.append(host);
     ["pointerdown", "pointerup", "click", "keydown"].forEach((k) => host.addEventListener(k, (e) => e.stopPropagation()));   // the page behind must not start its own music
     const box = root.querySelector("dialog"), film = root.querySelector("video"), words = root.querySelector("p"), sound = root.querySelector(".sound"), bar = root.querySelector("i"); let over = false, raf = 0;
