@@ -598,7 +598,7 @@ function Articles() {
       </Group>
       <Group title="Đã đăng">
         <Table list={list} empty="Chưa có bài." head={["", "Bài", "Tim", "Bình luận", "Lúc đăng", ""]} row={(a) => [
-          <img key="m" src={`/edu/${a.mascot || "cast-1"}.svg`} alt="" className="h-9 w-9" />,
+          <img key="m" src={`/edu/${a.mascot || "cast-1"}.webp`} alt="" className="h-9 w-9" />,
           <span key="t"><b>{a.title || "(không tiêu đề)"}</b><br /><span className="text-muted-foreground">{a.text.slice(0, 90)}{a.text.length > 90 ? "…" : ""}</span></span>,
           a.likeCount || 0, a.replyCount || 0, <span key="d" className="whitespace-nowrap">{fmt(a.createdAt)}</span>,
           <div key="a" className="flex gap-2"><Btn small onClick={() => { setForm({ _id: a._id, title: a.title || "", text: a.text, mascot: a.mascot || "cast-1" }); window.scrollTo(0, 0); }}>Sửa</Btn><Btn small tone="danger-plain" onClick={remove(a)}>Xoá</Btn></div>,

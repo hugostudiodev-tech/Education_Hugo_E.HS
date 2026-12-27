@@ -1,10 +1,10 @@
 // Clothes from the gift chests, in the same clay as the mascots. Each hangs on the torso, so it squashes and leans with the body.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { ball, cone, paint, tube, V } from "./mascots.js";
+import { ball, cone, paint, tube, V, ZODIAC } from "./mascots.js";
 
 // Where a hat sits: x, y, z, tilt, size.
-const HEAD = { aries: [0, 1.26, 0.05, 0, 1], taurus: [0, 1.1, 0.04, 0, 0.92], geminus: [0, 1.1, 0.04, 0, 0.86], cancer: [0, 0.9, 0.04, 0, 1], leo: [0, 1.12, 0.06, 0, 0.94], virgo: [-0.04, 1.14, 0.06, 0.06, 1], libra: [0.24, 1.04, 0.16, -0.42, 0.72], scorpius: [-0.04, 1.1, 0.06, 0.08, 0.92], sagittarius: [0, 1.2, 0.06, 0, 0.9], capricornus: [0, 1.1, 0.04, 0, 0.84], aquarius: [0, 1.2, 0, 0, 0.8], pisces: [-0.24, 0.9, 0.06, 0.26, 0.8] };
+const HEAD = Object.fromEntries(ZODIAC.map((id) => [id, [0, { leo: 1.12, virgo: 1.1, aquarius: 1.08, pisces: 1.08 }[id] || 1.05, 0, 0, 1.14]]));
 const cyl = (top, low, h, y, seg = 28) => new THREE.CylinderGeometry(top, low, h, seg).translate(0, y, 0);
 const ringOf = (r, k, y) => new THREE.TorusGeometry(r, k, 10, 34).rotateX(Math.PI / 2).translate(0, y, 0);
 const dome = (r, tall = 1) => new THREE.SphereGeometry(r, 26, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, tall, 1);
@@ -34,12 +34,12 @@ export function dress(mascot, item) {
   clay ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, side: THREE.DoubleSide });
   const { s } = u.f, g = new THREE.Group(), add = (list) => g.add(new THREE.Mesh(mergeGeometries(list.map((x) => { const y = x.index ? x.toNonIndexed() : x; if (!y.attributes.normal) y.computeVertexNormals(); return y; })), clay));
   if (HATS[item]) { add(HATS[item]()); const [x, y, z, tilt, size] = HEAD[u.id]; g.position.set(x, y, z); g.rotation.set(item === "bow" ? 0 : -0.06, 0, tilt); g.scale.setScalar(size * (item === "santa" || item === "wizard" ? 1.08 : 1)); }
-  else if (ON_FACE[item]) add(ON_FACE[item]({ ...u.f, z: s.front(u.f.x + u.f.gap, u.f.y) }));
+  else if (ON_FACE[item]) add(ON_FACE[item]({ ...u.f, z: u.f.eyeZ }));
   else if (ON_BODY[item]) add(ON_BODY[item](s, u.f));
   else if (item === "helmet") {
     const y = (u.f.y + s.h) / 2 + 0.02, r = s.R(u.f.y) + 0.26;
-    add([paint(ringOf(r * 0.8, 0.055, y - r * 0.6), "#e9e4ff"), paint(ball(0.07, r * 0.83, y - r * 0.6, 0), "#ff5d6c"), paint(ball(0.07, -r * 0.83, y - r * 0.6, 0), "#5ee0ff")]);
-    const glass = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 22, 0, Math.PI * 2, 0, 2.22).translate(0, y, 0), new THREE.MeshStandardMaterial({ color: "#bfe8ff", roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.2, depthWrite: false })); glass.renderOrder = 3; g.add(glass);
+    add([paint(ringOf(r * 0.72, 0.055, y - r * 0.86), "#e9e4ff"), paint(ball(0.07, r * 0.74, y - r * 0.86, 0), "#ff5d6c"), paint(ball(0.07, -r * 0.74, y - r * 0.86, 0), "#5ee0ff")]);
+    const glass = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 22, 0, Math.PI * 2, 0, 2.5).translate(0, y, 0), new THREE.MeshStandardMaterial({ color: "#bfe8ff", roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.2, depthWrite: false })); glass.renderOrder = 3; g.add(glass);
   }
   u.torso.add(g); u.worn = g;
 }

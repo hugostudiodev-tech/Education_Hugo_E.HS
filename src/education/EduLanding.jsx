@@ -18,7 +18,7 @@ import "../galaxy/galaxy.css";
  */
 const SEEN = "lab.film";
 const seen = () => { try { return sessionStorage.getItem(SEEN) === "1"; } catch { return true; } };
-const COLOR = { aries: "#ffd9a0", taurus: "#ffc84f", geminus: "#a99bff", cancer: "#ff8a70", leo: "#ffb055", virgo: "#d0adff", libra: "#9bee6e", scorpius: "#ffdb63", sagittarius: "#efb27a", capricornus: "#ffa3c6", aquarius: "#7cc8ff", pisces: "#c2abff" };
+const COLOR = { aries: "#ff9c90", taurus: "#7fe3a6", geminus: "#a99bff", cancer: "#ffa890", leo: "#ffd07a", virgo: "#d0bbff", libra: "#74e3d8", scorpius: "#cf9bf5", sagittarius: "#ffb880", capricornus: "#a8c6ee", aquarius: "#8fd6ff", pisces: "#84e6d2" };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Lời của nhân vật đang nói; chưa ai nói thì là câu có sẵn. */

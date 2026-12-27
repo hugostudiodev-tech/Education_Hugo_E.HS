@@ -35,7 +35,7 @@ export function HeroPic({ id, item = "", size = 88, className = "" }) {
   const [src, setSrc] = useState("");
   useEffect(() => {
     let gone = false;
-    import("../galaxy/hero.js").then(({ snapshot }) => { if (!gone) setSrc(snapshot(id, item)); }).catch(() => {});
+    import("../galaxy/hero.js").then(({ snapshot }) => snapshot(id, item)).then((url) => { if (!gone) setSrc(url); }).catch(() => {});
     return () => { gone = true; };
   }, [id, item]);
   return <img className={className} src={src || `/edu/zodiac/3d/${id}.webp`} width={size} height={size} alt="" />;

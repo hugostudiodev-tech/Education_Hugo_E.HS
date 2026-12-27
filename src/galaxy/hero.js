@@ -6,7 +6,7 @@ import { isLite } from "../lib/device.js";
 
 function stage(canvas) {
   const gl = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" }), scene = new THREE.Scene(), eye = new THREE.PerspectiveCamera(24, 1, 0.1, 30);
-  gl.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); eye.position.set(0, 1.05, 5.35); eye.lookAt(0, 0.8, 0);
+  gl.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); eye.position.set(0, 1.1, 6); eye.lookAt(0, 0.88, 0);
   const sun = new THREE.DirectionalLight("#fff4e0", 2.5), back = new THREE.DirectionalLight("#9a7bff", 1.7); sun.position.set(1.6, 3, 4); back.position.set(-2.5, 2, -2); scene.add(new THREE.HemisphereLight("#cfe0ff", "#6a4aa8", 1.9), sun, back);
   return { gl, scene, eye };
 }
@@ -36,7 +36,8 @@ export function liveHero(host, { id, item, still = false, turn = 0, onReady }) {
   const go = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(draw); } };
   const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }), fit = new ResizeObserver(() => { size(); go(); }), wakeUp = () => !document.hidden && go();
   size(); watch.observe(canvas); fit.observe(canvas); document.addEventListener("visibilitychange", wakeUp);
-  if (still) { for (let i = 0; i < 40; i += 1) perform(m, i / 60, 1 / 60, rest); } go();
+  const show = onReady; onReady = null;
+  m.userData.ready.then(() => { if (dead) return; if (still) for (let i = 0; i < 40; i += 1) perform(m, i / 60, 1 / 60, rest); onReady = show; go(); }).catch(() => { /* offline: the picture stays */ });
   return {
     act(pose, ms) { now = { ...rest, ...pose }; if (ms) until = performance.now() + ms; else { rest = now; until = 0; } go(); },
     hop: (h) => { if (!still) jump(m, h); go(); }, knock: (v) => { kick(m, v); go(); }, wear(x) { dress(m, x); go(); },
@@ -46,9 +47,11 @@ export function liveHero(host, { id, item, still = false, turn = 0, onReady }) {
 
 /** Pictures of mascots (with clothes) for lists, drawn once on one shared canvas. */
 let studio; const shots = new Map();
-export function snapshot(id, item = "", locked = false) {
-  const key = `${id}|${item}|${locked}`; if (shots.has(key)) return shots.get(key);
+export function snapshot(id, item = "") {
+  const key = `${id}|${item}`; if (!shots.has(key)) { const job = draw(id, item); job.catch(() => shots.delete(key)); shots.set(key, job); } return shots.get(key);
+}
+async function draw(id, item) {
   studio ||= (() => { const c = document.createElement("canvas"), s = stage(c); s.gl.setPixelRatio(1); s.gl.setSize(300, 300, false); return s; })();
-  const m = buildMascot(id); dress(m, item); studio.scene.add(m); m.rotation.y = -0.12; for (let i = 0; i < 40; i += 1) perform(m, 1 + i / 60, 1 / 60, { gesture: "rest", mood: "happy" });
-  studio.gl.render(studio.scene, studio.eye); const url = studio.gl.domElement.toDataURL("image/webp", 0.86); m.removeFromParent(); m.traverse((o) => o.geometry?.dispose()); shots.set(key, url); return url;
+  const m = buildMascot(id); await m.userData.ready; dress(m, item); studio.scene.add(m); m.rotation.y = -0.12; for (let i = 0; i < 40; i += 1) perform(m, 1 + i / 60, 1 / 60, { gesture: "rest", mood: "happy" });
+  studio.gl.render(studio.scene, studio.eye); const url = studio.gl.domElement.toDataURL("image/webp", 0.86); m.removeFromParent(); return url;
 }

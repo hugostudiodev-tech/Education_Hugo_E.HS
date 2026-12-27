@@ -12,6 +12,7 @@ import { liquidPress } from "./lib/liquidGlass/LiquidPressEngine";
 import { guardPage } from "./lib/guard";
 import { watchDevice } from "./lib/device";
 import { queryClient } from "./lib/queryClient";
+import { filmWanted, startMascots } from "./mascots/index.js";
 import { isStandalone, subscribeDisplayMode } from "./config/platform";
 import ErrorBoundary from "./components/ErrorBoundary";
 import StatusScreen from "./components/system/StatusScreen";
@@ -51,6 +52,13 @@ const syncTheme = () => {
 syncTheme();
 media.addEventListener("change", syncTheme);
 new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+// Phim mở đầu của 12 nhân vật: chỉ ở trang chủ, một lần. Trang chủ có phim riêng nên phim đó nhường lượt.
+if (!IS_ADMIN) {
+  const film = window.location.pathname === "/" && !isStandalone();
+  if (film && filmWanted()) try { sessionStorage.setItem("lab.film", "1"); } catch { /* bị chặn lưu */ }
+  startMascots("lab", { film, buddy: false });   // bạn đồng hành ở đây là nhân vật người dùng tự chọn (hero.jsx)
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

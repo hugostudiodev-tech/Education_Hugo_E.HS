@@ -1,0 +1,15 @@
+<!-- Used by draw.mjs: window.film(id, pose, { count, width, height, item, room }) returns PNG pictures of one mascot. -->
+<script type="module">
+import * as THREE from "three"; import { buildMascot, perform } from "/src/galaxy/mascots.js"; import { dress } from "/src/galaxy/clothes.js";
+const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); gl.setPixelRatio(1);
+window.film = async (id, pose, { count = 1, width = 1024, height = 1024, item = "", room = 1.06 } = {}) => {
+  const scene = new THREE.Scene(), eye = new THREE.PerspectiveCamera(20, width / height, 0.1, 80), sun = new THREE.DirectionalLight("#fff4e0", 2.4), m = buildMascot(id);
+  sun.position.set(-3, 5, 6); scene.add(new THREE.HemisphereLight("#fff", "#8a6bd0", 2.1), sun, m); await m.userData.ready; dress(m, item); m.rotation.y = -0.16; gl.setSize(width, height);
+  for (let i = 0; i < 90; i += 1) perform(m, i / 60, 1 / 60, pose);
+  const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3()), z = box.getSize(new THREE.Vector3()), far = (Math.max(z.x * height / width, z.y) * room) / 2 / Math.tan(Math.PI / 18) + z.z / 2;
+  eye.position.set(c.x, c.y + far * 0.06, far); eye.lookAt(c.x, c.y, 0); const out = [];
+  for (let n = 0; n < count; n += 1) { for (let i = 0; i < 3; i += 1) perform(m, (90 + n * 3 + i) / 60, 1 / 60, pose); gl.render(scene, eye); out.push(gl.domElement.toDataURL("image/png")); }
+  return out;
+};
+document.title = "ok";
+</script>

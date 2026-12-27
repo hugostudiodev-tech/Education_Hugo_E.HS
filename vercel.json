@@ -73,7 +73,7 @@
       ]
     },
     {
-      "source": "/(edu|image)/(.*)",
+      "source": "/(edu|image|mascots)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
